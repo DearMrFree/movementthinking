@@ -87,6 +87,16 @@ ERAS = [
      ["2025-10-09", "2025-12-09", "2026-06-07", "2026-10", "2026-11-29", "2026-12-06"]),
 ]
 
+def bricks(lib):
+    """The live bricks in the wall. Each needs a name, a line, and a door: a link, a list, or the free library."""
+    L = json.loads((ROOT / "bricks.json").read_text(encoding="utf8"))
+    if len(L) > 12 or len({b["id"] for b in L}) != len(L): sys.exit("bricks.json: at most 12 bricks, each with its own id")
+    for b in L:
+        if b.pop("library", None):
+            b["list"] = [[k["title"], f'books/{k["slug"]}/{k[f]}', f.upper()] for k in lib["books"] for f in ("pdf", "epub")]
+        elif not b.get("list") and not b.get("to"): sys.exit(f'bricks.json: {b["id"]} has no door')
+    return json.dumps(L, ensure_ascii=False).replace("</", "<\\/")
+
 def when(d):
     M = "January February March April May June July August September October November December".split()
     p = d.split("-")
@@ -154,7 +164,7 @@ def main():
       </section>'''
     t = (ROOT / "tools" / "home.html").read_text(encoding="utf8")
     canon = load(next(b for b in lib["books"] if b["slug"] == "the-living-canon"))
-    for k, v in {"NAV": nav(""), "FOOT": FOOT, "BOOKS": cards, "PANELS": panels, "SITE": lib["site"],
+    for k, v in {"NAV": nav(""), "FOOT": FOOT, "BRICKS": bricks(lib), "BOOKS": cards, "PANELS": panels, "SITE": lib["site"],
                  "META": json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")}.items():
         t = t.replace("{{" + k + "}}", v)
     (ROOT / "index.html").write_text(fresh(t), encoding="utf8")

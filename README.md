@@ -25,6 +25,12 @@ The website at https://movementthinking.org. It holds the Movement Thinking book
 
 The home page, the Books menu in every book, search and the five movements pick up the new book from there.
 
+## Bricks
+
+`bricks.json` holds the live bricks in the wall, twelve at most. Each has an `id` (its link is `movementthinking.org/#brick-<id>`), a `name`, one `line`, and a door: `to` with a `go` label, a `list` of links, or `"library": true` for every free book. `wide` and `narrow` place it on large and small screens: how far left or right of center, and which course of stone. Nothing on the site announces them.
+
+A brick for another person goes in only after they have agreed to it. Bricks are earned. They are never sold.
+
 ## Books that keep evolving
 
 Each book in `library.json` names its living version in Claude (`artifact`). A nightly task compares it with `tools/synced.json` and runs `tools/sync.py` when it has changed.

@@ -17,6 +17,7 @@
 document.documentElement.classList.add("js")</script>
 <script src="assets/site.js"></script>
 <script src="assets/wall.js"></script>
+<script src="assets/bricks.js"></script>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -25,6 +26,7 @@ document.documentElement.classList.add("js")</script>
 <div class="top" id="top">{{NAV}}</div>
 <header class="gate" id="gate"><div class="hold">
   <canvas id="wall" aria-hidden="true"></canvas>
+  <div id="bricks" role="group" aria-label="Bricks in the wall"></div>
   <div class="say1"><h1>Freedom has arrived.</h1>
   <p class="sub1">Dr. Freedom Cheteni, creator of Movement Thinking</p></div>
   <a class="enter" href="#name">Enter</a>
@@ -65,6 +67,8 @@ document.documentElement.classList.add("js")</script>
   </section>
 </main>
 {{FOOT}}
+<dialog class="door" id="door" aria-labelledby="doorname"><div class="leaf"><h2 id="doorname" tabindex="-1"></h2><p id="doorline"></p><div id="doorin"></div><p class="ways"><a class="btn" id="doorgo"></a><button type="button" id="doorlink">Copy this brick’s link</button><button type="button" id="doorshut">Close</button></p><p class="tally" id="tally" role="status"></p></div></dialog>
+<script type="application/json" id="brickdata">{{BRICKS}}</script>
 <script type="application/json" id="meta">{{META}}</script>
 <script>
 (function(){
@@ -105,9 +109,10 @@ function notice(){if(noticed||performance.now()-t0<120)return;noticed=true;var s
 /* the gate: the visitor carries the light, and scrolling opens the passage */
 var gate=$("#gate"),hold=$(".hold"),top1=$("#top"),W=window.wall?wall($("#wall")):null,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,say=$(".say1"),ent=$(".enter");
 function pass(){var r=gate.getBoundingClientRect(),room=r.height-innerHeight,p=calm||room<20?0:Math.min(1,Math.max(0,-r.top/room)),o=Math.min(1,p*1.06);
-  if(W){W.open(o);hold.style.background=p>.8?"var(--bg)":"";$("#wall").style.visibility=p>=.93?"hidden":""}else hold.style.opacity=1-p;var f=Math.max(0,1-p*4.4);say.style.opacity=f;ent.style.opacity=f;ent.style.visibility=f?"":"hidden";
+  if(W){W.open(o);hold.style.background=p>.8?"var(--bg)":"";$("#wall").style.visibility=p>=.93?"hidden":""}else hold.style.opacity=1-p;var f=Math.max(0,1-p*4.4);say.style.opacity=f;$("#bricks").style.visibility=p>.1?"hidden":"";ent.style.opacity=f;ent.style.visibility=f?"":"hidden";
   if(W)say.style.transform="scale("+(1+p*.35)+")";top1.classList.toggle("lit",calm?r.bottom<60:p>.62||r.bottom<60);top1.style.opacity=!calm&&p>.12&&p<.62?0:1;top1.style.pointerEvents=!calm&&p>.12&&p<.62?"none":""}
 addEventListener("scroll",pass,{passive:true});addEventListener("resize",pass);pass();
+if(window.layBricks)layBricks(W,calm);
 if(W){hold.addEventListener("pointermove",function(e){W.light(e.clientX,e.clientY)},{passive:true});hold.addEventListener("pointerleave",function(){W.light(null)})}
 })();
 </script>
