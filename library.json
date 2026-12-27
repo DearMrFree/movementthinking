@@ -14,7 +14,20 @@
       "start": "preface",
       "pdf": "book.pdf",
       "epub": "movement-thinking-first-edition.epub",
-      "progress_key": "mt:prog:"
+      "progress_key": "mt:prog:",
+      "artifact": "ca047652-c538-42df-be79-cd9297c95505",
+      "sync": "approved",
+      "files": {
+        "book.json": "book.json",
+        "living.json": "living.json",
+        "corpus.json": "corpus.json",
+        "book.md": "book-md.txt",
+        "book.pdf": "book.pdf",
+        "cover-wrap.pdf": "cover-wrap.pdf",
+        "cover.jpg": "cover.jpg",
+        "cover-small.jpg": "cover-small.jpg",
+        "thumb.jpg": "thumb.jpg"
+      }
     },
     {
       "slug": "your-name-is-freedom",
@@ -29,7 +42,27 @@
       "start": "foreword",
       "pdf": "your-name-is-freedom.pdf",
       "epub": "your-name-is-freedom.epub",
-      "progress_key": "ynf:prog:"
+      "progress_key": "ynf:prog:",
+      "artifact": "3bab2456-6f89-495c-8099-b2915c4dba3c",
+      "sync": "live",
+      "files": {
+        "book.json": "book.js",
+        "stage.jpg": "stage.jpg",
+        "art/freedom.svg": "art/freedom.svg",
+        "art/future.svg": "art/future.svg",
+        "art/imprisonment.svg": "art/imprisonment.svg",
+        "art/message.svg": "art/message.svg",
+        "art/struggle.svg": "art/struggle.svg",
+        "art/unity.svg": "art/unity.svg",
+        "art/word.svg": "art/word.svg"
+      },
+      "withhold": {
+        "invitation": "Dr. Maria Armstrong’s invitation of July 2026 is printed here exactly as received, once she has given written permission."
+      },
+      "stop_words": [
+        "honorarium",
+        "calendly"
+      ]
     }
   ]
 }

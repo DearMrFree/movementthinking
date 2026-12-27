@@ -22,6 +22,15 @@ The website at https://movementthinking.org. It holds the Movement Thinking book
 
 The home page, the Books menu in every book, search and the five movements pick up the new book from there.
 
+## Books that keep evolving
+
+Each book in `library.json` names its living version in Claude (`artifact`). A nightly task compares it with `tools/synced.json` and runs `tools/sync.py` when it has changed.
+
+- `"sync": "live"`: a living draft. Changes are published as they are made.
+- `"sync": "approved"`: a fixed edition. The site changes only when the book carries a new approval.
+
+`withhold` replaces a section with a note, and `stop_words` stops the update if held-back material turns up elsewhere. The sync also stops if a section disappears, the text shrinks by a fifth, or a new email address or phone number appears. The PDF and EPUB are not rebuilt by the sync.
+
 ## Editions
 
 *Movement Thinking: The Living Canon* is the First Edition, approved through LegalAgento under the Signature Principle on December 6, 2026. It changes only when a new printing is approved.
