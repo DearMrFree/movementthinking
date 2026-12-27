@@ -45,7 +45,7 @@ def movement(s, D):
     v = str(v).lower()
     return NAMES.index(v) if v in NAMES else None
 
-NAVS = [("#books", "Books"), ("move/", "Make a move"), ("#movements", "Five movements"), ("story/", "Story"), ("#find", "Search")]
+NAVS = [("#books", "Books"), ("#movements", "Five movements"), ("move/", "Make a move"), ("story/", "Story"), ("#find", "Search")]
 
 def nav(up, here=""):
     links = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t}</a>' for h, t in NAVS)
@@ -53,7 +53,7 @@ def nav(up, here=""):
             '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-FOOT = ('<footer><div class="w"><p>Dr. Freedom Cheteni. Published through Stanford Press, <a href="https://stanfordpress.org">stanfordpress.org</a>.</p>'
+FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through Stanford Press, <a href="https://stanfordpress.org">stanfordpress.org</a>.</p>'
         '<p>Stanford Press is not affiliated with Stanford University or Stanford University Press.</p></div></footer>')
 
 def head(site, path, title, desc):
@@ -86,10 +86,6 @@ ERAS = [
     ("The canon, still moving", "Ten years after the draft, the definitions were gathered in one place and built to change.", "ch14", "Five Movements",
      ["2025-10-09", "2025-12-09", "2026-06-07", "2026-10", "2026-11-29", "2026-12-06"]),
 ]
-TALE = [("2016", "Dr. Cheteni opens a draft at Stanford called “What is Peace Innovation?” His mentors answer in the margins."),
-        ("2018", "“Movement Thinking” has its earliest known public use, in a post about Jibo, the robot in his classroom."),
-        ("2024", "On the first episode of his podcast he says that every human being is a movement."),
-        ("2026", "The Living Canon gathers the philosophy in one book, made to keep changing.")]
 
 def when(d):
     M = "January February March April May June July August September October November December".split()
@@ -135,34 +131,30 @@ def main():
       <article class="book" data-slug="{e(b["slug"])}">
         <a class="cover" href="{base}" tabindex="-1" aria-hidden="true"><span class="obj" style="--d:{round(b["pages"] / 11)}px"><img src="{base}cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
         <div class="info">
-          <p class="edition{"" if b["approved"] else " draft"}"><b>{e(b["edition"])}</b> {e(b["edition_note"])}</p>
           <h3><a href="{base}">{e(b["title"])}</a></h3>
           <p class="sub">{e(b["subtitle"])}</p>
-          <p>{e(b["about"])}</p>
+          <p class="ab">{e(b["about"])}</p>
           <p class="by">{e(b["authors"])}</p>
-          <p class="by">{len(chapters)} chapters, {b["pages"]} pages</p>
+          <p class="by">{e(b["edition"])}, {len(chapters)} chapters. {e(b["edition_note"])}.</p>
           <p class="go"><a class="btn" href="{base}#{e(b["start"])}">Read</a><a href="{base}{e(b["pdf"])}">PDF<span class="sr"> of {e(b["title"])}</span></a><a href="{base}{e(b["epub"])}">EPUB<span class="sr"> of {e(b["title"])}</span></a></p>
           <p class="resume" hidden></p>
         </div>
       </article>'''
-    tabs = panels = ""
+    panels = ""
     for i, (n, act, line) in enumerate(MOVES):
         k = n.lower()
-        tabs += f'<a role="tab" id="tab-{k}" href="#{k}" aria-controls="{k}">{n}</a>'
         cols = ""
         for b in lib["books"]:
             li = "".join(f'<li><a href="books/{b["slug"]}/#{s["id"]}">{e(s["title"])}<small>{e(s["label"])}</small></a></li>'
                          for bb, s in rows[i] if bb is b and s["title"])
             if li: cols += f'<div><h4>{e(b["title"])}</h4><ul>{li}</ul></div>'
         panels += f'''
-      <section class="panel m{i}" id="{k}" role="tabpanel" aria-labelledby="tab-{k}">
-        <div class="say"><h3>{n}<i>{act}</i></h3><p>{e(line)}</p></div>
-        <div class="chs">{cols}</div>
+      <section class="stone m{i}{" on" if i == 0 else ""}" id="{k}"><h3><button type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="in-{k}">{n}</button></h3>
+        <div class="in" id="in-{k}"><p><i>{act[0].upper() + act[1:]}.</i> {e(line)}</p><div class="chs">{cols}</div></div>
       </section>'''
     t = (ROOT / "tools" / "home.html").read_text(encoding="utf8")
     canon = load(next(b for b in lib["books"] if b["slug"] == "the-living-canon"))
-    tale = "".join(f"<li><time>{y}</time><p>{e(x)}</p></li>" for y, x in TALE)
-    for k, v in {"NAV": nav(""), "FOOT": FOOT, "TALE": tale, "BOOKS": cards, "TABS": tabs, "PANELS": panels, "SITE": lib["site"],
+    for k, v in {"NAV": nav(""), "FOOT": FOOT, "BOOKS": cards, "PANELS": panels, "SITE": lib["site"],
                  "META": json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")}.items():
         t = t.replace("{{" + k + "}}", v)
     (ROOT / "index.html").write_text(fresh(t), encoding="utf8")

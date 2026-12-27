@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Movement Thinking: the books of Dr. Freedom Cheteni</title>
-<meta name="description" content="We are moved before we think. Read the Movement Thinking books in full, search across them, and follow the five movements from one book to the next.">
+<title>Dr. Freedom Cheteni | Movement Thinking</title>
+<meta name="description" content="Freedom has arrived. The home of Dr. Freedom Cheteni and Movement Thinking. Read the books in full, follow the five movements, and make a move of your own.">
 <link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Movement Thinking">
-<meta property="og:description" content="We are moved before we think. The library of Dr. Freedom Cheteni's philosophy, readable in full.">
+<meta property="og:title" content="Freedom has arrived.">
+<meta property="og:description" content="Dr. Freedom Cheteni, creator of Movement Thinking.">
 <meta property="og:image" content="{{SITE}}/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -16,50 +16,53 @@
 (function(){var h=location.hash.slice(1);if(/^(ch\d+|app-[a-l]|preface|how-to-read|prologue|interlude|epilogue|home|ask|voice|instruments|moved|reel|margins|bench|boundary|practices|canon|course|corpus|search|glossary|edition|stand)(-p\d+)?$/.test(h))location.replace("books/the-living-canon/#"+h)})();
 document.documentElement.classList.add("js")</script>
 <script src="assets/site.js"></script>
+<script src="assets/wall.js"></script>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#books">Skip to the books</a>
 <div class="due" id="due" hidden></div>
-<header class="open">
-  <canvas id="field" aria-hidden="true"></canvas>
-  {{NAV}}
-  <div class="w lift">
-    <h1>We are moved before we think.</h1>
-    <p class="lead">Movement Thinking is the philosophy of learning and leadership created by Dr. Freedom Cheteni.</p>
-    <p class="first" id="first"></p>
-    <p class="act"><a class="btn" href="move/">Make a move</a><a href="#books">Read the books</a></p>
-  </div>
-</header>
+<div class="top" id="top">{{NAV}}</div>
+<header class="gate" id="gate"><div class="hold">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="say1"><h1>Freedom has arrived.</h1>
+  <p class="sub1">Dr. Freedom Cheteni, creator of Movement Thinking</p></div>
+  <a class="enter" href="#name">Enter</a>
+</div></header>
 <main>
-  <section class="w" id="books" aria-labelledby="bh"><h2 class="sr" id="bh">The books</h2>
+  <section class="named w" id="name">
+    <p class="big">His grandmother named him Freedom. She meant his life to be a contribution, so that others could be free.</p>
+    <p class="src">As his students printed it in 2015. <a href="books/your-name-is-freedom/#ch01-p4">Read “The Name”</a></p>
+  </section>
+  <section class="man" id="about"><img src="assets/freedom-cheteni.jpg" width="790" height="790" alt="Dr. Freedom Cheteni, smiling, in a black turtleneck and dark jacket, with a virtual reality headset on the bench behind him">
+    <div class="t"><h2>Dr. Freedom Cheteni</h2>
+    <p>At six, in his father’s library in Southern Africa, the first book he picked up was Paulo Freire’s <i>Pedagogy of the Oppressed</i>. He became a scientist, then a teacher. In 2017 he founded The VR School.</p>
+    <p>His philosophy, Movement Thinking, begins with a simple observation: people arrive already moving. The work of a school, a company or a government is to clear the path.</p>
+    <p><a href="story/">Follow his story</a></p></div>
+  </section>
+  <section class="hall w" id="books"><h2>The books</h2>
     <div class="shelf">{{BOOKS}}
     </div>
-    <p class="wide">The philosophy also runs through the other books of two series, <i>A Naturalistic Jurisprudence</i> and <i>Raising Humans in the Age of AI</i>. <a href="books/the-living-canon/#app-c">See how every book uses the five movements</a>.</p>
+    <p class="wide">The philosophy also runs through the other books of two series, <i>A Naturalistic Jurisprudence</i> and <i>Raising Humans in the Age of AI</i>. <a href="books/the-living-canon/#app-c">See how they connect</a>.</p>
   </section>
-  <section class="do" id="do"><div class="w"><div><h2>Don’t only read it. Make a move.</h2>
-    <p>Five short questions, one for each movement, turn something you care about into something you will do. You sign it, and leave with a card and a date to look back.</p></div>
-    <form action="move/"><label for="begin">What in you wants to begin?</label><textarea id="begin" name="begin" maxlength="180"></textarea><button class="btn">Go on to the next question</button></form></div>
+  <section class="dark" id="do"><div class="w"><h2>We are moved before we think.</h2>
+    <p class="first" id="first"></p>
+    <form action="move/"><label for="begin">What in you wants to begin?</label><textarea id="begin" name="begin" maxlength="180"></textarea>
+      <div class="end"><p>Five questions, then your signature. You leave with a card, and a day to look back.</p><button class="btn">Make a move</button></div></form></div>
   </section>
-  <section class="five" id="movements"><div class="w"><h2>Five movements run through every book</h2>
-    <p>Every act of a person or a community moves in this order. Choose one and follow it from book to book.</p>
-    <div class="tabs" role="tablist" aria-label="The five movements">{{TABS}}</div></div>
-    <div class="panels">{{PANELS}}
+  <section class="five" id="movements"><div class="w"><h2>Five movements, one living body</h2>
+    <p>Every act of a person or a people moves in this order. Choose one and follow it through the books.</p></div>
+    <div class="stones">{{PANELS}}
     </div>
-  </section>
-  <section class="tale w" id="story"><h2>It began in the margins of a draft</h2>
-    <ol>{{TALE}}</ol><p><a href="story/">Read the whole story, date by date</a></p>
   </section>
   <section class="find w" id="find"><h2>Find a passage</h2>
     <form role="search"><label class="sr" for="q">Search every book</label><input id="q" type="search" placeholder="integrity, ants, grandmother" autocomplete="off"><button class="btn">Search</button></form>
     <div id="out" aria-live="polite"></div>
   </section>
-  <section class="about" id="about"><div class="w"><div class="who"><img src="assets/freedom-cheteni.jpg" width="790" height="790" alt="Dr. Freedom Cheteni, smiling, in a black turtleneck and dark jacket, with a virtual reality headset on the bench behind him"><h2>Dr. Freedom Cheteni</h2></div><div class="t">
-    <p>He created Movement Thinking, and he founded The VR School in 2017. He taught biology and mathematics at Los Altos High School, where his students called him Mr. Free. <a href="story/">Read how the philosophy began</a>.</p>
-    <p>Movement Thinking is an account of action, learning and leadership. Every act of a person, a team or an institution moves through five dimensions named for the body: Soul, Brain, Heart, Muscles and Nerves. They work as one living organism.</p>
-    <p>It is not connected with the use of the same phrase in advertising and marketing. One is a way of selling. The other is a way of being human.</p>
-    <p>The books are drafted with AI assistance. Their authors make the final choices and answer for the text. Each edition goes through LegalAgento for human approval under the Signature Principle, and every book here says whether that has happened yet.</p>
-  </div></div></section>
+  <section class="last w"><h2>Humanity has not finished moving.</h2><div class="truth">
+    <p>Movement Thinking is a philosophy of learning and leadership. It is not connected with the use of the same phrase in advertising.</p>
+    <p>The books are drafted with AI assistance. Their authors make the final choices and answer for every word. Each edition goes through LegalAgento for human approval, and each book here says whether that has happened yet.</p></div>
+  </section>
 </main>
 {{FOOT}}
 <script type="application/json" id="meta">{{META}}</script>
@@ -69,12 +72,12 @@ var M=JSON.parse(document.getElementById("meta").textContent),$=function(q,r){re
 /* where this reader stopped: each book already keeps its progress in this browser */
 M.forEach(function(b){var last=-1,p=0;b.order.forEach(function(o,i){var v=0;try{v=+JSON.parse(localStorage.getItem(b.key+o[0]))||0}catch(e){}if(v>.02){last=i;p=v}});
   if(last<0)return;if(p>.9&&last<b.order.length-1)last++;var o=b.order[last],r=$('[data-slug="'+b.slug+'"] .resume'),a=document.createElement("a");a.href="books/"+b.slug+"/#"+o[0];a.textContent="Continue at "+o[1];r.appendChild(a);r.hidden=false});
-/* the five movements */
-var tabs=all(".tabs a"),panels=all(".panel");
-function pick(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;t.classList.add("m"+k);panels[k].classList.toggle("on",on)});if(focus)tabs[i].focus()}
-tabs.forEach(function(t,i){t.addEventListener("click",function(e){e.preventDefault();history.replaceState(null,"",t.getAttribute("href"));pick(i)});t.addEventListener("keydown",function(e){var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+5)%5,true)}else if(e.key===" "){e.preventDefault();pick(i)}})});
-function fromHash(){var i=panels.findIndex(function(p){return"#"+p.id===location.hash});pick(i<0?0:i);if(i>=0)panels[i].scrollIntoView()}
-addEventListener("hashchange",function(){if(panels.some(function(p){return"#"+p.id===location.hash}))fromHash()});fromHash();
+/* five standing stones: one stands open at a time */
+var stones=all(".stone"),wide=matchMedia("(min-width:900px)"),row=$(".stones");
+function pick(i){stones.forEach(function(s,k){s.classList.toggle("on",k===i);$("button",s).setAttribute("aria-expanded",k===i)});row.style.setProperty("--cols",stones.map(function(s,k){return k===i?"6.4fr":"1fr"}).join(" "))}
+stones.forEach(function(s,i){$("button",s).addEventListener("click",function(){if(!wide.matches&&s.classList.contains("on")){pick(-1);return}pick(i);history.replaceState(null,"","#"+s.id)})});
+function fromHash(){var i=stones.findIndex(function(s){return"#"+s.id===location.hash});if(i>=0){pick(i);$("#movements").scrollIntoView()}return i}
+if(fromHash()<0)pick(wide.matches?0:-1);addEventListener("hashchange",fromHash);
 /* search: passages load the first time they are needed */
 var idx=null,out=$("#out"),q=$("#q");
 function norm(s){return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[’]/g,"'")}
@@ -95,20 +98,17 @@ $(".find form").addEventListener("submit",function(e){e.preventDefault();show()}
 try{var L=JSON.parse(localStorage.getItem("mtsite:moves")||"[]"),today=new Date().toLocaleDateString("en-CA"),d=L.filter(function(m){return !m.after&&m.back<=today})[0];
 if(d){var el=$("#due"),w=document.createElement("div");w.className="w";w.append("You said you would look back today or before: “"+d.a[3]+"” ");var k=document.createElement("a");k.href="move/#past";k.textContent="Say what happened";w.append(k);el.append(w);el.hidden=false}}catch(e){}
 $("#do form").addEventListener("submit",function(e){e.preventDefault();try{sessionStorage.setItem("mtsite:begin",$("#begin").value)}catch(x){}location.href="move/"});
-/* the opening: two populations meet; you are one more point, and the page notices when you first move */
-var c=$("#field"),x=c.getContext("2d"),P=[],W,H,run=true,still=matchMedia("(prefers-reduced-motion:reduce)").matches,D=Math.min(devicePixelRatio||1,2),me=null,t0=performance.now(),noticed=false,met=new Set(),line=$("#first");
+/* the page notices when its visitor first moves */
+var t0=performance.now(),noticed=false,line=$("#first");
 function notice(){if(noticed||performance.now()-t0<120)return;noticed=true;var s=(performance.now()-t0)/1000;line.innerHTML="You moved <b>"+(s<60?s.toFixed(1)+" seconds":"about "+Math.round(s/60)+(s<90?" minute":" minutes"))+"</b> after this page opened. Had you decided to?"}
 ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(function(n){addEventListener(n,notice,{passive:true})});
-c.parentNode.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();me={x:e.clientX-r.left,y:e.clientY-r.top};if(still)draw()});
-c.parentNode.addEventListener("pointerleave",function(){me=null;if(still)draw()});
-function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);var n=Math.round(Math.min(150,W*H/7000));P=[];for(var i=0;i<n;i++){var a=i%5===0;P.push({a:a,x:W*(.42+.6*Math.pow((i*.618034)%1,.8)),y:H*((i*.754878)%1),u:Math.sin(i*7.1)*.16,v:Math.cos(i*5.3)*.16,p:0,q:0,r:a?3.4:2.5})}draw()}
-function fade(px){return W<760?.32:Math.max(.12,Math.min(1,(px/W-.42)*3))}
-function draw(){x.clearRect(0,0,W,H);var i,j,p,o,d;x.lineWidth=1;for(i=0;i<P.length;i++){p=P[i];if(!p.a)continue;for(j=0;j<P.length;j++){o=P[j];if(o.a)continue;d=Math.hypot(p.x-o.x,p.y-o.y);if(d<105){x.strokeStyle="rgba(255,255,255,"+(.42*(1-d/105)*fade(p.x))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke()}}}
-  if(me)P.forEach(function(p){d=Math.hypot(p.x-me.x,p.y-me.y);if(d<190){x.strokeStyle="rgba(255,201,143,"+(.9*(1-d/190))+")";x.lineWidth=1.4;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(me.x,me.y);x.stroke()}});
-  P.forEach(function(p){d=me?Math.hypot(p.x-me.x,p.y-me.y):999;x.globalAlpha=Math.max(fade(p.x),d<190?1-d/260:0);x.fillStyle=p.a?"#fff":"#f0a65a";x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});x.globalAlpha=1}
-function tick(){if(run){P.forEach(function(p){if(me){var a=me.x-p.x,b=me.y-p.y,d=Math.hypot(a,b);if(d<260&&d>46){p.p+=a/d*.035;p.q+=b/d*.035}}p.p*=.965;p.q*=.965;p.x+=p.u+p.p;p.y+=p.v+p.q;if(p.x<W*.4&&p.u<0||p.x>W+6&&p.u>0)p.u*=-1;if(p.y<-6&&p.v<0||p.y>H+6&&p.v>0)p.v*=-1});draw()}requestAnimationFrame(tick)}
-size();addEventListener("resize",function(){if(c.clientWidth!==W)size()});
-if(!still){if("IntersectionObserver"in window)new IntersectionObserver(function(e){run=e[0].isIntersecting}).observe(c);requestAnimationFrame(tick)}
+/* the gate: the visitor carries the light, and scrolling opens the passage */
+var gate=$("#gate"),hold=$(".hold"),top1=$("#top"),W=window.wall?wall($("#wall")):null,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,say=$(".say1"),ent=$(".enter");
+function pass(){var r=gate.getBoundingClientRect(),room=r.height-innerHeight,p=calm||room<20?0:Math.min(1,Math.max(0,-r.top/room)),o=Math.min(1,p*1.06);
+  if(W){W.open(o);hold.style.background=p>.8?"var(--bg)":"";$("#wall").style.visibility=p>=.93?"hidden":""}else hold.style.opacity=1-p;var f=Math.max(0,1-p*4.4);say.style.opacity=f;ent.style.opacity=f;ent.style.visibility=f?"":"hidden";
+  if(W)say.style.transform="scale("+(1+p*.35)+")";top1.classList.toggle("lit",calm?r.bottom<60:p>.62||r.bottom<60);top1.style.opacity=!calm&&p>.12&&p<.62?0:1;top1.style.pointerEvents=!calm&&p>.12&&p<.62?"none":""}
+addEventListener("scroll",pass,{passive:true});addEventListener("resize",pass);pass();
+if(W){hold.addEventListener("pointermove",function(e){W.light(e.clientX,e.clientY)},{passive:true});hold.addEventListener("pointerleave",function(){W.light(null)})}
 })();
 </script>
 </body>

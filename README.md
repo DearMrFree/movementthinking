@@ -10,6 +10,7 @@ The website at https://movementthinking.org. It holds the Movement Thinking book
 | `tools/home.html` | The home page's design and wording |
 | `tools/move.html`, `tools/story.html` | The Make a move practice and the story page. The story's dates come from the Living Canon's timeline |
 | `assets/site.css`, `assets/site.js` | Shared styles, Listen, and light or dark |
+| `assets/wall.js` | The stone wall that opens the home page, drawn in the manner of Great Zimbabwe |
 | `assets/bar.js` | The bar above every book that links the library together |
 
 `index.html`, `move/`, `story/`, `sitemap.xml`, `assets/books.json` and `assets/search/` are generated. Edit the sources, not these.
