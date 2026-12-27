@@ -8,16 +8,18 @@ The website at https://movementthinking.org. It holds the Movement Thinking book
 | `books/<slug>/` | One book: its own page, data, covers, PDF and EPUB |
 | `tools/build.py` | Rebuilds the home page, search, movement map and sitemap |
 | `tools/home.html` | The home page's design and wording |
+| `tools/move.html`, `tools/story.html` | The Make a move practice and the story page. The story's dates come from the Living Canon's timeline |
+| `assets/site.css`, `assets/site.js` | Shared styles, Listen, and light or dark |
 | `assets/bar.js` | The bar above every book that links the library together |
 
-`index.html`, `sitemap.xml`, `assets/books.json` and `assets/search/` are generated. Edit the sources, not these.
+`index.html`, `move/`, `story/`, `sitemap.xml`, `assets/books.json` and `assets/search/` are generated. Edit the sources, not these.
 
 ## Add a book
 
 1. Put the book's site in `books/<slug>/`, with `index.html`, its data file (`book.json` or `book.js`), a PDF, an EPUB and `cover-shelf.jpg` (720 × 1080).
 2. In its `index.html`, add this straight after `<body>`:
    `<script src="../../assets/bar.js" data-book="<slug>"></script>`
-3. Copy an entry in `library.json` and change the details. Set `approved` to `true` only once LegalAgento has approved the edition.
+3. Copy an entry in `library.json` and change the details. `pages` sets how thick the book looks on the shelf. Set `approved` to `true` only once LegalAgento has approved the edition.
 4. Run `python3 tools/build.py`, check the pages, then commit and push.
 
 The home page, the Books menu in every book, search and the five movements pick up the new book from there.

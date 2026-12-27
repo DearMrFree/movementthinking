@@ -15,149 +15,70 @@
 <script>/* Old links pointed at the canon when it lived at this address. */
 (function(){var h=location.hash.slice(1);if(/^(ch\d+|app-[a-l]|preface|how-to-read|prologue|interlude|epilogue|home|ask|voice|instruments|moved|reel|margins|bench|boundary|practices|canon|course|corpus|search|glossary|edition|stand)(-p\d+)?$/.test(h))location.replace("books/the-living-canon/#"+h)})();
 document.documentElement.classList.add("js")</script>
-<style>
-@font-face{font-family:"EB Garamond";src:url(assets/fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"EB Garamond";src:url(assets/fonts/eb-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"EB Garamond";src:url(assets/fonts/eb-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:light dark;--indigo:#232f78;--bg:light-dark(#fff,#0f1220);--ink:light-dark(#15172a,#eceef8);--muted:light-dark(#585c70,#a9aec6);--line:light-dark(#d9dcea,#2c3252);--link:light-dark(#2c3c9c,#a9b5ff);--draft:light-dark(#8f4a0d,#f0a65a);
---serif:"EB Garamond",Garamond,Georgia,serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--pad:max(4vw,18px)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
-a{color:var(--link);text-underline-offset:3px}
-h1,h2,h3,h4,p,ul{margin:0}
-h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.01em}
-:focus-visible{outline:3px solid #f0a65a;outline-offset:3px;border-radius:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#15172a;padding:12px}
-.w{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
-/* the opening: the canon's own picture, two fields meeting */
-.open{position:relative;background:var(--indigo);color:#fff;overflow:hidden}
-.open canvas{position:absolute;inset:0;width:100%;height:100%}
-.open .w{position:relative}
-.site{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:14px}
-.site a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:500;font-size:15px}
-.site a:hover{text-decoration:underline}
-.site .name{font:500 24px/1 var(--serif);margin-right:auto}
-.open h1{font-size:clamp(50px,9.2vw,132px);line-height:.92;letter-spacing:-.025em;max-width:9.5em;padding-top:clamp(36px,6vw,84px)}
-.open .lead{font:400 clamp(20px,1.9vw,25px)/1.45 var(--serif);max-width:33em;margin-top:clamp(20px,2.4vw,32px)}
-.open .w.lift{padding-bottom:210px}
-/* the shelf */
-.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:72px 56px;margin-top:-140px;position:relative}
-.book{display:grid;grid-template-columns:minmax(150px,236px) minmax(0,1fr);gap:28px;align-items:start}
-.cover{display:block;box-shadow:0 1px 2px rgb(10 14 40/.3),0 18px 44px rgb(10 14 40/.28);transition:transform .25s ease}
-.cover:hover{transform:translateY(-6px)}
-.cover img{display:block;width:100%;height:auto}
-.book:nth-child(-n+2) .info{padding-top:164px}
-.info>p+p{margin-top:10px}
-.edition{font-size:14px;color:var(--muted);line-height:1.4}.edition b{font-weight:600;color:var(--link);display:block}.edition.draft b{color:var(--draft)}
-.book h3{font-size:clamp(30px,2.7vw,38px);line-height:1.05;margin-top:8px}.book h3 a{color:inherit;text-decoration:none}.book h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}
-.sub{font:italic 20px/1.35 var(--serif);margin-top:6px}
-.by{font-size:14px;line-height:1.5;color:var(--muted)}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:18px!important}
-.go a:not(.btn){min-height:44px;display:inline-flex;align-items:center;gap:6px;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;background:light-dark(#232f78,#dfe4ff);color:light-dark(#fff,#15172a);border:0;border-radius:6px;font:600 16px var(--sans);text-decoration:none;cursor:pointer}
-.btn:hover{background:light-dark(#15172a,#fff)}
-.resume{font-size:15px}
-.wide{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;max-width:none}
-/* five movements */
-.five{margin-top:clamp(80px,9vw,130px)}
-.five .w>p{font:400 21px/1.5 var(--serif);max-width:36em;margin-top:14px}
-.tabs{display:none}
-.js .tabs{display:flex;gap:0 clamp(18px,3.4vw,52px);overflow-x:auto;margin-top:34px;scrollbar-width:none}
-.tabs a{font:500 clamp(30px,4.6vw,60px)/1 var(--serif);letter-spacing:-.01em;color:var(--muted);text-decoration:none;padding:12px 0 18px;flex:none}
-.tabs a:hover{color:var(--ink)}.tabs a[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -6px var(--mv)}
-.tabs a:focus-visible{outline-offset:-3px}
-.panels{color:#fff;margin-top:26px}.js .panels{margin-top:0}
-.m0{--mv:#94500f}.m1{--mv:#644985}.m2{--mv:#a03a38}.m3{--mv:#0a5c5c}.m4{--mv:#2b5594}
-.panel{background:var(--mv);padding:clamp(34px,4.4vw,60px) max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px 64px}
-.panel{scroll-margin-top:260px}
-.js .panel:not(.on){display:none}
-.say h3{font-size:clamp(40px,4vw,56px);line-height:1}.say h3 i{display:block;font-weight:400;font-size:.52em;margin-top:8px}
-.say p{font:400 21px/1.45 var(--serif);margin-top:18px;max-width:22em}
-.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:32px 44px}
-.chs h4{font:600 15px/1.4 var(--sans);padding-bottom:10px;border-bottom:1px solid rgb(255 255 255/.45)}
-.chs ul{list-style:none;padding:0}.chs li{border-bottom:1px solid rgb(255 255 255/.22)}
-.chs li a{display:block;color:#fff;text-decoration:none;font:400 21px/1.25 var(--serif);padding:12px 0}.chs li a:hover{text-decoration:underline;text-decoration-thickness:1px}
-.chs small{display:block;font:400 14px var(--sans);margin-top:3px}
-/* search */
-.find{padding-block:clamp(76px,8vw,120px)}
-.find form{display:flex;gap:10px;margin-top:26px;max-width:820px}
-.find input{flex:1;font:400 22px var(--serif);min-height:56px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
-.find input::placeholder{color:var(--muted);opacity:1}
-.find .btn{min-height:56px}
-#out{max-width:820px;margin-top:14px}#out>p{color:var(--muted);font-size:15px;margin-top:12px}
-.hit{padding:18px 0;border-bottom:1px solid var(--line)}.hit a{font:500 15px var(--sans)}.hit p{font:400 20px/1.5 var(--serif);margin-top:5px;overflow-wrap:anywhere}
-mark{background:light-dark(#ffe1bd,#6b3c0c);color:inherit}
-/* about */
-.about{border-top:1px solid var(--line);padding-block:clamp(60px,7vw,100px)}
-.about .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px 64px}
-.about .t p{font:400 21px/1.55 var(--serif);max-width:34em}.about .t p+p{margin-top:18px}
-footer{background:var(--indigo);color:#fff;font-size:14px;padding-block:34px}footer p{max-width:70ch}footer p+p{margin-top:8px}footer a{color:#fff}
-@media(max-width:860px){.panel,.about .w{grid-template-columns:1fr}}
-@media(max-width:560px){.shelf{gap:60px}.book{grid-template-columns:1fr;gap:20px}.cover{width:min(70%,260px)}.book:nth-child(-n+2) .info{padding-top:0}.open .w.lift{padding-bottom:180px}.site{gap:0 20px}.site .name{flex-basis:100%}.find form{flex-direction:column}.find input{flex:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover{transition:none}}
-</style>
+<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#books">Skip to the books</a>
+<div class="due" id="due" hidden></div>
 <header class="open">
   <canvas id="field" aria-hidden="true"></canvas>
-  <nav class="w site" aria-label="Main"><a class="name" href="./">Movement Thinking</a><a href="#books">Books</a><a href="#movements">Five movements</a><a href="#find">Search</a><a href="#about">About</a></nav>
+  <nav class="w site" aria-label="Main"><a class="name" href="./">Movement Thinking</a><span class="links"><a href="#books">Books</a><a href="move/">Make a move</a><a href="#movements">Five movements</a><a href="story/">Story</a><a href="#find">Search</a></span><span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>
   <div class="w lift">
     <h1>We are moved before we think.</h1>
-    <p class="lead">Movement Thinking is the philosophy of learning and leadership created by Dr. Freedom Cheteni. These are its books. Read them here in full.</p>
+    <p class="lead">Movement Thinking is the philosophy of learning and leadership created by Dr. Freedom Cheteni.</p>
+    <p class="first" id="first"></p>
+    <p class="act"><a class="btn" href="move/">Make a move</a><a href="#books">Read the books</a></p>
   </div>
 </header>
 <main>
   <section class="w" id="books" aria-labelledby="bh"><h2 class="sr" id="bh">The books</h2>
     <div class="shelf">
       <article class="book" data-slug="the-living-canon">
-        <a class="cover" href="books/the-living-canon/" tabindex="-1" aria-hidden="true"><img src="books/the-living-canon/cover-shelf.jpg" width="720" height="1080" alt=""></a>
+        <a class="cover" href="books/the-living-canon/" tabindex="-1" aria-hidden="true"><span class="obj" style="--d:44px"><img src="books/the-living-canon/cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
         <div class="info">
           <p class="edition"><b>First Edition</b> Approved through LegalAgento, December 6, 2026</p>
           <h3><a href="books/the-living-canon/">Movement Thinking</a></h3>
           <p class="sub">The Living Canon, from Peace Innovation to the Agentic Age</p>
           <p>The root volume. It follows the philosophy from the margins of a 2016 draft, where comments between colleagues became a theory, to the age of AI agents.</p>
           <p class="by">Dr. Freedom Cheteni</p>
-          <p class="by">15 chapters, 130,541 words</p>
+          <p class="by">15 chapters, 479 pages</p>
           <p class="go"><a class="btn" href="books/the-living-canon/#preface">Read</a><a href="books/the-living-canon/book.pdf">PDF<span class="sr"> of Movement Thinking</span></a><a href="books/the-living-canon/movement-thinking-first-edition.epub">EPUB<span class="sr"> of Movement Thinking</span></a></p>
           <p class="resume" hidden></p>
         </div>
       </article>
       <article class="book" data-slug="the-book-of-being">
-        <a class="cover" href="books/the-book-of-being/" tabindex="-1" aria-hidden="true"><img src="books/the-book-of-being/cover-shelf.jpg" width="720" height="1080" alt=""></a>
+        <a class="cover" href="books/the-book-of-being/" tabindex="-1" aria-hidden="true"><span class="obj" style="--d:36px"><img src="books/the-book-of-being/cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
         <div class="info">
           <p class="edition draft"><b>Digital edition r1</b> A longer edition awaits LegalAgento approval</p>
           <h3><a href="books/the-book-of-being/">The Book of Being</a></h3>
           <p class="sub">Integrity, Authenticity and Freedom in the Age of AI</p>
           <p>What a person is worth when knowledge is abundant and skill can be automated. It draws on the work of Werner Erhard, with his critics heard in full. It is not endorsed by him or by Landmark.</p>
           <p class="by">Dr. Freedom Cheteni, Ph.D.</p>
-          <p class="by">24 chapters, 114,552 words</p>
+          <p class="by">24 chapters, 401 pages</p>
           <p class="go"><a class="btn" href="books/the-book-of-being/#preface">Read</a><a href="books/the-book-of-being/book.pdf">PDF<span class="sr"> of The Book of Being</span></a><a href="books/the-book-of-being/the-book-of-being.epub">EPUB<span class="sr"> of The Book of Being</span></a></p>
           <p class="resume" hidden></p>
         </div>
       </article>
       <article class="book" data-slug="your-name-is-freedom">
-        <a class="cover" href="books/your-name-is-freedom/" tabindex="-1" aria-hidden="true"><img src="books/your-name-is-freedom/cover-shelf.jpg" width="720" height="1080" alt=""></a>
+        <a class="cover" href="books/your-name-is-freedom/" tabindex="-1" aria-hidden="true"><span class="obj" style="--d:35px"><img src="books/your-name-is-freedom/cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
         <div class="info">
           <p class="edition draft"><b>Living draft</b> Not yet approved for print or sale</p>
           <h3><a href="books/your-name-is-freedom/">Your Name Is Freedom</a></h3>
           <p class="sub">Movement Thinking and the One Idea for the Second Wave</p>
           <p>Twelve chapters set as conversations, in five parts named for Nelson Mandela’s drawings of hands. The thirteenth chapter is left for you to write.</p>
           <p class="by">Freedom Cheteni, PhD, and Makaziwe Mandela, PhD, in conversation with Esther AI (Agent Woj). Edited by Ahmed Allem</p>
-          <p class="by">12 chapters, 21,359 words</p>
+          <p class="by">12 chapters, 388 pages</p>
           <p class="go"><a class="btn" href="books/your-name-is-freedom/#foreword">Read</a><a href="books/your-name-is-freedom/your-name-is-freedom.pdf">PDF<span class="sr"> of Your Name Is Freedom</span></a><a href="books/your-name-is-freedom/your-name-is-freedom.epub">EPUB<span class="sr"> of Your Name Is Freedom</span></a></p>
           <p class="resume" hidden></p>
         </div>
       </article>
     </div>
     <p class="wide">The philosophy also runs through the other books of two series, <i>A Naturalistic Jurisprudence</i> and <i>Raising Humans in the Age of AI</i>. <a href="books/the-living-canon/#app-c">See how every book uses the five movements</a>.</p>
+  </section>
+  <section class="do" id="do"><div class="w"><div><h2>Don’t only read it. Make a move.</h2>
+    <p>Five short questions, one for each movement, turn something you care about into something you will do. You sign it, and leave with a card and a date to look back.</p></div>
+    <form action="move/"><label for="begin">What in you wants to begin?</label><textarea id="begin" name="begin" maxlength="180"></textarea><button class="btn">Go on to the next question</button></form></div>
   </section>
   <section class="five" id="movements"><div class="w"><h2>Five movements run through every book</h2>
     <p>Every act of a person or a community moves in this order. Choose one and follow it from book to book.</p>
@@ -184,6 +105,9 @@ footer{background:var(--indigo);color:#fff;font-size:14px;padding-block:34px}foo
         <div class="chs"><div><h4>Movement Thinking</h4><ul><li><a href="books/the-living-canon/#ch13">What the Margins Got Wrong<small>Chapter 13</small></a></li><li><a href="books/the-living-canon/#ch14">Five Movements<small>Chapter 14</small></a></li><li><a href="books/the-living-canon/#ch15">The Practice of Response<small>Chapter 15</small></a></li></ul></div><div><h4>The Book of Being</h4><ul><li><a href="books/the-book-of-being/#ch12">Authentic About Inauthenticity<small>Chapter 12</small></a></li><li><a href="books/the-book-of-being/#ch13">Rackets and the Story<small>Chapter 13</small></a></li><li><a href="books/the-book-of-being/#ch14">Already Listening<small>Chapter 14</small></a></li><li><a href="books/the-book-of-being/#ch15">The Need to Be Right<small>Chapter 15</small></a></li><li><a href="books/the-book-of-being/#ch16">Raising Humans III: Mirrors, Machines and Attention<small>Chapter 16</small></a></li></ul></div><div><h4>Your Name Is Freedom</h4><ul><li><a href="books/your-name-is-freedom/#ch09">The Steady Room<small>Chapter 9</small></a></li><li><a href="books/your-name-is-freedom/#ch10">The Island<small>Chapter 10</small></a></li><li><a href="books/your-name-is-freedom/#ch12">Your Hands<small>Chapter 12</small></a></li></ul></div></div>
       </section>
     </div>
+  </section>
+  <section class="tale w" id="story"><h2>It began in the margins of a draft</h2>
+    <ol><li><time>2016</time><p>Dr. Cheteni opens a draft at Stanford called “What is Peace Innovation?” His mentors answer in the margins.</p></li><li><time>2018</time><p>“Movement Thinking” has its earliest known public use, in a post about Jibo, the robot in his classroom.</p></li><li><time>2024</time><p>On the first episode of his podcast he says that every human being is a movement.</p></li><li><time>2026</time><p>The Living Canon gathers the philosophy in one book, made to keep changing.</p></li></ol><p><a href="story/">Read the whole story, date by date</a></p>
   </section>
   <section class="find w" id="find"><h2>Find a passage</h2>
     <form role="search"><label class="sr" for="q">Search every book</label><input id="q" type="search" placeholder="integrity, ants, grandmother" autocomplete="off"><button class="btn">Search</button></form>
@@ -225,13 +149,22 @@ function show(){var words=norm(q.value).split(/[^a-z0-9#']+/).filter(function(w)
       var re=new RegExp("("+words.map(function(w){return w.replace(/[#']/g,"\\$&")}).join("|")+")","gi");tx.split(re).forEach(function(s,i){if(i%2){var m=document.createElement("mark");m.textContent=s;p.appendChild(m)}else p.appendChild(document.createTextNode(s))});el.append(a,p);out.appendChild(el)})
   }).catch(function(){note.textContent="The books could not be loaded. Check your connection and search again."})}
 $(".find form").addEventListener("submit",function(e){e.preventDefault();show()});
-/* the opening field: two populations; a thread is drawn when one meets the other */
-var c=$("#field"),x=c.getContext("2d"),P=[],W,H,run=true,still=matchMedia("(prefers-reduced-motion:reduce)").matches,D=Math.min(devicePixelRatio||1,2);
-function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);var n=Math.round(Math.min(130,W*H/7500));P=[];for(var i=0;i<n;i++){var a=i%5===0;P.push({a:a,x:W*(.42+.6*Math.pow((i*.618034)%1,.8)),y:H*((i*.754878)%1),u:Math.sin(i*7.1)*.16,v:Math.cos(i*5.3)*.16,r:a?3.4:2.5})}draw()}
-function draw(){x.clearRect(0,0,W,H);var i,j,p,o,d;for(i=0;i<P.length;i++){p=P[i];if(!p.a)continue;for(j=0;j<P.length;j++){o=P[j];if(o.a)continue;d=Math.hypot(p.x-o.x,p.y-o.y);if(d<105){x.strokeStyle="rgba(255,255,255,"+(.42*(1-d/105)*fade(p.x))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke()}}}
-  P.forEach(function(p){x.globalAlpha=fade(p.x);x.fillStyle=p.a?"#fff":"#f0a65a";x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});x.globalAlpha=1}
+/* a move whose day has come */
+try{var L=JSON.parse(localStorage.getItem("mtsite:moves")||"[]"),today=new Date().toLocaleDateString("en-CA"),d=L.filter(function(m){return !m.after&&m.back<=today})[0];
+if(d){var el=$("#due"),w=document.createElement("div");w.className="w";w.append("You said you would look back today or before: “"+d.a[3]+"” ");var k=document.createElement("a");k.href="move/#past";k.textContent="Say what happened";w.append(k);el.append(w);el.hidden=false}}catch(e){}
+$("#do form").addEventListener("submit",function(e){e.preventDefault();try{sessionStorage.setItem("mtsite:begin",$("#begin").value)}catch(x){}location.href="move/"});
+/* the opening: two populations meet; you are one more point, and the page notices when you first move */
+var c=$("#field"),x=c.getContext("2d"),P=[],W,H,run=true,still=matchMedia("(prefers-reduced-motion:reduce)").matches,D=Math.min(devicePixelRatio||1,2),me=null,t0=performance.now(),noticed=false,met=new Set(),line=$("#first");
+function notice(){if(noticed||performance.now()-t0<120)return;noticed=true;var s=(performance.now()-t0)/1000;line.innerHTML="You moved <b>"+(s<60?s.toFixed(1)+" seconds":"about "+Math.round(s/60)+(s<90?" minute":" minutes"))+"</b> after this page opened. Had you decided to?"}
+["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(function(n){addEventListener(n,notice,{passive:true})});
+c.parentNode.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();me={x:e.clientX-r.left,y:e.clientY-r.top};if(still)draw()});
+c.parentNode.addEventListener("pointerleave",function(){me=null;if(still)draw()});
+function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);var n=Math.round(Math.min(150,W*H/7000));P=[];for(var i=0;i<n;i++){var a=i%5===0;P.push({a:a,x:W*(.42+.6*Math.pow((i*.618034)%1,.8)),y:H*((i*.754878)%1),u:Math.sin(i*7.1)*.16,v:Math.cos(i*5.3)*.16,p:0,q:0,r:a?3.4:2.5})}draw()}
 function fade(px){return W<760?.32:Math.max(.12,Math.min(1,(px/W-.42)*3))}
-function tick(){if(run){P.forEach(function(p){p.x+=p.u;p.y+=p.v;if(p.x<W*.4||p.x>W+6)p.u*=-1;if(p.y<-6||p.y>H+6)p.v*=-1});draw()}requestAnimationFrame(tick)}
+function draw(){x.clearRect(0,0,W,H);var i,j,p,o,d;x.lineWidth=1;for(i=0;i<P.length;i++){p=P[i];if(!p.a)continue;for(j=0;j<P.length;j++){o=P[j];if(o.a)continue;d=Math.hypot(p.x-o.x,p.y-o.y);if(d<105){x.strokeStyle="rgba(255,255,255,"+(.42*(1-d/105)*fade(p.x))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke()}}}
+  if(me)P.forEach(function(p){d=Math.hypot(p.x-me.x,p.y-me.y);if(d<190){x.strokeStyle="rgba(255,201,143,"+(.9*(1-d/190))+")";x.lineWidth=1.4;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(me.x,me.y);x.stroke()}});
+  P.forEach(function(p){d=me?Math.hypot(p.x-me.x,p.y-me.y):999;x.globalAlpha=Math.max(fade(p.x),d<190?1-d/260:0);x.fillStyle=p.a?"#fff":"#f0a65a";x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});x.globalAlpha=1}
+function tick(){if(run){P.forEach(function(p){if(me){var a=me.x-p.x,b=me.y-p.y,d=Math.hypot(a,b);if(d<260&&d>46){p.p+=a/d*.035;p.q+=b/d*.035}}p.p*=.965;p.q*=.965;p.x+=p.u+p.p;p.y+=p.v+p.q;if(p.x<W*.4&&p.u<0||p.x>W+6&&p.u>0)p.u*=-1;if(p.y<-6&&p.v<0||p.y>H+6&&p.v>0)p.v*=-1});draw()}requestAnimationFrame(tick)}
 size();addEventListener("resize",function(){if(c.clientWidth!==W)size()});
 if(!still){if("IntersectionObserver"in window)new IntersectionObserver(function(e){run=e[0].isIntersecting}).observe(c);requestAnimationFrame(tick)}
 })();

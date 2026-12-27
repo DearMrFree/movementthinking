@@ -27,7 +27,8 @@
         "cover.jpg": "cover.jpg",
         "cover-small.jpg": "cover-small.jpg",
         "thumb.jpg": "thumb.jpg"
-      }
+      },
+      "pages": 479
     },
     {
       "slug": "the-book-of-being",
@@ -52,7 +53,8 @@
         "cover-wrap.pdf": "cover-wrap.pdf",
         "cover-small.jpg": "cover-small.jpg",
         "thumb.jpg": "thumb.jpg"
-      }
+      },
+      "pages": 401
     },
     {
       "slug": "your-name-is-freedom",
@@ -87,7 +89,8 @@
       "stop_words": [
         "honorarium",
         "calendly"
-      ]
+      ],
+      "pages": 388
     }
   ]
 }
