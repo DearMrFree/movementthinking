@@ -35,6 +35,8 @@ Each book in `library.json` names its living version in Claude (`artifact`). A n
 
 *Movement Thinking: The Living Canon* is the First Edition, approved through LegalAgento under the Signature Principle on December 6, 2026. It changes only when a new printing is approved.
 
+*The Book of Being* is digital edition r1 (November 28, 2026) and asks search engines not to list it. A longer review draft, r2, waits for LegalAgento approval and is not in this repository.
+
 *Your Name Is Freedom* is a living draft and asks search engines not to list it. Dr. Maria Armstrong's invitation letter is held back from the site, PDF and EPUB until she gives written permission. When the draft is approved, set `approved` to `true`, remove the `robots` line near the top of its `index.html`, and rebuild.
 
 The books are drafted with AI assistance. The authors make every final choice.

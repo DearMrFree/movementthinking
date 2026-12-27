@@ -28,9 +28,12 @@ def load(book):
         t = re.sub(r"^\s*window\.BOOK\s*=\s*", "", t).rstrip().rstrip(";")
     return json.loads(t)
 
-def movement(s):
+def movement(s, D):
     if isinstance(s.get("mv"), int): return s["mv"]
-    v = str(s.get("movement") or s.get("part") or "").lower()
+    if s.get("kind") == "part": return None
+    v, parts = s.get("movement") or s.get("part") or "", D.get("parts")
+    if isinstance(parts, dict) and isinstance(parts.get(v), list): v = parts[v][1]
+    v = str(v).lower()
     return NAMES.index(v) if v in NAMES else None
 
 def main():
@@ -43,7 +46,7 @@ def main():
         D = load(b); base = f'books/{b["slug"]}/'
         for f in ("index.html", "cover-shelf.jpg", b["pdf"], b["epub"]):
             if not (ROOT / base / f).exists(): sys.exit(f'{b["slug"]}: missing {f}')
-        S = D["sections"]; mv = {s["id"]: movement(s) for s in S if movement(s) is not None}
+        S = D["sections"]; mv = {s["id"]: movement(s, D) for s in S if movement(s, D) is not None}
         chapters = [s for s in S if str(s.get("label", "")).startswith("Chapter")]
         bar.append({"slug": b["slug"], "title": b["title"], "edition": b["edition"], "mv": mv})
         for s in S:

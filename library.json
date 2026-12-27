@@ -30,6 +30,31 @@
       }
     },
     {
+      "slug": "the-book-of-being",
+      "title": "The Book of Being",
+      "subtitle": "Integrity, Authenticity and Freedom in the Age of AI",
+      "authors": "Dr. Freedom Cheteni, Ph.D.",
+      "edition": "Digital edition r1",
+      "edition_note": "A longer edition awaits LegalAgento approval",
+      "approved": false,
+      "about": "What a person is worth when knowledge is abundant and skill can be automated. It draws on the work of Werner Erhard, with his critics heard in full. It is not endorsed by him or by Landmark.",
+      "data": "book.json",
+      "start": "preface",
+      "pdf": "book.pdf",
+      "epub": "the-book-of-being.epub",
+      "progress_key": "bb:prog:",
+      "artifact": "9883602d-6a04-4acd-bf3d-c45bff05b86f",
+      "sync": "approved",
+      "files": {
+        "book.json": "book.json",
+        "book.md": "book-md.txt",
+        "book.pdf": "book.pdf",
+        "cover-wrap.pdf": "cover-wrap.pdf",
+        "cover-small.jpg": "cover-small.jpg",
+        "thumb.jpg": "thumb.jpg"
+      }
+    },
+    {
       "slug": "your-name-is-freedom",
       "title": "Your Name Is Freedom",
       "subtitle": "Movement Thinking and the One Idea for the Second Wave",

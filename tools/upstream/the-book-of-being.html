@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Book of Being</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a serious, living scripture for an age of machines; calm reading surface, one quiet picture.
+   IDEA: the clearing in which a world occurs.
+   PICTURE: a live interference field of teal dots that opens around an empty centre.
+   COLOUR and TYPE: white paper, deep ink, one teal accent; EB Garamond to read, Inter to operate. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fcfcfa,#0f1215);--paper:light-dark(#ffffff,#161a1e);--ink:light-dark(#14181c,#e9ebe8);--muted:light-dark(#5b636b,#a3abb2);
+  --line:light-dark(#e3e5e2,#2a3036);--accent:light-dark(#0d7d72,#4fd1bf);--accent-soft:light-dark(#e2f3f0,#123430);--warn:light-dark(#9a5b00,#f0b45a);
+  --serif:"EB Garamond",Garamond,Georgia,serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:2px}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:10px max(3vw,14px);display:flex;align-items:center;gap:14px}
+.brand{font:600 21px/1 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand small{font:500 11px var(--sans);color:var(--muted);margin-left:8px;letter-spacing:.02em}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{font-size:14px;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px}
+nav.main a.on{background:var(--accent-soft);color:var(--accent)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px}
+@media(max-width:980px){nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px;flex-direction:column}nav.main.open{display:flex}.menu-btn{display:block}}
+main{min-height:70vh}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+.kicker{font:600 12px var(--sans);color:var(--accent);margin:0 0 6px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);margin:.1em 0 .25em}
+h2{font-size:32px;margin:1.4em 0 .4em}
+h3{font-size:24px;margin:1.2em 0 .3em}
+.lede{font:400 clamp(19px,2vw,22px)/1.5 var(--serif);color:var(--ink);max-width:60ch}
+.muted{color:var(--muted)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);text-decoration:none;cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px) 0}
+.fig{position:relative;min-height:420px;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .cap{position:absolute;left:14px;bottom:12px;right:14px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--paper) 85%,transparent);padding:6px 10px;border-radius:8px}
+.title-xl{font:500 clamp(48px,7vw,84px)/1 var(--serif);margin:0}
+.subtitle{font:400 clamp(20px,2.2vw,26px)/1.3 var(--serif);margin:12px 0 8px;max-width:30ch}
+.byline{font-size:15px;color:var(--muted)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.fig{min-height:300px;order:2}}
+.epi-rot{border-left:3px solid var(--accent);padding:6px 0 6px 16px;margin:22px 0;font:italic 20px/1.45 var(--serif);max-width:52ch;min-height:4.5em}
+.epi-rot small{display:block;font:500 13px var(--sans);font-style:normal;color:var(--muted);margin-top:6px}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.way{display:block;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none}
+.way b{display:block;font:500 22px var(--serif);margin-bottom:4px}
+.way span{font-size:14px;color:var(--muted)}
+.toc-part{margin:26px 0 6px;font:600 13px var(--sans);color:var(--muted)}
+.toc-part b{color:var(--ink);font:500 20px var(--serif);display:block}
+.toc a{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;align-items:baseline}
+.toc a .l{flex:none;width:118px;font-size:13px;color:var(--muted)}
+.toc a .t{font:400 19px var(--serif)}
+.toc a .w{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+/* reading */
+.reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;padding-top:24px}
+.rail{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;padding-right:6px}
+.rail a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+.rail a.on{background:var(--accent-soft);color:var(--accent)}
+.rail a .bar{display:block;height:2px;background:var(--line);margin-top:4px;border-radius:2px;overflow:hidden}
+.rail a .bar i{display:block;height:100%;background:var(--accent)}
+.rail .rp{font:600 12px var(--sans);color:var(--muted);margin:14px 8px 4px}
+@media(max-width:980px){.reader{grid-template-columns:1fr}.rail{display:none}}
+.textcol{max-width:720px}
+.textcol .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 24px;font-size:14px;color:var(--muted)}
+.tool{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tool.on{border-color:var(--accent);color:var(--accent)}
+.prose{font:400 var(--fs)/1.62 var(--serif)}
+.prose p,.prose li{position:relative}
+.prose p{margin:0 0 .9em}
+.prose h2{font-size:1.5em;margin:1.6em 0 .5em}
+.prose h3{font-size:1.2em}
+.prose h4.epi-head{font:600 12px var(--sans);color:var(--accent);margin:0 0 6px;text-transform:none}
+.prose blockquote{margin:1.2em 0;padding:4px 0 4px 18px;border-left:3px solid var(--accent);font-style:italic}
+.prose blockquote.epigraph{border:0;padding:0;margin:0 0 2em;font-size:1.05em}
+.prose table{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);display:block;overflow-x:auto}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.prose .pn{position:absolute;left:-46px;top:.15em;width:38px;text-align:right;font:500 11px var(--sans);color:var(--muted);opacity:0;border:0;background:none;cursor:pointer;padding:2px}
+.prose p:hover>.pn,.prose li:hover>.pn,.prose .pn:focus{opacity:1}
+@media(max-width:820px){.prose .pn{display:none}}
+.prose .speaking{background:var(--accent-soft);border-radius:4px}
+.prose .flash{animation:fl 2s ease}
+@keyframes fl{from{background:var(--accent-soft)}to{background:transparent}}
+.exhibit-title{filter:blur(6px);user-select:none;transition:filter .4s}
+.exhibit-title.shown{filter:none;user-select:auto}
+.lift{display:inline-block;margin:0 0 1em;font:500 14px var(--sans)}
+.think{margin:40px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.think textarea,.ask textarea,input.q{width:100%;font:16px/1.5 var(--sans);padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:40px 0 60px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.pager small{display:block;color:var(--muted);font-size:12px}
+.sel-pop{position:absolute;z-index:30;display:none;gap:4px;background:var(--ink);padding:4px;border-radius:10px}
+.sel-pop button{background:none;border:0;color:var(--bg);padding:8px 10px;cursor:pointer;font-size:13px}
+/* ask */
+.ask{max-width:820px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.msg{margin:16px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.msg.me{background:var(--accent-soft);border-color:transparent}
+.msg .who{font:600 12px var(--sans);color:var(--muted);margin-bottom:6px}
+.msg .body{font:400 18px/1.6 var(--serif);white-space:pre-wrap}
+.msg .body a.cite{font:500 13px var(--sans);text-decoration:none;background:var(--accent-soft);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+/* cards and lists */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:16px;color:var(--ink);text-decoration:none;display:block}
+.card b{font:500 21px var(--serif);display:block}
+.card .meta{font-size:13px;color:var(--muted);margin:4px 0 8px}
+.tier{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.tl li{padding:4px 0 10px 16px;position:relative;font:17px/1.5 var(--serif)}
+.tl li::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl .d{font:600 13px var(--sans);color:var(--muted);margin-right:8px}
+.clock-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.clock-row .bar{position:relative;height:30px}
+.clock-row .seg{position:absolute;top:8px;height:14px;border-radius:7px;background:var(--accent)}
+.clock-row .yrs{position:absolute;top:-4px;font:600 13px var(--sans);white-space:nowrap}
+.clock-row .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media(max-width:600px){.clock-row{grid-template-columns:1fr}}
+.res{padding:12px 0;border-bottom:1px solid var(--line)}
+.res a{font:500 14px var(--sans);text-decoration:none}
+.res p{margin:4px 0 0;font:17px/1.5 var(--serif)}
+mark{background:var(--accent-soft);color:inherit}
+.gl dt{font:600 18px var(--serif);margin-top:14px}
+.gl dd{margin:2px 0 0;font:17px/1.5 var(--serif)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.wall .card{font:17px/1.45 var(--serif)}
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--paper);font-size:13px;color:var(--muted)}
+.stat b{display:block;font:500 26px var(--serif);color:var(--ink)}
+table.ct{border-collapse:collapse;width:100%;font-size:14px}
+table.ct th,table.ct td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.game{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ans{min-height:90px;border:1px dashed var(--line);border-radius:12px;padding:14px;font:18px/1.5 var(--serif)}
+footer.site{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#home">The Book of Being<small>Raising Humans in the Age of AI</small></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+  <nav class="main" id="nav"></nav>
+</div></header>
+<main id="app"><div class="wrap band"><p class="muted">Opening the book…</p></div></main>
+<div class="sel-pop" id="selPop"><button data-a="ask">Ask about this</button><button data-a="hear">Listen</button><button data-a="cite">Copy citation</button></div>
+<footer class="site"><div class="wrap" id="foot"></div></footer>
+<script>
+{
+"use strict";
+const app = document.getElementById("app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const store = {get(k, d){ try { const v = localStorage.getItem("bb:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem("bb:" + k, JSON.stringify(v)); } catch (e) {} }};
+let B = null, SEC = {}, IDX = [], caps = {sample: null, tts: null, downloads: null, db: null, user: null, room: null};
+const NAV = [["home","Home"],["prologue","Read"],["ask","Ask the Book"],["legends","Voices"],["wheel","The Wheel"],["covenant","The Covenant"],["table","Family Word"],["course","Course"],["room","Normativity Room"],["search","Search"],["glossary","Glossary"],["edition","Edition"]];
+const READ_IDS = () => B.sections.map(s => s.id);
+const shortLabel = s => s.kind === "chapter" || s.kind === "raising" ? s.label.replace("Chapter ", "Ch. ") : (s.label || s.title);
+
+function nav(active){
+  const n = document.getElementById("nav");
+  n.innerHTML = NAV.map(([k, l]) => `<a href="#${k}" class="${active === k ? "on" : ""}">${l}</a>`).join("");
+}
+document.getElementById("menuBtn").addEventListener("click", e => { const n = document.getElementById("nav"); n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", n.classList.contains("open")); });
+
+/* ---------- search index ---------- */
+const STOP = new Set("the a an and or of to in on for with at by from as is are was were be been it its this that these those he she they his her their not no but if then so than into about what which who whom how why when where can could would should may might will shall do does did".split(" "));
+const toks = s => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+let DF = {}, NDOC = 0;
+function buildIndex(){
+  IDX = [];
+  B.sections.forEach(s => s.paras.forEach(p => { const t = toks(p.text); IDX.push({sid: s.id, n: p.n, id: p.id, text: p.text, tf: t.reduce((m, w) => (m[w] = (m[w] || 0) + 1, m), {}), len: t.length}); }));
+  NDOC = IDX.length; DF = {};
+  IDX.forEach(d => Object.keys(d.tf).forEach(w => DF[w] = (DF[w] || 0) + 1));
+}
+function search(q, k, sid){
+  const qt = [...new Set(toks(q))]; if (!qt.length) return [];
+  const avg = IDX.reduce((a, d) => a + d.len, 0) / Math.max(1, NDOC);
+  const scored = [];
+  for (const d of IDX){
+    if (sid && d.sid !== sid) continue;
+    let s = 0;
+    for (const w of qt){ const f = d.tf[w]; if (!f) continue; const idf = Math.log(1 + (NDOC - DF[w] + .5) / (DF[w] + .5)); s += idf * (f * 2.2) / (f + 1.2 * (.25 + .75 * d.len / avg)); }
+    if (s > 0) scored.push([s, d]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+  return scored.slice(0, k || 20).map(x => x[1]);
+}
+const citeOf = d => `${shortLabel(SEC[d.sid])} ¶${d.n}`;
+
+/* ---------- home ---------- */
+function home(){
+  const eps = B.epigraphs || [];
+  const toc = tocHtml();
+  app.innerHTML = `<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">${esc(B.meta.series)}</p>
+      <h1 class="title-xl">${esc(B.meta.title)}</h1>
+      <p class="subtitle">${esc(B.meta.subtitle)}</p>
+      <p class="byline">${esc(B.meta.author)}</p>
+      <div class="epi-rot" id="epiRot"></div>
+      <div class="cta"><a class="btn" href="#prologue">Begin reading</a><a class="btn ghost" href="#ask">Ask the Book</a><a class="btn ghost" href="#course">Take the Course</a></div>
+    </div>
+    <div class="fig" id="rdFig"><canvas id="rd" aria-label="Rings of teal dots spreading around an open centre"></canvas><div class="cap" style="background:rgba(255,255,255,.92);padding:8px 12px;border-radius:8px">The clearing: waves from several sources meet and interfere. Being, in this book, is the open space in which a world occurs.</div></div>
+  </section>
+  <section class="band" style="border-top:1px solid var(--line)">
+    <h2 style="margin-top:0">Six ways in</h2>
+    <div class="ways">
+      <a class="way" href="#prologue"><b>Read from the start</b><span>The Prologue opens with a child who asks an oracle who she should be.</span></a>
+      <a class="way" href="#legends"><b>Meet the voices</b><span>Werner Erhard and the thinkers around him, each with a sourced record.</span></a>
+      <a class="way" href="#wheel"><b>The Wheel</b><span>Count your promises as spokes and see the Law of Integrity at work.</span></a>
+      <a class="way" href="#covenant"><b>The Covenant</b><span>Twelve commitments and a fifteen-minute daily practice.</span></a>
+      <a class="way" href="#table"><b>The Family Word</b><span>Five practices for home, and a wall of family promises.</span></a>
+      <a class="way" href="#course"><b>Take the Course</b><span>Family, classroom and university tracks.</span></a>
+    </div>
+  </section>
+  <section class="band" style="border-top:1px solid var(--line)"><h2 style="margin-top:0">Contents</h2>${toc}</section></div>`;
+  rotateEpigraphs(eps);
+  startRD(document.getElementById("rd"));
+}
+function tocHtml(){
+  let h = "", lastPart = "";
+  B.sections.forEach(s => {
+    const pk = s.part && B.parts[s.part] ? s.part : (s.kind === "appendix" ? "appendix" : "");
+    if (pk !== lastPart){
+      if (pk && B.parts[pk]){ const p = B.parts[pk]; h += `<div class="toc-part">${esc(p[0])} · ${esc(p[1])}, ${esc(p[2])}<b>${esc(p[3])}</b></div>`; }
+      else if (pk === "appendix") h += `<div class="toc-part">Back matter<b>Appendices</b></div>`;
+      lastPart = pk;
+    }
+    const done = store.get("prog:" + s.id, 0);
+    h += `<div class="toc"><a href="#${s.id}"><span class="l">${esc(s.label || "")}</span><span class="t">${esc(s.title)}</span><span class="w">${Math.max(1, Math.round(s.words / 230))} min${done > .9 ? " · read" : ""}</span></a></div>`;
+  });
+  return h;
+}
+let epiTimer = null;
+function rotateEpigraphs(eps){
+  const el = document.getElementById("epiRot"); if (!el) return;
+  if (!eps.length){ el.textContent = "Question everything—interrogate the answers, then put the questions on the stand. (Kenneth A. Taylor)"; return; }
+  let i = Math.floor(Math.random() * eps.length);
+  const show = () => { const e = eps[i % eps.length]; el.innerHTML = `“${esc(e.quote.replace(/^["“]|["”]$/g, ""))}”<small>${esc(e.by)} · <a href="#${esc(e.sid)}">opens ${esc(shortLabel(SEC[e.sid] || {label: e.sid}))}</a></small>`; i++; };
+  show(); clearInterval(epiTimer); epiTimer = setInterval(() => { if (!document.getElementById("epiRot")) return clearInterval(epiTimer); show(); }, 9000);
+}
+
+/* the clearing: interference of waves, drawn as a dot field */
+let rdStop = null;
+function startRD(cv){
+  if (rdStop) rdStop();
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark";
+  const col = dark ? "79,209,191" : "13,104,108";
+  let alive = true, t0 = performance.now();
+  const draw = now => {
+    const W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== W) cv.width = W; if (cv.height !== H) cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    const t = (now - t0) / 1000, step = Math.max(9, Math.round(Math.min(W, H) / 34)), cx = W * .55, cy = H * .42;
+    const S = [[cx, cy, 1], [W * .1, H * .2, .5], [W * .9, H * .95, .35]];
+    for (let y = 0, j = 0; y < H + step; y += step * .87, j++) for (let x = (j % 2 ? step / 2 : 0); x < W + step; x += step){
+      let f = 0; for (const [sx, sy, a] of S){ const r = Math.hypot(x - sx, y - sy) / (step * 2.6); f += a * Math.cos(r * 2 * Math.PI - t * 1.1) / (1 + .08 * r); }
+      const r0 = Math.hypot(x - cx, y - cy), hole = Math.min(1, Math.max(0, (r0 - step * 2.2) / (step * 1.6)));
+      const v = Math.max(0, (f + 1.2) / 2.6) * hole, rad = v * step * .48;
+      if (rad > .6){ ctx.fillStyle = `rgba(${col},${.35 + .65 * v})`; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); }
+    }
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce){ draw(t0 + 1000); return; }
+  let frames = 0; const loop = now => { if (!alive || !document.body.contains(cv)) return; draw(now); frames++; if (frames < 1800) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  rdStop = () => { alive = false; };
+}
+
+/* ---------- reading ---------- */
+let curSid = null;
+function readView(sid, pnum){
+  const s = SEC[sid]; if (!s) return notFound();
+  curSid = sid;
+  const ids = READ_IDS(), i = ids.indexOf(sid), prev = SEC[ids[i - 1]], next = SEC[ids[i + 1]];
+  const part = s.part && B.parts[s.part] ? B.parts[s.part] : null;
+  let rail = "", lp = "";
+  B.sections.forEach(x => { const pk = x.part || (x.kind === "appendix" ? "app" : ""); if (pk !== lp){ rail += pk && B.parts[pk] ? `<div class="rp">${esc(B.parts[pk][0])} · ${esc(B.parts[pk][1])}</div>` : pk === "app" ? `<div class="rp">Appendices</div>` : ""; lp = pk; } const pr = store.get("prog:" + x.id, 0); rail += `<a href="#${x.id}" class="${x.id === sid ? "on" : ""}">${esc(x.label ? x.label.replace("Chapter ", "") + ". " : "")}${esc(x.title)}<span class="bar"><i style="width:${Math.round(pr * 100)}%"></i></span></a>`; });
+  app.innerHTML = `<div class="wrap"><div class="reader"><aside class="rail">${rail}</aside>
+  <article class="textcol">
+    <p class="kicker">${part ? esc(part[0] + " · " + part[1] + ", " + part[2]) : s.kind === "appendix" ? "Back matter" : esc(s.kind === "interlude" ? "Interlude" : "")}</p>
+    <h1>${esc(s.label && s.kind !== "front" ? s.label + ": " : "")}${esc(s.title)}</h1>
+    ${s.dek ? `<p class="lede">${esc(s.dek)}</p>` : ""}
+    <div class="tools"><span>${Math.max(1, Math.round(s.words / 230))} min read · ${s.paras.length} ¶</span>
+      <button class="tool" id="fsDown" aria-label="Smaller text">A−</button><button class="tool" id="fsUp" aria-label="Larger text">A+</button>
+      <button class="tool tts-only" id="listen" hidden>Listen</button>
+      <a class="tool" href="#ask" id="askChap">Ask about this chapter</a></div>
+    <div class="prose" id="prose">${s.html}</div>
+    ${s.kind !== "appendix" ? `<div class="think"><h3 style="margin-top:0">Think it through with the book</h3><p class="note">Write what this chapter raised for you. The book will answer from its own text, with paragraph citations.</p><textarea id="thinkQ" rows="3" placeholder="What did this chapter make you wonder about your own child, class or work?"></textarea><div class="cta"><button class="btn" id="thinkGo">Think it through</button></div></div>` : ""}
+    <div class="pager">${prev ? `<a href="#${prev.id}"><small>Previous</small>${esc(prev.label ? prev.label + ": " : "")}${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#${next.id}" style="text-align:right"><small>Next</small>${esc(next.label ? next.label + ": " : "")}${esc(next.title)}</a>` : ""}</div>
+  </article></div></div>`;
+  const prose = document.getElementById("prose");
+  prose.style.setProperty("--fs", store.get("fs", 20) + "px");
+  prose.querySelectorAll("[data-p]").forEach(el => { const b = document.createElement("button"); b.className = "pn"; b.textContent = "¶" + el.dataset.p; b.title = "Copy a link to this paragraph"; b.addEventListener("click", ev => { ev.stopPropagation(); copyText(`${shortLabel(s)} ¶${el.dataset.p} — ${B.meta.title}, ${B.meta.rev}`); location.hash = el.id; }); el.prepend(b); });
+  prose.querySelectorAll(".exhibit-title").forEach(el => { const b = document.createElement("button"); b.className = "tool lift"; b.textContent = "Lift the title"; b.addEventListener("click", () => { el.classList.add("shown"); b.remove(); }); el.before(b); });
+  document.getElementById("fsUp").onclick = () => setFs(1); document.getElementById("fsDown").onclick = () => setFs(-1);
+  document.getElementById("askChap").onclick = e => { e.preventDefault(); openAsk({mode: "ask", chapter: sid}); };
+  const tg = document.getElementById("thinkGo"); if (tg) tg.onclick = () => { const q = document.getElementById("thinkQ").value.trim(); if (q) openAsk({mode: "ask", chapter: sid, q}); };
+  setupListen(s);
+  if (pnum){ const el = document.getElementById(`${sid}-p${pnum}`); if (el){ setTimeout(() => { el.scrollIntoView({block: "center"}); el.classList.add("flash"); }, 60); } }
+  else window.scrollTo(0, 0);
+  trackProgress(sid);
+}
+function setFs(d){ const v = Math.min(26, Math.max(16, store.get("fs", 20) + d)); store.set("fs", v); const p = document.getElementById("prose"); if (p) p.style.setProperty("--fs", v + "px"); }
+let progHandler = null;
+function trackProgress(sid){
+  if (progHandler) window.removeEventListener("scroll", progHandler);
+  progHandler = () => { const p = document.getElementById("prose"); if (!p) return; const r = p.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + 1))); if (f > store.get("prog:" + sid, 0)) store.set("prog:" + sid, Math.round(f * 100) / 100); };
+  window.addEventListener("scroll", progHandler, {passive: true});
+}
+function copyText(t){ try { navigator.clipboard.writeText(t).then(() => toast("Copied: " + t.slice(0, 60)), () => toast(t)); } catch (e) { toast(t); } }
+function toast(t){ let el = document.getElementById("toast"); if (!el){ el = document.createElement("div"); el.id = "toast"; el.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:90vw"; document.body.appendChild(el); } el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600); }
+
+/* listen */
+function setupListen(s){
+  const btn = document.getElementById("listen"); if (!btn || !caps.tts) return;
+  btn.hidden = false;
+  let on = false;
+  btn.onclick = async () => {
+    if (on){ try { caps.tts.stop(); } catch (e) {} return; }
+    const els = [...document.querySelectorAll("#prose [data-p]")];
+    const lines = els.map(el => ({text: el.innerText.replace(/^¶\d+/, "").trim().slice(0, 1900), id: el.id})).filter(l => l.text);
+    on = true; btn.classList.add("on"); btn.textContent = "Stop";
+    try { await caps.tts.speak(lines); } catch (e) {} finally { on = false; btn.classList.remove("on"); btn.textContent = "Listen"; document.querySelectorAll(".speaking").forEach(x => x.classList.remove("speaking")); }
+  };
+}
+
+/* selection popup */
+const pop = document.getElementById("selPop");
+document.addEventListener("mouseup", () => setTimeout(() => {
+  const sel = window.getSelection(); const t = sel ? sel.toString().trim() : "";
+  if (!t || t.length < 12 || !document.getElementById("prose") || !document.getElementById("prose").contains(sel.anchorNode)){ pop.style.display = "none"; return; }
+  const r = sel.getRangeAt(0).getBoundingClientRect(); pop.style.display = "flex"; pop.style.top = (scrollY + r.top - 46) + "px"; pop.style.left = Math.max(8, scrollX + r.left) + "px";
+  const pEl = sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest("[data-p]"); pop.dataset.text = t.slice(0, 1200); pop.dataset.pid = pEl ? pEl.id : "";
+}, 0));
+pop.addEventListener("click", e => {
+  const a = e.target.dataset.a; if (!a) return; const t = pop.dataset.text, pid = pop.dataset.pid; pop.style.display = "none";
+  const d = IDX.find(x => x.id === pid);
+  if (a === "ask") openAsk({mode: "explain", chapter: curSid, q: `Help me understand this passage${d ? " (" + citeOf(d) + ")" : ""}: “${t}”`});
+  if (a === "hear" && caps.tts) caps.tts.speak(t.slice(0, 1990)).catch(() => {});
+  if (a === "cite") copyText(`“${t.slice(0, 200)}${t.length > 200 ? "…" : ""}” (${B.meta.author.replace(", Ph.D.", "")}, ${B.meta.title}, ${d ? citeOf(d) : shortLabel(SEC[curSid])}, ${B.meta.rev})`);
+});
+
+/* ---------- Ask the Book ---------- */
+const MODES = {
+  ask: ["Ask", "Answer the reader's question from the book. Be direct and specific."],
+  explain: ["Explain it plainly", "Explain the idea or passage in plain language a 14-year-old could follow, with one concrete example from the book."],
+  socratic: ["Socratic seminar", "Do not lecture. Lead a Socratic seminar: ask one probing question at a time, build on the reader's answers, and bring in the book's passages as evidence. Keep each turn short."],
+  family: ["Family", "The reader will describe a real moment with their child. Help them think it through using the book's practices (The Family Word, the Twenty-Four-Hour Rule, Camera and Occurring, The Steady Room, the evening completion and the Twelve Commitments), its AI rules and the lives in the book. Be warm and practical; you are not a therapist; for any sign of crisis, point to a person and to the support resources the book lists."],
+  classroom: ["Classroom", "The reader is a teacher or school leader with an assignment, lesson or policy. Help them design it from the book's teaching modules, practices and AI rules, with concrete steps."],
+  objection: ["Strongest objection", "State the strongest objection to the book's argument on the reader's topic, fairly and at full strength, then show how the book answers it and where the objection still lands (see Appendix F)."]
+};
+let askState = {mode: "ask", chapter: null, msgs: []};
+function openAsk(o){ askState = {mode: o.mode || "ask", chapter: o.chapter || null, msgs: []}; location.hash = "ask"; if (o.q) setTimeout(() => { const ta = document.getElementById("askQ"); if (ta){ ta.value = o.q; runAsk(); } }, 80); }
+function askView(){
+  const s = askState.chapter ? SEC[askState.chapter] : null;
+  app.innerHTML = `<div class="wrap band"><div class="ask">
+  <p class="kicker">Talk to the book</p><h1>Ask the Book</h1>
+  <p class="lede">Claude answers from the text of <em>${esc(B.meta.title)}</em> and cites the paragraphs it used. Tap a citation to read the passage.</p>
+  <div class="modes" id="modes">${Object.entries(MODES).map(([k, m]) => `<button class="chip ${askState.mode === k ? "on" : ""}" data-m="${k}">${esc(m[0])}</button>`).join("")}</div>
+  ${s ? `<p class="note">Focused on ${esc(shortLabel(s))}: ${esc(s.title)} · <a href="#ask" id="clearChap">whole book</a></p>` : ""}
+  <div id="thread">${askState.msgs.map(renderMsg).join("")}</div>
+  <textarea id="askQ" rows="3" placeholder="${askState.mode === "family" ? "Describe a moment with your child…" : askState.mode === "classroom" ? "Describe the assignment, lesson or policy…" : "Ask anything about the book…"}"></textarea>
+  <div class="cta"><button class="btn" id="askGo">Ask</button><button class="btn ghost" id="askNew">New conversation</button></div>
+  <p class="note" id="askNote">${caps.sample ? "Answers come from the book's text and may still be wrong; check the cited paragraphs." : "Ask the Book works when this page is opened in Claude. Below, the book's own passages that match your question."}</p>
+  <div id="askFallback"></div></div></div>`;
+  document.getElementById("modes").onclick = e => { const m = e.target.dataset.m; if (!m) return; askState.mode = m; askState.msgs = []; askView(); };
+  const cc = document.getElementById("clearChap"); if (cc) cc.onclick = e => { e.preventDefault(); askState.chapter = null; askView(); };
+  document.getElementById("askGo").onclick = runAsk;
+  document.getElementById("askNew").onclick = () => { askState.msgs = []; askView(); };
+  document.getElementById("askQ").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) runAsk(); });
+}
+function linkCites(t){
+  return esc(t).replace(/\[([^\]]{2,40}?)\s*¶\s*(\d+)\]/g, (m, lab, n) => { const sid = labelToSid(lab.trim()); return sid ? `<a class="cite" href="#${sid}-p${n}">${esc(lab.trim())} ¶${n}</a>` : m; });
+}
+function labelToSid(lab){
+  const l = lab.toLowerCase().replace(/\.$/, "");
+  let m = l.match(/^(?:ch\.?|chapter)\s*(\d+)/); if (m) return "ch" + m[1];
+  for (const s of B.sections){ if (s.id === l) return s.id; if ((s.label || "").toLowerCase() === l || s.title.toLowerCase() === l) return s.id; }
+  m = l.match(/appendix\s*([a-g])/); if (m) return "app-" + m[1];
+  if (/prologue/.test(l)) return "prologue"; if (/epilogue/.test(l)) return "epilogue"; if (/interlude/.test(l)) return "interlude"; if (/preface/.test(l)) return "preface";
+  return null;
+}
+function renderMsg(m){ return `<div class="msg ${m.role === "user" ? "me" : ""}"><div class="who">${m.role === "user" ? "You" : "The book"}</div><div class="body">${m.role === "user" ? esc(m.content) : linkCites(m.content)}</div></div>`; }
+function passagesFor(q, k){ const hits = search(q, k || 10, askState.chapter || undefined); const more = askState.chapter ? search(q, 4) : []; const seen = new Set(); return [...hits, ...more].filter(d => !seen.has(d.id) && seen.add(d.id)); }
+function fmtPassages(list){ return list.map(d => `[${citeOf(d)}] ${d.text}`).join("\n\n"); }
+async function runAsk(){
+  const ta = document.getElementById("askQ"); const q = ta.value.trim(); if (!q) return;
+  ta.value = "";
+  askState.msgs.push({role: "user", content: q});
+  const thread = document.getElementById("thread"); thread.insertAdjacentHTML("beforeend", renderMsg({role: "user", content: q}));
+  if (!caps.sample){
+    const hits = search(q, 8);
+    document.getElementById("askFallback").innerHTML = hits.map(d => `<div class="res"><a href="#${d.id}">${esc(citeOf(d))} · ${esc(SEC[d.sid].title)}</a><p>${esc(d.text.slice(0, 320))}${d.text.length > 320 ? "…" : ""}</p></div>`).join("") || `<p class="note">No matching passages.</p>`;
+    return;
+  }
+  const out = document.createElement("div"); out.className = "msg"; out.innerHTML = `<div class="who">The book</div><div class="body">Reading…</div>`; thread.appendChild(out);
+  const body = out.querySelector(".body");
+  const passages = passagesFor(q + " " + askState.msgs.filter(m => m.role === "user").slice(-3).map(m => m.content).join(" "), 12);
+  const chap = askState.chapter ? SEC[askState.chapter] : null;
+  const contents = B.sections.map(s => `${shortLabel(s)} = ${s.title}`).join("; ");
+  const system = `You are "Ask the Book" for ${B.meta.title}: ${B.meta.subtitle}, by ${B.meta.author} (${B.meta.series}, revision ${B.meta.rev}). Answer ONLY from the book's text supplied in passages and tool results. Cite every claim with the paragraph label in square brackets exactly as given, e.g. [Ch. 7 ¶12] or [Prologue ¶3]. If the book does not say something, say so plainly and do not fill the gap from general knowledge about the people in it. Never invent quotations. Never state anything about a person's sexuality or gender beyond what the book says. Keep answers under 300 words unless asked. Plain text, no markdown headings.
+Mode: ${MODES[askState.mode][0]}. ${MODES[askState.mode][1]}
+Contents: ${contents}.${chap ? `\nThe reader is reading ${shortLabel(chap)}: ${chap.title}.` : ""}
+Passages:
+${fmtPassages(passages)}`;
+  const convo = askState.msgs.slice(-8).map((m, i, a) => ({role: m.role, content: i === a.length - 1 ? system + "\n\nReader: " + m.content : m.content}));
+  const tools = [
+    {name: "search_book", description: "Search the full text of the book; returns the best-matching paragraphs with their citation labels.", inputSchema: {type: "object", properties: {query: {type: "string"}}, required: ["query"]}, execute: ({query}) => fmtPassages(search(query, 8)).slice(0, 6000)},
+    {name: "read_paragraphs", description: "Read a range of paragraphs from one section. section is a section id such as ch7, prologue, interlude, epilogue, app-f; from and to are paragraph numbers.", inputSchema: {type: "object", properties: {section: {type: "string"}, from: {type: "number"}, to: {type: "number"}}, required: ["section", "from", "to"]}, execute: ({section, from, to}) => { const s = SEC[section]; if (!s) throw new Error("No such section"); return s.paras.filter(p => p.n >= from && p.n <= Math.min(to, from + 15)).map(p => `[${shortLabel(s)} ¶${p.n}] ${p.text}`).join("\n\n"); }}
+  ];
+  try {
+    const res = await caps.sample(convo, {tools, cache: false, onText: ({text}) => { body.innerHTML = linkCites(text); }});
+    const text = res && res.text ? res.text : body.textContent;
+    body.innerHTML = linkCites(text);
+    askState.msgs.push({role: "assistant", content: text});
+  } catch (e) {
+    body.textContent = e && e.code === "rate_limited" ? "The book needs a moment. Try again shortly." : e && e.code === "not_granted" ? "Ask the Book is turned off for this view." : "The book could not answer just now. Try again.";
+    askState.msgs.pop();
+  }
+}
+
+/* ---------- legends ---------- */
+function legendsView(){
+  app.innerHTML = `<div class="wrap band"><p class="kicker">The people in this book</p><h1>Voices</h1><p class="lede">Werner Erhard first, then the collaborators, philosophers, judges and elders whose work this book reads beside his. Each record is sourced; the full record is in the <a href="${esc(B.meta.corpus_url)}" target="_blank" rel="noopener">Werner Erhard corpus</a>.</p>
+  <div class="cards">${B.legends.map(l => `<a class="card" href="#legend-${esc(l.slug)}"><b>${esc(l.name)}</b><div class="meta">${esc(l.lifespan || "")}</div><span class="small">${esc(l.role)}</span></a>`).join("")}</div></div>`;
+}
+function legendView(slug){
+  const l = B.legends.find(x => x.slug === slug); if (!l) return notFound();
+  const ideas = (l.ideas || []).filter(Boolean), tl = l.timeline || [];
+  app.innerHTML = `<div class="wrap band" style="max-width:860px"><p class="kicker"><a href="#legends">Voices</a></p><h1>${esc(l.name)}</h1><p class="muted">${esc(l.lifespan || "")} · ${esc(l.role)}</p><p class="lede">${esc(l.summary)}</p>
+  <div class="cta"><a class="btn ghost" href="${esc(B.meta.corpus_url)}" target="_blank" rel="noopener">Sources and full record</a><button class="btn ghost" id="askLegend">Ask the book about ${esc(l.name.split(" ").slice(-1)[0])}</button></div>
+  ${ideas.length ? `<h2>Key ideas</h2><ul class="prose" style="--fs:18px">${ideas.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+  ${tl.length ? `<h2>Timeline</h2><ul class="tl">${tl.map(t => `<li><span class="d">${esc(t.date)}</span>${esc(t.event)}</li>`).join("")}</ul>` : ""}</div>`;
+  document.getElementById("askLegend").onclick = () => openAsk({mode: "ask", q: `What does the book say about ${l.name}, and why does this matter for raising children now?`});
+}
+
+/* ---------- the wheel (Law of Integrity) ---------- */
+function wheelView(){
+  const items = store.get("wheel", []);
+  app.innerHTML = `<div class="wrap band" style="max-width:1000px"><p class="kicker">Part II · Chapters 7 to 9</p><h1>The Wheel</h1>
+  <p class="lede">Erhard, Jensen and Zaffron compare integrity to a wheel: remove spokes and it runs less true. List what your word currently includes, then mark each spoke. Nothing leaves this device.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start" class="wheelgrid">
+  <div><div style="display:flex;gap:8px"><input class="q" id="wIn" maxlength="120" placeholder="A promise, an expectation, something you said is so"><button class="btn" id="wAdd">Add</button></div>
+  <div id="wList" style="margin-top:12px"></div>
+  <p class="note">Whole: kept. Honored: you could not keep it, said so quickly and cleaned up. Broken: not kept and not yet honored. See <a href="#ch9">Chapter 9</a>.</p></div>
+  <div><canvas id="wCv" width="420" height="420" style="width:100%;max-width:420px;aspect-ratio:1"></canvas><p class="lede" id="wScore" style="text-align:center"></p></div></div>
+  <p class="note">This is a mirror, not a measurement: the book's claim is about workability, and the number here is only the share of spokes you marked whole or honored.</p></div>`;
+  const save = () => store.set("wheel", items);
+  const render = () => {
+    document.getElementById("wList").innerHTML = items.map((it, i) => `<div class="res" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 220px;font:17px/1.4 var(--serif)">${esc(it.t)}</span>${["whole","honored","broken"].map(s => `<button class="chip ${it.s === s ? "on" : ""}" data-i="${i}" data-s="${s}">${s}</button>`).join("")}<button class="tool" data-x="${i}" aria-label="Remove">×</button></div>`).join("") || `<p class="note">No spokes yet. Start with three things you said you would do this week.</p>`;
+    document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { items[+b.dataset.i].s = b.dataset.s; save(); render(); });
+    document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { items.splice(+b.dataset.x, 1); save(); render(); });
+    const cv = document.getElementById("wCv"), c = cv.getContext("2d"), W = cv.width, R = W * .42, cx = W / 2, cy = W / 2;
+    const acc = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0d7d72", ink = getComputedStyle(document.body).color;
+    c.clearRect(0, 0, W, W);
+    const n = Math.max(items.length, 1), good = items.filter(x => x.s === "whole" || x.s === "honored").length;
+    const share = items.length ? good / items.length : 1;
+    const wob = 1 - share;
+    c.lineWidth = 6; c.strokeStyle = ink; c.beginPath();
+    for (let a = 0; a <= 64; a++){ const th = a / 64 * Math.PI * 2, r = R * (1 + wob * .09 * Math.sin(th * 3)); const x = cx + r * Math.cos(th), y = cy + r * Math.sin(th); a ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+    items.forEach((it, i) => { const th = i / n * Math.PI * 2 - Math.PI / 2; c.lineWidth = 3; c.setLineDash(it.s === "broken" ? [4, 8] : []); c.strokeStyle = it.s === "broken" ? "rgba(150,150,150,.5)" : it.s === "honored" ? acc : ink; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + R * .96 * Math.cos(th), cy + R * .96 * Math.sin(th)); c.stroke(); });
+    c.setLineDash([]); c.fillStyle = acc; c.beginPath(); c.arc(cx, cy, 14, 0, 7); c.fill();
+    document.getElementById("wScore").textContent = items.length ? `${good} of ${items.length} spokes whole or honored` : "";
+  };
+  const add = () => { const v = document.getElementById("wIn").value.trim().slice(0, 120); if (!v) return; items.push({t: v, s: "whole"}); document.getElementById("wIn").value = ""; save(); render(); };
+  document.getElementById("wAdd").onclick = add; document.getElementById("wIn").addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+  render();
+}
+
+/* ---------- the covenant (twelve commitments + daily practice) ---------- */
+const COMMIT = [
+  ["I am my word.", "I give my word carefully, I honor it fully, and when I cannot keep it, I say so and clean up what I have caused.", "ch8"],
+  ["I tell the truth about myself.", "I am authentic about my inauthenticities, and I say where I have been pretending.", "ch12"],
+  ["I separate what happened from what I made it mean.", "I live in the facts, examine my stories, and choose the meanings I will live by.", "ch13"],
+  ["I choose my listening.", "Before anyone speaks, I notice what I am already listening for, and I listen instead for commitment and possibility.", "ch14"],
+  ["I am cause in the matter.", "Whatever caused it, I am the one who will deal with it. I do not blame and I do not wait.", "ch17"],
+  ["I am given being by something bigger than myself.", "I commit my life to a future larger than my own interests, and I invite others in.", "ch17"],
+  ["I declare the future.", "I see the default future clearly, complete the past, and speak a future that was not going to happen anyway.", "ch18"],
+  ["I give up being right in order to be free.", "I look first for where I might be wrong, and I ask others to show me my blind spots.", "ch15"],
+  ["I lead from where I stand.", "I make clean requests and clean promises, listen generously, and acknowledge others.", "ch19"],
+  ["I build and repair relationships.", "A person is a person through other persons. I make broken relationships whole.", "ch23"],
+  ["I remain the one who decides.", "I use machines to extend my mind, never to replace my judgment; when they act in my name, I answer for them.", "ch22"],
+  ["I stand for a world that works for everyone.", "I raise the next generation whole, and I let my freedom carry a responsibility.", "ch24"]
+];
+function covenantView(){
+  const today = new Date().toISOString().slice(0, 10), d = store.get("day:" + today, {}), pick = store.get("commitWeek", 0);
+  app.innerHTML = `<div class="wrap band" style="max-width:980px"><p class="kicker">Book IX of the first draft · Chapter 24</p><h1>The Covenant</h1>
+  <p class="lede">Twelve commitments, chosen rather than commanded. Take one a week. The daily practice below takes about fifteen minutes and stays on this device.</p>
+  <div class="cards">${COMMIT.map((c, i) => `<div class="card" style="${i === pick ? "border-color:var(--accent)" : ""}"><div class="meta">Commitment ${["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][i]} · <a href="#${c[2]}">${esc(shortLabel(SEC[c[2]] || {label: c[2]}))}</a></div><b>${esc(c[0])}</b><p style="font:17px/1.5 var(--serif)">${esc(c[1])}</p><button class="tool ${i === pick ? "on" : ""}" data-pick="${i}">${i === pick ? "This week's commitment" : "Take this one this week"}</button></div>`).join("")}</div>
+  <h2>Today, ${esc(today)}</h2>
+  <div class="think" style="margin-top:0"><h3 style="margin-top:0">Morning declaration</h3>
+  <label class="small">Today I am committed to…</label><input class="q" data-k="m1" value="${esc(d.m1 || "")}">
+  <label class="small">Today I give my word to… (with a by-when)</label><input class="q" data-k="m2" value="${esc(d.m2 || "")}">
+  <label class="small">Today I choose to be…</label><input class="q" data-k="m3" value="${esc(d.m3 || "")}"></div>
+  <div class="think"><h3 style="margin-top:0">Evening completion</h3>
+  <label class="small">Acknowledge: three things I am grateful for, and one contribution I will acknowledge tomorrow</label><textarea rows="2" data-k="e1">${esc(d.e1 || "")}</textarea>
+  <label class="small">Account: which promises did I keep, honor or break?</label><textarea rows="2" data-k="e2">${esc(d.e2 || "")}</textarea>
+  <label class="small">Clean up: what will I do tomorrow to restore what broke?</label><textarea rows="2" data-k="e3">${esc(d.e3 || "")}</textarea>
+  <label class="small">Complete: one event, and the story I added to it</label><textarea rows="2" data-k="e4">${esc(d.e4 || "")}</textarea>
+  <p class="note">This day is complete. Tomorrow is a new beginning.</p></div></div>`;
+  app.querySelectorAll("[data-k]").forEach(el => el.addEventListener("input", () => { const cur = store.get("day:" + today, {}); cur[el.dataset.k] = el.value.slice(0, 600); store.set("day:" + today, cur); }));
+  app.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { store.set("commitWeek", +b.dataset.pick); covenantView(); });
+}
+async function setupGame(){
+  const live = document.getElementById("live"); if (!live) return;
+  if (!caps.room){ live.innerHTML = `<p class="note">The live game runs when this page is opened in Claude with others. The classroom version below works anywhere.</p>`; return; }
+  const code = store.get("gameCode", "") || "";
+  live.innerHTML = `<div class="think" style="margin-top:0"><h3 style="margin-top:0">Play live</h3><p class="note">Everyone opens this page and joins the same game name.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="q" id="gName" placeholder="Game name, e.g. room-12" value="${esc(code)}" style="max-width:260px"><button class="btn" id="gJoin">Join</button></div><div id="gBoard"></div></div>`;
+  document.getElementById("gJoin").onclick = async () => {
+    const nm = document.getElementById("gName").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40); if (!nm) return;
+    store.set("gameCode", nm);
+    try { if (game.room) game.room.leave(); } catch (e) {}
+    try { game.room = await caps.room.join("tp-" + nm); } catch (e) { toast("Could not join the game."); return; }
+    game.role = null; game.round = 1;
+    game.room.onPeers(ch => { game.peers = (ch && ch.peers) || []; renderBoard(); }, () => toast("The game connection ended."));
+    renderBoard();
+  };
+}
+function myState(){ return {role: game.role, round: game.round, q: game.q || "", a: game.a || "", guess: game.guess || ""}; }
+function pushState(){ try { game.room.presence(myState()); } catch (e) {} renderBoard(); }
+function renderBoard(){
+  const el = document.getElementById("gBoard"); if (!el || !game.room) return;
+  const ps = (game.peers || []).filter(p => p.kind !== "agent").map(p => ({...(p.presence || {}), you: !!(p.isMe && p.sameTab)}));
+  const byRole = r => ps.find(p => p.role === r);
+  const C = byRole("C"), X = byRole("X"), Y = byRole("Y");
+  const taken = r => ps.some(p => p.role === r && !p.you);
+  const roleBtns = ["C", "X", "Y"].map(r => `<button class="chip ${game.role === r ? "on" : ""}" data-role="${r}" ${taken(r) ? "disabled" : ""}>${r === "C" ? "Interrogator" : "Player " + r}</button>`).join("");
+  let h = `<div class="modes">${roleBtns}</div><p class="note">${ps.length} in the game · round ${game.round}</p>`;
+  if (game.role === "C") h += `<input class="q" id="gQ" placeholder="Type a question for X and Y"><div class="cta"><button class="btn" id="gAsk">Ask</button><button class="btn ghost" id="gNext">Next round</button></div>`;
+  if (game.role !== "C") h += `<p><b>Question:</b> ${esc(C && C.q || "waiting for the interrogator…")}</p>`;
+  if (game.role === "X" || game.role === "Y") h += `<input class="q" id="gA" placeholder="Your answer, as ${game.role}"><div class="cta"><button class="btn" id="gSend">Answer</button></div>`;
+  h += `<div class="game" style="margin-top:12px"><div class="ans"><b>X:</b> ${esc(X && X.a || "")}</div><div class="ans"><b>Y:</b> ${esc(Y && Y.a || "")}</div></div>`;
+  if (C && C.guess) h += `<p class="lede">The interrogator's verdict: ${esc(C.guess)}</p>`;
+  if (game.role === "C") h += `<input class="q" id="gG" placeholder="Your verdict: who is who, and why" style="margin-top:10px"><div class="cta"><button class="btn ghost" id="gGuess">Give verdict</button></div>`;
+  el.innerHTML = h;
+  el.querySelectorAll("[data-role]").forEach(b => b.onclick = () => { game.role = b.dataset.role; game.q = game.a = game.guess = ""; pushState(); });
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+  on("gAsk", () => { game.q = document.getElementById("gQ").value.trim().slice(0, 280); game.guess = ""; pushState(); });
+  on("gNext", () => { game.round++; game.q = ""; game.guess = ""; pushState(); });
+  on("gSend", () => { game.a = document.getElementById("gA").value.trim().slice(0, 400); pushState(); });
+  on("gGuess", () => { game.guess = document.getElementById("gG").value.trim().slice(0, 280); pushState(); });
+}
+
+/* ---------- family table (practices + shared wall) ---------- */
+const PRACTICES = [
+  ["Camera and Occurring", "Brain · anticipation · Trust", "Write what happened, only what a camera could record. Then write how it occurs for you.", "Ask the machine for the facts; keep the story yours to examine.", "ch4"],
+  ["The Family Word", "Soul · animation · Respect", "Three to five promises everyone in the family makes, adults included, posted where all can see.", "An agent that speaks for the family speaks the family's word.", "ch11"],
+  ["The Steady Room", "Nerves · responsiveness · Independence", "Ninety seconds: breathe, state the facts, name who is affected, choose the next kind move.", "A crisis goes to a person first, never only to a chatbot.", "ch16"],
+  ["The Twenty-Four-Hour Rule", "Muscles · enactment · Collaboration", "Within a day of knowing you will not keep a promise, say so and offer what you can do.", "The child drafts with AI if she likes; she signs only what she can explain.", "ch9"],
+  ["The Evening Completion", "Heart · attunement · Kindness", "At dinner: what was good today, what did you promise and do, and is there anything to make right?", "Devices away at the table, the adults' too.", "ch24"]
+];
+async function tableView(){
+  app.innerHTML = `<div class="wrap band"><p class="kicker">Appendix E, in practice</p><h1>The Family Word</h1><p class="lede">Five practices, one for each dimension of Movement Thinking, and five rules for AI at home.</p>
+  <div class="cards">${PRACTICES.map(p => `<div class="card"><div class="meta">${esc(p[1])}</div><b>${esc(p[0])}</b><p style="font:17px/1.5 var(--serif)">${esc(p[2])}</p><p class="small"><b style="font:600 13px var(--sans);display:inline">AI rule:</b> ${esc(p[3])}</p><a class="small" href="#${p[4]}">Read the chapter</a></div>`).join("")}</div>
+  <h2>The wall: one family promise each</h2><p class="note" id="wallNote">Readers add one promise their family keeps to each other.</p>
+  <div id="wallForm"></div><div class="wall" id="wall"></div></div>`;
+  const db = caps.db, user = caps.user;
+  if (!db){ document.getElementById("wallNote").textContent = "The shared wall appears when this page is opened in Claude."; return; }
+  let me = null; try { me = user ? await user.id() : null; } catch (e) {}
+  if (me){
+    document.getElementById("wallForm").innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="q" id="wallQ" maxlength="160" placeholder="In our family we promise: …" style="max-width:560px"><button class="btn" id="wallGo">Add to the wall</button></div>`;
+    document.getElementById("wallGo").onclick = async () => { const t = document.getElementById("wallQ").value.trim().slice(0, 160); if (!t) return; try { await db.doc("wall/" + me).set({text: t, at: Date.now()}); document.getElementById("wallQ").value = ""; toast("Added to the wall."); } catch (e) { toast("Only contributors can add to the wall."); } };
+  }
+  const wall = document.getElementById("wall"); const timer = setTimeout(() => { if (!wall.dataset.ok) wall.innerHTML = `<p class="note">The wall is quiet. Be the first to add a rule.</p>`; }, 10000);
+  try { db.collection("wall").orderBy("at", "desc").limit(60).onSnapshot(snap => { clearTimeout(timer); wall.dataset.ok = "1"; const docs = (snap.docs || snap || []).map(d => (d.data ? d.data() : d)); wall.innerHTML = docs.length ? docs.map(d => `<div class="card">${esc(d.text)}</div>`).join("") : `<p class="note">The wall is quiet. Be the first to add a rule.</p>`; }); } catch (e) { clearTimeout(timer); }
+}
+
+/* ---------- course ---------- */
+function courseView(){
+  const d = SEC["app-d"];
+  const chs = B.sections.filter(s => s.kind !== "appendix" && s.kind !== "front");
+  app.innerHTML = `<div class="wrap band" style="max-width:900px"><p class="kicker">Appendix D</p><h1>The Course</h1><p class="lede">Three tracks: a family course, a university or educator course, and a course for grades 9 to 12. Every chapter has a teaching module and a seminar with the book.</p>
+  <h2>Seminar with the book</h2><div class="cards">${chs.map(s => `<div class="card"><div class="meta">${esc(shortLabel(s))}</div><b style="font-size:18px">${esc(s.title)}</b><div class="cta" style="margin:10px 0 0"><a class="tool" href="#${s.id}">Read</a><button class="tool" data-sem="${s.id}">Seminar</button><label class="small"><input type="checkbox" data-done="${s.id}" ${store.get("done:" + s.id, false) ? "checked" : ""}> Done</label></div></div>`).join("")}</div>
+  ${d ? `<h2>The syllabus</h2><div class="prose" style="--fs:18px">${d.html}</div>` : ""}</div>`;
+  app.querySelectorAll("[data-sem]").forEach(b => b.onclick = () => openAsk({mode: "socratic", chapter: b.dataset.sem, q: `Lead me through a seminar on ${shortLabel(SEC[b.dataset.sem])}: ${SEC[b.dataset.sem].title}.`}));
+  app.querySelectorAll("[data-done]").forEach(c => c.onchange = () => store.set("done:" + c.dataset.done, c.checked));
+}
+
+/* ---------- normativity room ---------- */
+function roomView(){
+  const eps = B.epigraphs || [];
+  app.innerHTML = `<div class="wrap band" style="max-width:980px"><p class="kicker">The book's first readers</p><h1>The Normativity Room</h1><p class="lede">In the summer of 2017 the author and the philosopher Kenneth A. Taylor taught a course on normativity at Stanford to high school students from more than thirty countries. Each chapter of this book opens with one of their sentences.</p>
+  <div class="cards">${eps.map(e => `<a class="card" href="#${esc(e.sid)}"><span style="font:italic 19px/1.45 var(--serif);display:block">“${esc(e.quote.replace(/^["“]|["”]$/g, ""))}”</span><div class="meta" style="margin-top:8px">${esc(e.by)} · opens ${esc(shortLabel(SEC[e.sid] || {label: e.sid}))}</div></a>`).join("") || `<p class="note">The epigraphs are being set.</p>`}</div></div>`;
+}
+
+/* ---------- search ---------- */
+function searchView(){
+  const q0 = store.get("lastQ", "");
+  app.innerHTML = `<div class="wrap band" style="max-width:900px"><h1>Search</h1><input class="q" id="sq" placeholder="Search ${IDX.length.toLocaleString()} passages" value="${esc(q0)}"><p class="note" id="sc"></p><div id="sr"></div></div>`;
+  const run = () => { const q = document.getElementById("sq").value.trim(); store.set("lastQ", q); const hits = q ? search(q, 40) : []; const rx = toks(q).length ? new RegExp("\\b(" + toks(q).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi") : null;
+    document.getElementById("sc").textContent = q ? `${hits.length} passages` : "";
+    document.getElementById("sr").innerHTML = hits.map(d => `<div class="res"><a href="#${d.id}">${esc(citeOf(d))} · ${esc(SEC[d.sid].title)}</a><p>${rx ? esc(d.text.slice(0, 360)).replace(rx, "<mark>$1</mark>") : esc(d.text.slice(0, 360))}${d.text.length > 360 ? "…" : ""}</p></div>`).join(""); };
+  document.getElementById("sq").addEventListener("input", run); run(); document.getElementById("sq").focus();
+}
+
+/* ---------- glossary ---------- */
+function glossaryView(){
+  app.innerHTML = `<div class="wrap band" style="max-width:860px"><p class="kicker">Appendix C</p><h1>Glossary</h1><input class="q" id="gq" placeholder="Filter ${B.glossary.length} terms"><dl class="gl" id="gl"></dl></div>`;
+  const run = () => { const q = document.getElementById("gq").value.trim().toLowerCase(); document.getElementById("gl").innerHTML = B.glossary.filter(g => !q || (g.term + " " + g.def).toLowerCase().includes(q)).map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.def)} <a class="small" href="#${esc(g.pid)}">¶</a></dd>`).join(""); };
+  document.getElementById("gq").addEventListener("input", run); run();
+}
+
+/* ---------- edition ---------- */
+const CHANGES = [["r1", "2026-11-28", "First edition: Preface, How to Read This Book, Prologue, five Part openers with parables, twenty-four chapters, the Interlude, the Epilogue and Appendices A to G; digital edition with Ask the Book, Listen, Voices, The Wheel, The Covenant, the Family Word wall, the Course and the Normativity Room."]];
+function editionView(){
+  const M = B.meta;
+  app.innerHTML = `<div class="wrap band" style="max-width:920px"><p class="kicker">About this edition</p><h1>A living book</h1>
+  <p class="lede">This site is built from the book's source text. When the text changes, the reading text, search, glossary, course and print editions are rebuilt together, and the revision below identifies the exact text a citation quotes.</p>
+  <div class="stat"><div><b>${esc(M.rev)}</b>revision</div><div><b>${esc(M.built.slice(0, 10))}</b>built</div><div><b>${(M.words || 0).toLocaleString()}</b>words</div><div><b>${esc(M.print_pages || ("~" + M.pages))}</b>print pages (6×9)</div><div><b>${IDX.length.toLocaleString()}</b>passages</div></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 0"><img src="cover-small.jpg" alt="The cover of The Book of Being: rings of teal dots spreading around an open centre above the title" style="width:200px;border-radius:6px;border:1px solid var(--line);flex:none"><div style="flex:1 1 300px"><h3 style="margin-top:0">Print and e-book</h3><p class="prose" style="--fs:18px">The print edition is typeset for a 6 × 9 inch trim in EB Garamond, with part openers and a contents page; the EPUB reflows for any e-reader. The cover pattern is an interference field: waves from several sources meeting around an open centre, the clearing in which a world occurs.</p></div></div>
+  <div class="cta" id="dl"><button class="btn dl-only" data-f="book.pdf" data-n="The-Book-of-Being-print-6x9.pdf" hidden>Download the print PDF</button><button class="btn ghost dl-only" data-f="cover-wrap.pdf" data-n="The-Book-of-Being-print-cover-wrap.pdf" hidden>Download the print cover</button><button class="btn ghost dl-only" data-f="/_blob/f116ac41a6774aed7fe02e07983a0bfc" data-n="The-Book-of-Being.epub" hidden>Download the EPUB</button><button class="btn ghost dl-only" data-f="book.md" data-n="The-Book-of-Being.md" hidden>Download Markdown</button></div>
+  <p class="note" id="dlNote">${caps.downloads ? "" : "Downloads appear when this page is opened in Claude."}</p>
+  <h2>How to cite</h2><p class="prose" style="--fs:18px">${esc(M.author.replace(", Ph.D.", ""))}, <em>${esc(M.title)}: ${esc(M.subtitle)}</em> (${esc(M.imprint)}, 2026), ${esc(M.rev)}, Ch. 7 ¶12. Every paragraph has a number; hover over it to copy a link.</p>
+  <h2>Sources</h2><p class="prose" style="--fs:18px">Every date, number and quotation traces to the <a href="${esc(M.corpus_url)}" target="_blank" rel="noopener">research corpus</a>. Each chapter's Notes list the sources it relies on.</p>
+  <h2>How this book was made</h2><p class="prose" style="--fs:18px">The research corpus and the drafting of this edition were carried out with AI assistance (Claude, by Anthropic) under the author's direction, from his frameworks, his earlier books and his teaching. The author is responsible for the text.</p>
+  <h2>Changes</h2><table class="ct"><thead><tr><th>Revision</th><th>Date</th><th>What changed</th></tr></thead><tbody>${CHANGES.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join("")}</tbody></table>
+  <h2>Sections</h2><table class="ct"><thead><tr><th>Section</th><th style="text-align:right">Words</th></tr></thead><tbody>${B.sections.map(s => `<tr><td><a href="#${s.id}">${esc(s.full)}</a></td><td style="text-align:right">${s.words.toLocaleString()}</td></tr>`).join("")}</tbody></table></div>`;
+  if (caps.downloads){ app.querySelectorAll(".dl-only").forEach(b => { b.hidden = false; b.onclick = async () => { try { const r = await fetch(b.dataset.f); if (!r.ok) throw new Error(); const blob = await r.blob(); await caps.downloads.save({filename: b.dataset.n, data: blob}); } catch (e) { if (!(e && e.code === "declined")) toast("The download could not start."); } }; }); }
+}
+function notFound(){ app.innerHTML = `<div class="wrap band"><h1>Not found</h1><p><a href="#home">Return to the start</a></p></div>`; }
+
+/* ---------- router ---------- */
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  pop.style.display = "none"; document.getElementById("nav").classList.remove("open");
+  if (rdStop && h !== "home"){ rdStop(); rdStop = null; }
+  const pm = h.match(/^(.+)-p(\d+)$/);
+  if (SEC[h]){ nav(SEC[h].kind === "front" || SEC[h].kind === "appendix" ? "" : "prologue"); return readView(h); }
+  if (pm && SEC[pm[1]]){ nav("prologue"); return readView(pm[1], +pm[2]); }
+  if (h.startsWith("legend-")){ nav("legends"); return legendView(h.slice(7)); }
+  const views = {home, ask: askView, legends: legendsView, wheel: wheelView, covenant: covenantView, table: tableView, course: courseView, room: roomView, search: searchView, glossary: glossaryView, edition: editionView};
+  if (views[h]){ nav(h); views[h](); if (h !== "home" && !pm) window.scrollTo(0, 0); return; }
+  nav(""); notFound();
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- boot ---------- */
+async function lightUp(){
+  if (!window.claude || !window.claude.use) return;
+  const names = ["sample", "tts", "downloads", "db", "user"];
+  await Promise.all(names.map(async n => { try { caps[n] = await window.claude.use(n); } catch (e) { caps[n] = null; } }));
+  if (caps.tts){ try { caps.tts.onLine(({id}) => { document.querySelectorAll(".speaking").forEach(x => x.classList.remove("speaking")); const el = id && document.getElementById(id); if (el){ el.classList.add("speaking"); el.scrollIntoView({block: "center", behavior: "smooth"}); } }); } catch (e) {} }
+  const h = (location.hash || "#home").slice(1);
+  if (["ask", "edition", "table"].includes(h) || SEC[h] || /-p\d+$/.test(h)) route();
+}
+fetch("book.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
+  B = b; B.sections.forEach(s => SEC[s.id] = s); buildIndex();
+  document.getElementById("foot").innerHTML = `${esc(B.meta.title)} · ${esc(B.meta.author)} · ${esc(B.meta.imprint)} · ${esc(B.meta.rev)} · <a href="#edition">Edition and downloads</a>`;
+  route(); lightUp();
+}).catch(() => { app.innerHTML = `<div class="wrap band"><p>The book could not be loaded. Reload the page to try again.</p></div>`; });
+}
+</script>
+</body>
+</html>
