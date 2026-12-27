@@ -141,3 +141,7 @@ footer{background:var(--indigo);color:#fff;font-size:14px;padding-block:34px}foo
 @media(max-width:560px){.era li{grid-template-columns:1fr}.site .links{gap:0 18px}}
 @media(prefers-reduced-motion:reduce){.prac{transition:none}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the portrait */
+.who img{display:block;width:100%;max-width:420px;height:auto;margin-bottom:22px}
+.page-head .with{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:32px 56px;align-items:end}.page-head .with img{display:block;width:100%;height:auto}
+@media(max-width:860px){.page-head .with{grid-template-columns:1fr;gap:0}.page-head .with img{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(var(--pad)*-1)}}
