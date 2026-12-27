@@ -1,0 +1,240 @@
+{
+ "about": "Ledger of the Living Canon. The nightly agent appends entries; build.py renders them in Appendix I and on the Canon page. Kinds: founding, new-book, new-volume, revision, definition, practice, mapping, milestone, correction, crosswalk, feedback-request, edition.",
+ "entries": [
+  {
+   "date": "2026-12-06",
+   "kind": "founding",
+   "summary": "Working draft r0.1 assembled from the 2016 draft and its twenty comments, Dr. Cheteni's records, a research corpus on the Peace Innovation movement and its science, and a crosswalk of his books.",
+   "source": "this edition",
+   "movement": "all",
+   "affects": [
+    "all"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "definition",
+   "summary": "Canonical order fixed: Soul (animation), Brain (anticipation), Heart (attunement), Muscles (enactment), Nerves (response). Earlier books that used other orders are read against it.",
+   "source": "Dr. Cheteni's TRICK mapping (Dec 2026) and Raising Humans Vol. I",
+   "movement": "all",
+   "affects": [
+    "how-to-read",
+    "ch14"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "source",
+   "summary": "His personal Gmail and Drive read once with his sign-in. The lab's own record (2014–2018) is added to the corpus, sanitized: no students, minors, families, health, disputes or contact details.",
+   "source": "personal Gmail and Drive (mail2016.json)",
+   "movement": "all",
+   "affects": [
+    "corpus",
+    "timeline"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "correction",
+   "summary": "Credit story corrected. The 2016 draft continues the lab's own grounding paper (begun around 2013), which Quihuis noted on Oct 17, 2016 he had taken and reworked. Its framework passages are the lab's text, not copying. The 2016 drafts were team papers with co-author lists; none was published.",
+   "source": "Personal Drive, 'Peace Defined: PIL Paper 1', comments Oct 17–20, 2016",
+   "movement": "nerves",
+   "affects": [
+    "prologue",
+    "ch4",
+    "ch8",
+    "ch13",
+    "x4"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "The week before the margins: the PIL Paper 1 sprint of Oct 17–20, 2016, and the Nov 2–3 sequel (Paper 1.1, 'What is Peace Technology?', the PeaceTech subcomponent exercise).",
+   "source": "Personal Drive and Gmail, Oct–Nov 2016",
+   "movement": "muscles",
+   "affects": [
+    "prologue",
+    "ch4",
+    "ch10",
+    "ch14"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "The path to Design as Discovery documented: the Pre-Collegiate partnership doc (Sept 12, 2016), the Summer 2017 PeaceTech curriculum (Nov 4), the course offer (Nov 28) and Quihuis's description and TA docs (Nov 29).",
+   "source": "Personal Gmail and Drive, Sept–Nov 2016",
+   "movement": "heart",
+   "affects": [
+    "ch11"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "correction",
+   "summary": "'Ade' in his Oct 22, 2016 comment identified as very likely Ade Mabogunje of Stanford's Center for Design Research. The student collaborator credited for schematics is no longer named.",
+   "source": "Personal Gmail, 2016-07-26, Bogotá deck; privacy rule",
+   "movement": "brain",
+   "affects": [
+    "prologue",
+    "ch4",
+    "ch5",
+    "ch8"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "At Dr. Cheteni's direction, with LegalAgento approval: his former students (minors then, adults now) are named and shown in the best light. New Interlude, 'More Than Me', after Chapter 11, reading his students from 2012 to 2018 through the five movements; Eva Elfishawy credited for the 2016 draft's schematics; Jack Dacey and the Cardinal Impact founding team named. Health, family matters and disputes stay out; consent before any public edition.",
+   "source": "corpus/students.json; Dr. Cheteni, Dec 6, 2026",
+   "movement": "all",
+   "affects": [
+    "interlude",
+    "prologue",
+    "ch4",
+    "ch5",
+    "ch8",
+    "ch11"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "Both Drives searched for Peace Innovation Lab and Stanford material; scene detail added from the records: the lab's 2012 Buenos Aires workshop and Minerva proposal (Ch. 1); the 2014 Getting to Trust classroom, whiteboards described in words (Ch. 3, Ch. 15); the 2017 course's first weeks, the inclusion grant and his 2016 teaching plan (Ch. 11); the lab's spring 2015 high school cohort, Eva Elfishawy's schematics, the d.tech Demo Day canvas and the Jibo class (Interlude). The book now has a listening guide, a 'Your Move' section in every chapter and reader margin notes in the digital edition.",
+   "source": "data/scenes.json; data/students.json",
+   "movement": "all",
+   "affects": [
+    "ch1",
+    "ch3",
+    "ch11",
+    "interlude",
+    "ch15",
+    "how-to-read",
+    "all"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "consent",
+   "summary": "Dr. Cheteni confirmed that the former students named in the book have given consent; consent flags removed from the Interlude and Chapter 11.",
+   "source": "Dr. Cheteni, Dec 6, 2026",
+   "movement": "all",
+   "affects": [
+    "interlude",
+    "ch11"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "Appendix J, The Time Capsule: Los Altos High School biology and Algebra 2 student work from 2014-15, scored for value now and in a thousand years (idea, voice, method, moment). Six exhibits kept: a student's factor IX sequence (later the target of the first hemophilia B gene therapy), a ninth grader's progeria paper (the farnesyl step later blocked by the first progeria drug), papers on Down syndrome and on autism and Fragile X, two end-of-year reflections (restoring integrity; trying first), and the Algebra 2 mathography. Each exhibit carries a note for the reader in 3026.",
+   "source": "data/lahs.json",
+   "movement": "all",
+   "affects": [
+    "app-j",
+    "interlude"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "canon",
+   "summary": "The signature added as a sixth element of the canon, by Dr. Cheteni's decision: not a movement and no change to order or mappings; a movement is legitimate only when an accountable person signs for it and when its Heart reaches the people it acts upon, not only its own members. Heart definition extended outward. New critique 17 (a movement or a swarm?) answered in Appendix G. Proposed by Claude in Working with Claude, Part V.",
+   "source": "Chat with Claude, 2026-12-06 17:50 PT; data/record.json timeline",
+   "movement": "all",
+   "affects": [
+    "ch14",
+    "app-g",
+    "glossary"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "source",
+   "summary": "AI100 2026 report (Wooldridge et al., Stanford, Nov. 2026) added as a corpus source on Dr. Cheteni's instruction: data/ai100.json maps 27 findings to the five movements and the signature, with verified page numbers and book placements. New Appendix K, 'The Hundred-Year Mirror'; citations added in Ch. 11 (oral assessment, p. 72) and Ch. 14 (collective choice, human agency, oversight in science, pp. 15, 39, 47).",
+   "source": "data/ai100.json; the report PDF (127 pp.)",
+   "movement": "all",
+   "affects": [
+    "app-k",
+    "ch11",
+    "ch14"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "consent",
+   "summary": "Dr. Cheteni: consent granted for everything, covering every former student and family named in Appendices J and L.",
+   "source": "Dr. Cheteni, Dec 6, 2026",
+   "movement": "all",
+   "affects": [
+    "app-j",
+    "app-l"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "Appendix L, The Reflections: every end-of-year reflection by his 2014-15 Los Altos High School students found in his Drive and Gmail (four whole, one deleted and kept as an empty frame), every positive family note (12 messages, 8 families), four student letters asking for the next step, and the student magazine's March 2015 feature. The six Time Capsule students are acknowledged as contributors beside later FDA, CDC, NDSS, PNAS and LearnStorm findings, and the book states his case for high school students in peer-reviewed publication (Ch. 8, Interlude, Epilogue; objection 18 in Appendix G).",
+   "source": "data/reflections.json",
+   "movement": "nerves",
+   "affects": [
+    "app-l",
+    "app-j",
+    "interlude",
+    "ch8",
+    "epilogue",
+    "app-g",
+    "app-d"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "event",
+   "summary": "Handwritten letters added to Appendix L from Drive photographs: Period 2's promise to restore integrity (May 29, 2015) and his June 3 whiteboard answer that they had; the LAHS & MVHS Black Student Unions' card and certificate for his 'Contribution to Our Students' and the Nelson Mandela-Donnelly-Price Fellowship Award (May 30); Avery's gift tag (June 5); Andrea Cano's whiteboard letter and his summer class's card (July 2).",
+   "source": "data/reflections.json (handwritten)",
+   "movement": "nerves",
+   "affects": [
+    "app-l",
+    "interlude",
+    "app-d"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "edition",
+   "summary": "The Instruments added to the digital working draft, one per movement with the Signature at the center: Speak with the Book (Soul), Go First (Brain), the Time Capsule and Read Together (Heart), the Lab with the factor IX sequence, live ClinicalTrials.gov listings and the Junior Journal (Muscles), and the Stand, where readers rule on Appendix G's objections and sign (Nerves). Claude reads, argues and drafts; a person signs every ruling, editor's decision and wall entry. No canon definition changed.",
+   "source": "index.html; src/00b-how-to-read.md",
+   "movement": "nerves",
+   "affects": [
+    "how-to-read",
+    "app-g",
+    "app-j",
+    "ch8"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "edition",
+   "summary": "Moved by a Reader: every chapter's move becomes a loop through the five movements and the Signature. A reader says the move, seals a prediction, names who it is for, does it and comes back; the book unseals the prediction and reads the gap. Offered moves are ruled on at the Stand; the nightly agent drafts changes from ratified moves; only a change Dr. Cheteni signs is written into the book, and the passage then says a reader moved it. No canon definition changed.",
+   "source": "index.html; src/00b-how-to-read.md; agent/README.md",
+   "movement": "nerves",
+   "affects": [
+    "how-to-read",
+    "app-g",
+    "app-i"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "edition",
+   "summary": "First Edition approved through LegalAgento under the Signature Principle, as reported by Dr. Cheteni (\"approved legalagento, finalize\"), and cut from revision r1.2. Draft and review notices removed; quotations from Mark Nelson, Margarita Quihuis and Esther Wojcicki marked as reviewed; copyright page, cover and e-book record the edition. From here the fixed edition does not change; the agent revises the working draft of the next printing, and signed changes enter the edition only at the next approved printing.",
+   "source": "Dr. Cheteni, chat, December 6, 2026, 9:36 pm PT",
+   "movement": "nerves",
+   "affects": [
+    "preface",
+    "how-to-read",
+    "app-i"
+   ]
+  }
+ ]
+}
