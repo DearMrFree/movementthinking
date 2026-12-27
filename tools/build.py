@@ -8,7 +8,7 @@ Reads each book's own data file and writes:
   move/, story/           the practice and the story, from tools/move.html and tools/story.html
   sitemap.xml             the library's pages and the approved books
 """
-import html, json, re, sys
+import hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +21,14 @@ MOVES = [
 ]
 NAMES = [m[0].lower() for m in MOVES]
 e = lambda s: html.escape(str(s), quote=True)
+
+def fresh(t):
+    """Give each shared file a new address when it changes, so no visitor sees an old copy of it."""
+    def v(m):
+        f = ROOT / "assets" / m[2]
+        return f'{m[1]}{m[2]}?v={hashlib.sha256(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m[0]
+    t = re.sub(r'((?:href|src)="(?:\.\./)?assets/)([\w.-]+)"', v, t)
+    return re.sub(r'(src="books/[\w-]+/)(cover-shelf\.jpg)"', lambda m: f'{m[1]}{m[2]}?v={hashlib.sha256((ROOT / m[1][5:] / m[2]).read_bytes()).hexdigest()[:8]}"', t)
 
 def load(book):
     p = ROOT / "books" / book["slug"] / book["data"]
@@ -157,14 +165,14 @@ def main():
     for k, v in {"NAV": nav(""), "FOOT": FOOT, "TALE": tale, "BOOKS": cards, "TABS": tabs, "PANELS": panels, "SITE": lib["site"],
                  "META": json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")}.items():
         t = t.replace("{{" + k + "}}", v)
-    (ROOT / "index.html").write_text(t, encoding="utf8")
+    (ROOT / "index.html").write_text(fresh(t), encoding="utf8")
     for name, title, desc in (
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
         ("story", "The story of Movement Thinking", "How a 2016 draft at Stanford, and the comments in its margins, became the philosophy of Dr. Freedom Cheteni. Told date by date.")):
         t = (ROOT / "tools" / f"{name}.html").read_text(encoding="utf8")
         for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": FOOT, "ERAS": story(canon)}.items():
             t = t.replace("{{" + k + "}}", v)
-        (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(t, encoding="utf8")
+        (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
     urls = [f'{lib["site"]}/{p}' for p in ("", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
