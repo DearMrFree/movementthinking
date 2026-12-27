@@ -1,0 +1,35 @@
+{
+  "site": "https://movementthinking.org",
+  "books": [
+    {
+      "slug": "the-living-canon",
+      "title": "Movement Thinking",
+      "subtitle": "The Living Canon, from Peace Innovation to the Agentic Age",
+      "authors": "Dr. Freedom Cheteni",
+      "edition": "First Edition",
+      "edition_note": "Approved through LegalAgento, December 6, 2026",
+      "approved": true,
+      "about": "The root volume. It follows the philosophy from the margins of a 2016 draft, where comments between colleagues became a theory, to the age of AI agents.",
+      "data": "book.json",
+      "start": "preface",
+      "pdf": "book.pdf",
+      "epub": "movement-thinking-first-edition.epub",
+      "progress_key": "mt:prog:"
+    },
+    {
+      "slug": "your-name-is-freedom",
+      "title": "Your Name Is Freedom",
+      "subtitle": "Movement Thinking and the One Idea for the Second Wave",
+      "authors": "Freedom Cheteni, PhD, and Makaziwe Mandela, PhD, in conversation with Esther AI (Agent Woj). Edited by Ahmed Allem",
+      "edition": "Living draft",
+      "edition_note": "Not yet approved for print or sale",
+      "approved": false,
+      "about": "Twelve chapters set as conversations, in five parts named for Nelson Mandela’s drawings of hands. The thirteenth chapter is left for you to write.",
+      "data": "book.js",
+      "start": "foreword",
+      "pdf": "your-name-is-freedom.pdf",
+      "epub": "your-name-is-freedom.epub",
+      "progress_key": "ynf:prog:"
+    }
+  ]
+}
