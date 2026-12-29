@@ -409,7 +409,7 @@ function home(){
   <section class="band" style="border-top:1px solid var(--line)">
     <h2 style="margin-top:0">Play the book</h2>
     <p class="lede">Five instruments, one for each movement, and a signature at the center: you move first, Claude drafts, a person decides.</p>
-    <div class="ways">${INSTR.map(it => `<a class="way" href="#${it.id}"><b>${esc(it.name)}</b><span>${esc(MOVES[it.mv][1])} · ${esc(it.label)}. ${esc(it.line.split(". ")[0])}.</span></a>`).join("")}<a class="way" href="#instruments"><b>All the instruments</b><span>What each one does, and what is lit in your view right now.</span></a></div>
+    <div class="ways">${INSTR.map(it => `<a class="way" href="#${it.id}"><b>${esc(it.name)}</b><span>${esc(MOVES[it.mv][1])} · ${esc(it.label)}. ${esc(it.line.split(". ")[0].replace(/\.$/, ""))}.</span></a>`).join("")}<a class="way" href="#instruments"><b>All the instruments</b><span>What each one does, and what is lit in your view right now.</span></a></div>
   </section>
   <section class="band" style="border-top:1px solid var(--line)">
     <h2 style="margin-top:0">Six ways in</h2>

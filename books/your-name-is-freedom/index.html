@@ -688,7 +688,7 @@ function home(){
     <div class="five">${B.movs.map((p, i) => `<a class="mv" href="#move-${MVSLUG[i]}" style="--mv:${MVC[i]}"><b>${esc(p.movement)}</b><i>${esc(p.verb)}</i><p>${esc(MOVES[i][4])}</p></a>`).join("")}</div>
     <p class="note">And the signature, which is not a movement: an act that changes someone's life needs a person who will answer for it. <a href="#signature">Read the signature</a>.</p></section>
   ${homeCradleBand()}
-  <section class="band sep"><h2 style="margin-top:0">Play the book</h2><div class="ways">${INSTR.map(it => `<a class="way" href="#${it.id}"><b>${esc(it.name)}</b><span>${esc(MOVES[it.mv][0])}. ${esc(it.line.split(". ")[0])}.</span></a>`).join("")}<a class="way" href="#questions"><b>Twenty-four questions</b><span>What the room will ask, with short answers. Then ask your own.</span></a></div></section>
+  <section class="band sep"><h2 style="margin-top:0">Play the book</h2><div class="ways">${INSTR.map(it => `<a class="way" href="#${it.id}"><b>${esc(it.name)}</b><span>${esc(MOVES[it.mv][0])}. ${esc(it.line.split(". ")[0].replace(/\.$/, ""))}.</span></a>`).join("")}<a class="way" href="#questions"><b>Twenty-four questions</b><span>What the room will ask, with short answers. Then ask your own.</span></a></div></section>
   ${houseWaysBand()}
   <section class="band sep"><h2 style="margin-top:0">Contents</h2>${tocHtml()}</section></div>`;
   wireHomeCradle();

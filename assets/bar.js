@@ -3,11 +3,7 @@
   var me = document.currentScript, slug = me.dataset.book, base = new URL("../", me.src).href;
   var MV = ["Soul", "Brain", "Heart", "Muscles", "Nerves"];
   var st = document.createElement("style");
-  st.textContent = ".mtbar{background:#260b29;color:#fff;font:500 14px/1.3 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:0 max(3vw,14px);position:relative;z-index:40}" +
-    ".mtbar a,.mtbar summary{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.mtbar a:hover,.mtbar summary:hover{text-decoration:underline;text-underline-offset:3px}" +
-    ".mtbar :focus-visible{outline:2px solid #fff!important;outline-offset:-2px}.mtbar details{position:relative}.mtbar summary{list-style:none}.mtbar summary::-webkit-details-marker{display:none}.mtbar summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 0 0 8px}" +
-    ".mtbar .mtl{position:absolute;left:-12px;top:100%;background:#fff;box-shadow:0 12px 32px rgb(10 14 40/.28);border-radius:8px;padding:6px;width:min(320px,86vw);max-height:70vh;overflow:auto}" +
-    ".mtbar .mtl a{display:block;color:#240d27;padding:10px 12px;border-radius:6px}.mtbar .mtl a:hover{background:#f3e9f4;text-decoration:none}.mtbar .mtl a[aria-current]{background:#f3e9f4}.mtbar .mtl small{display:block;color:#6b5570;font-weight:400}.mtbar .mts{margin-left:auto}@media(max-width:620px){.mtbar .mts{margin-left:0;flex-basis:100%;border-top:1px solid rgb(255 255 255/.22)}}@media print{.mtbar{display:none}}";
+  st.textContent = "@font-face{font-family:Marcellus;src:url(" + base + "assets/fonts/marcellus-latin-400-normal.woff2) format(\"woff2\");font-display:swap}.mtbar{background:#260b29;color:#fff4e4;font:400 16px/1.3 Marcellus,Palatino,serif;display:flex;align-items:center;gap:0 26px;flex-wrap:wrap;padding:4px max(3vw,14px);position:relative;z-index:40}.mtbar a,.mtbar summary{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.mtbar>a:first-child{font-size:20px}.mtbar a:hover,.mtbar summary:hover{text-decoration:underline;text-decoration-color:#e9b872;text-underline-offset:6px}.mtbar :focus-visible{outline:2px solid #ffd9a0!important;outline-offset:2px}.mtbar details{position:relative}.mtbar summary{list-style:none}.mtbar summary::-webkit-details-marker{display:none}.mtbar summary::after,.mtmore>summary::after{content:\"\"!important;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 0 0 9px;display:inline-block}.mtbar .mtl{position:absolute;left:-16px;top:100%;background:#fff6ea;color:#260b29;box-shadow:0 24px 60px rgb(20 4 22/.42);padding:10px;width:min(400px,calc(100vw - 28px));max-height:76vh;overflow:auto}.mtbar .mtl a{display:grid;grid-template-columns:52px 1fr;gap:0 18px;align-items:center;padding:10px;font-size:20px}.mtbar .mtl a:hover,.mtbar .mtl a[aria-current]{background:#fbe6c8;text-decoration:none}.mtbar .mtl img{width:52px;height:78px;object-fit:cover;display:block;box-shadow:0 4px 12px rgb(38 11 41/.35)}.mtbar .mtl small{display:block;color:#6b5570;font:400 16px/1.35 \"EB Garamond\",Garamond,Georgia,serif;margin-top:3px}.mtbar .mtl .mtw{display:none;padding:6px 10px}.mtbar .mts{margin-left:auto}@media(max-width:760px){.mtbar .mtw{display:none}.mtbar .mtl .mtw{display:flex}.mtbar .mtl .mtw{font-size:18px}.mtbar{justify-content:space-between}.mtbar .mtl{left:auto;right:0}.mtbar .mts{margin-left:0;flex-basis:100%;border-top:1px solid rgb(255 217 160/.28)}}@media print{.mtbar{display:none}}body>header.top{background:var(--bg);backdrop-filter:none}body>header.top .in{min-height:64px;padding-block:8px}body>header.top .brand small{display:block;margin:5px 0 0;letter-spacing:0;font-size:12px}.mtmore{position:relative}.mtmore>summary{list-style:none;cursor:pointer;font-size:14px;padding:8px 9px;border-radius:8px;color:var(--ink)}.mtmore>summary::-webkit-details-marker{display:none}.mtmore>summary.on{background:var(--accent-soft);color:var(--accent)}.mtmore>div{position:absolute;right:0;top:calc(100% + 10px);background:var(--paper);border:1px solid var(--line);padding:12px;width:460px;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 24px 60px rgb(0 0 0/.18);z-index:30}.mtmore>div a{display:block;padding:9px 10px!important}.mtmore>div a:hover{text-decoration:underline;text-underline-offset:5px}nav.main.open{display:grid!important;grid-template-columns:1fr 1fr;max-height:calc(100vh - 70px);overflow:auto;align-items:stretch!important}nav.main.open details,nav.main.open .mm{display:contents!important}nav.main.open details.more>summary{display:none}nav.main.open a{min-height:44px;display:flex;align-items:center}@media(min-width:1000px){.strip5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.strip5>*{width:auto!important;min-width:0!important}}.prose a,.prose cite,.prose li,.prose p{overflow-wrap:anywhere}@media(max-width:980px){.reader{grid-template-columns:minmax(0,1fr)!important}}nav.main.open details::details-content{display:contents;content-visibility:visible}.mvitem .mvk{display:block;margin-bottom:8px}@media(max-width:820px){.five>:last-child:nth-child(odd){grid-column:1/-1}}.toc a .t{min-width:0;flex:1}@media(max-width:600px){.toc a{gap:10px}.toc a .l{width:78px}}.ways:has(>:nth-child(6):last-child),.ways:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.ways:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){.ways:has(>:nth-child(5):last-child){grid-template-columns:minmax(0,1fr)}}@media(max-width:899px){.ways:has(>:nth-child(6):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.ways.ways.ways:has(>:last-child){grid-template-columns:minmax(0,1fr)}}";
   document.head.appendChild(st);
   var bar = document.createElement("nav"); bar.className = "mtbar"; bar.setAttribute("aria-label", "Movement Thinking library");
   function link(href, text) { var a = document.createElement("a"); a.href = href; a.textContent = text; return a; }
@@ -15,17 +11,19 @@
   var dt = document.createElement("details"), sm = document.createElement("summary"), ls = document.createElement("div");
   sm.textContent = "Books"; ls.className = "mtl"; dt.append(sm, ls); bar.appendChild(dt);
   var same = link(base, ""); same.className = "mts"; same.hidden = true; same.style.display = "none"; bar.appendChild(same);
+  [["move/", "Make a move"], ["story/", "Story"]].forEach(function (w) { var a = link(base + w[0], w[1]); a.className = "mtw"; bar.insertBefore(a, same); });
   me.after(bar);
   document.addEventListener("click", function (e) { if (dt.open && !dt.contains(e.target)) dt.open = false; });
   dt.addEventListener("keydown", function (e) { if (e.key === "Escape") { dt.open = false; sm.focus(); } });
   fetch(base + "assets/books.json").then(function (r) { return r.json(); }).then(function (L) {
     var mine = null;
     L.forEach(function (b) {
-      var a = link(base + "books/" + b.slug + "/", b.title), s = document.createElement("small");
-      s.textContent = b.edition; a.appendChild(s);
+      var a = link(base + "books/" + b.slug + "/", ""), s = document.createElement("small"), t = document.createElement("span"), p = document.createElement("img");
+      p.alt = ""; p.loading = "lazy"; p.src = base + "books/" + b.slug + "/cover-shelf.jpg"; t.textContent = b.title; s.textContent = b.edition; t.appendChild(s); a.append(p, t);
       if (b.slug === slug) { a.setAttribute("aria-current", "page"); mine = b; }
       ls.appendChild(a);
     });
+    [].forEach.call(bar.querySelectorAll(".mtw"), function (w) { ls.appendChild(w.cloneNode(true)); });
     function paint() {
       var id = location.hash.slice(1).replace(/-p\d+$/, ""), m = mine && mine.mv[id];
       same.style.display = m == null || L.length < 2 ? "none" : ""; same.hidden = m == null;
@@ -33,4 +31,32 @@
     }
     addEventListener("hashchange", paint); paint();
   }).catch(function () {});
+
+  /* Each book's own menu, made calm: five ways in, and everything else under More. The book rebuilds its menu as the reader moves, so this follows it. */
+  var KEEP = ["home", "prologue", "foreword", "ask", "join", "search"];
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.getElementById("nav"), app = document.getElementById("app"), btn = document.getElementById("menuBtn");
+    if (!nav) return;
+    function roomy() { return !btn || getComputedStyle(btn).display === "none"; }
+    var eye = new MutationObserver(tidy);
+    function tidy() {
+      eye.disconnect();
+      var A = [].slice.call(nav.querySelectorAll("a"));
+      A.forEach(function (a) { if (a.hash === "#home") a.textContent = "Cover"; });
+      if (roomy() && A.length && !nav.querySelector(".mtmore")) {
+        var d = document.createElement("details"), s = document.createElement("summary"), box = document.createElement("div");
+        d.className = "mtmore"; s.textContent = "More"; d.append(s, box);
+        A.forEach(function (a) { if (KEEP.indexOf(a.hash.slice(1)) < 0) { box.appendChild(a); if (a.classList.contains("on")) s.className = "on"; } else nav.appendChild(a); });
+        [].forEach.call(nav.querySelectorAll("details.more"), function (o) { o.remove(); });
+        nav.appendChild(d);
+      } else if (!roomy() && nav.querySelector(".mtmore")) { A.forEach(function (a) { nav.appendChild(a); }); nav.querySelector(".mtmore").remove(); }
+      var own = nav.querySelector("details.more"); if (own) own.open = !roomy();
+      eye.observe(nav, { childList: true });
+    }
+    function shut() { var d = nav.querySelector(".mtmore"); if (d) d.open = false; if (nav.classList.contains("open")) { nav.classList.remove("open"); btn && btn.setAttribute("aria-expanded", "false"); } }
+    document.addEventListener("click", function (e) { var d = nav.querySelector(".mtmore"); if (d && d.open && !d.contains(e.target)) d.open = false; });
+    addEventListener("hashchange", shut);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+    addEventListener("resize", tidy); if (btn) btn.addEventListener("click", tidy); tidy();
+  });
 })();

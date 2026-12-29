@@ -48,7 +48,7 @@ def movement(s, D):
 NAVS = [("#books", "Books"), ("#movements", "Five movements"), ("move/", "Make a move"), ("story/", "Story"), ("#find", "Search")]
 
 def nav(up, here=""):
-    links = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t}</a>' for h, t in NAVS)
+    links = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t.replace("Five movements", "<i>Five movements</i><b>Movements</b>")}</a>' for h, t in NAVS)
     return (f'<nav class="w site" aria-label="Main"><a class="name" href="{up or "./"}">Movement Thinking</a><span class="links">{links}</span>'
             '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
@@ -57,7 +57,9 @@ def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
     return re.sub(r"(Raising) (Humans) ([IVX]+:)", "\\1\u00a0\\2\u00a0\\3", t)
 
-FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
+def foot(up):
+    ways = "".join(f'<a href="{up}{h}">{t}</a>' for h, t in NAVS)
+    return (f'<div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer">{ways}</nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
 
 def head(site, path, title, desc):
     return f'''<meta charset="utf-8">
@@ -105,6 +107,13 @@ def when(d):
     p = d.split("-")
     return p[0] if len(p) == 1 else f"{M[int(p[1]) - 1]} {p[0]}" if len(p) == 2 else f"{M[int(p[1]) - 1]} {int(p[2])}, {p[0]}"
 
+def slug(t):
+    return re.sub(r"[^a-z]+", "-", t.lower().replace("’", "")).strip("-")
+
+def index():
+    """The six parts of the story, each with the year it opens."""
+    return "".join(f'<li><a href="#{slug(t)}"><b>{p[0][:4]}</b>{e(t)}</a></li>' for t, _, _, _, p in ERAS)
+
 def story(canon):
     out = ""
     for title, line, ch, name, picks in ERAS:
@@ -114,7 +123,7 @@ def story(canon):
             hit = [t for t in canon["timeline"] if t["date"] == d and t.get("kind") == "author" and word in t["event"]]
             if not hit: sys.exit(f"story: no timeline entry for {k}")
             li += f'<li><time datetime="{d}">{when(d)}</time><p>{e(hit[0]["event"])}</p></li>'
-        out += (f'\n  <section class="era"><div class="w"><div class="side"><h2>{e(title)}</h2><p>{e(line)}</p>'
+        out += (f'\n  <section class="era" id="{slug(title)}"><div class="w"><div class="side"><h2>{e(title)}</h2><p>{e(line)}</p>'
                 f'<a href="../books/the-living-canon/#{ch}">Read “{e(name)}”</a></div><ol>{li}</ol></div></section>')
     return out
 
@@ -167,7 +176,7 @@ def main():
       </section>'''
     t = (ROOT / "tools" / "home.html").read_text(encoding="utf8")
     canon = load(next(b for b in lib["books"] if b["slug"] == "the-living-canon"))
-    for k, v in {"NAV": nav(""), "FOOT": FOOT, "BRICKS": bricks(lib), "BOOKS": cards, "PANELS": panels, "SITE": lib["site"],
+    for k, v in {"NAV": nav(""), "FOOT": foot(""), "BRICKS": bricks(lib), "BOOKS": cards, "PANELS": panels, "SITE": lib["site"],
                  "META": json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")}.items():
         t = t.replace("{{" + k + "}}", v)
     (ROOT / "index.html").write_text(fresh(t), encoding="utf8")
@@ -175,7 +184,7 @@ def main():
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
         ("story", "The story of Movement Thinking", "How a 2016 draft at Stanford, and the comments in its margins, became the philosophy of Dr. Freedom Cheteni. Told date by date.")):
         t = (ROOT / "tools" / f"{name}.html").read_text(encoding="utf8")
-        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": FOOT, "ERAS": story(canon)}.items():
+        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon), "INDEX": index()}.items():
             t = t.replace("{{" + k + "}}", v)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
