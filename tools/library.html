@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD}}
+<link rel="stylesheet" href="../assets/library.css">
+</head>
+<body class="lib">
+<a class="skip" href="#list">Skip to the shelf as a list</a>
+<main>
+<section id="room" aria-label="The library">
+  <canvas id="hall" aria-hidden="true"></canvas>
+  <div class="top libtop">{{NAV}}</div>
+  <div id="open1"><h1>My Father’s Library</h1><p>Paulo Freire was the first. I was six.</p></div>
+  <div id="cap"><button type="button" id="prev" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    <p aria-live="polite"><b></b><span></span></p><button type="button" id="next" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button type="button" class="btn" id="take">Take it down</button></div>
+  <aside id="panel" hidden aria-label="The book in your hands"><h2 tabindex="-1"></h2><p id="psub"></p><p id="pby"></p><p id="pabout"></p>
+    <p id="pways"></p>
+    <div id="pguess"><form id="gform"><label for="ginput">Before you open it, what do you expect it to ask of you?</label><span><input id="ginput" maxlength="140" autocomplete="off"><button>Go first</button></span></form><p id="gsaid" hidden></p></div>
+    <p id="faces"><button type="button" data-face="front">Front</button><button type="button" data-face="spine">Spine</button><button type="button" data-face="back">Back</button><button type="button" id="spin">Spin</button><button type="button" id="putback">Put it back</button></p></aside>
+  <div id="moves"><p id="line" aria-live="polite"></p><p id="after" hidden><a href="../move/">Make your next move</a><button type="button" id="again">Begin again</button></p>
+    <ol id="trail"><li><i></i>Soul<em class="sr"></em></li><li><i></i>Brain<em class="sr"></em></li><li><i></i>Heart<em class="sr"></em></li><li><i></i>Muscles<em class="sr"></em></li><li><i></i>Nerves<em class="sr"></em></li></ol></div>
+  <p class="sr" id="saylive" aria-live="polite"></p>
+</section>
+<section class="w" id="list"><h2>The shelf</h2><ol>{{LIST}}<li class="mine"><h3>The thirteenth place</h3><p>Think of the first book, teacher or sentence that moved you. Say its name, and what it set in motion.</p><p class="go"><a href="#yours" class="lift" onclick="document.getElementById('yours').showModal();return false">Place your book</a></p></li></ol></section>
+</main>
+<dialog id="yours" aria-labelledby="yh"><form id="yform"><h2 id="yh">The thirteenth place</h2><p>Name the book that first moved you. It will stand here beside Freire, in this browser, for you alone.</p>
+  <label>The book<input name="title" required maxlength="90" autocomplete="off"></label><label>Who wrote it<input name="by" maxlength="60" autocomplete="off"></label>
+  <label>What it set in motion<textarea name="moved" required maxlength="320" rows="3"></textarea></label><label>Your name<input name="who" maxlength="60" autocomplete="name"></label>
+  <p class="ways"><button class="btn">Put it on the shelf</button><button type="button" id="yshut">Not yet</button><button type="button" id="yout" hidden>Take my book away</button></p></form></dialog>
+{{FOOT}}
+<script type="application/json" id="shelfdata">{{SHELFDATA}}</script>
+<script type="module" src="../assets/library3d.js"></script>
+</body>
+</html>

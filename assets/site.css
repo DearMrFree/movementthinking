@@ -184,3 +184,9 @@ footer .ways a{color:#fff4e4;font:400 19px var(--cap);text-decoration:none;min-h
 @media(max-width:560px){.parts ol{grid-template-columns:repeat(2,minmax(0,1fr))}.find input{font-size:21px}footer .ways{display:grid;grid-template-columns:repeat(6,auto);gap:2px 14px}footer .ways a{white-space:nowrap;grid-column:span 2;justify-content:center}footer .ways a:nth-child(n+4){grid-column:span 3}}
 @media(max-width:560px){.steps{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 20px}}
 @media(max-width:350px){.site .links a{font-size:13px}}
+/* sentences that answer for themselves */
+.era details{max-width:44em}.era summary{list-style:none;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 70%,transparent);text-decoration-thickness:1px;text-underline-offset:7px;line-height:1.62}.era summary::-webkit-details-marker{display:none}.era summary:hover,.era [open]>summary{text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.ans{margin:16px 0 8px;padding:20px 24px;background:color-mix(in srgb,var(--gold) 15%,var(--bg))}.ans p+p{margin-top:12px}.ans b{display:block;font:400 17px/1.4 var(--cap);color:var(--link)}.ans .rec{font-style:italic;overflow-wrap:anywhere}
+.roomdoor{text-align:center;margin-top:34px}
+footer .ways{max-width:900px;margin-inline:auto}
+@media(max-width:560px){footer .ways{display:flex;gap:0 22px}}

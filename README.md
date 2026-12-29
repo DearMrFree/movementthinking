@@ -25,6 +25,34 @@ The website at https://movementthinking.org. It holds the Movement Thinking book
 
 The home page, the Books menu in every book, search and the five movements pick up the new book from there.
 
+## My Father's Library
+
+`library/` is a round stone room that turns. It begins with the first book he picked up at six, holds his own books and *A Naturalistic Jurisprudence*, and keeps a thirteenth place for the visitor's book, which stays in their browser. Each of the five movements is made by doing something: take a book down, say what you expect, listen, open or spin it, and answer with your own.
+
+- `library.json`: `first`, `books` (each with a `hold` block for its cloth, cover description and faces) and `jurisprudence`, whose covers load from stanfordpress.org and whose entries link back there.
+- `books/<slug>/3d/`: the faces and first pages used when a book is held. `*-type.webp` is the lettering alone, which gives it the gilt.
+- `tools/library.html`, `assets/library.css`: the page. `tools/src/`: the 3D code. After editing it, run `tools/bundle.sh`, then `tools/build.py`.
+
+The 3D code uses three.js (MIT license).
+
+## The wall that readers build
+
+`wall/` holds stones that readers earn by doing something. A reader fills in the form, which opens a letter in their own mail to the address in `library.json` (`letters`). The site stores nothing they write. Dr. Cheteni approves each one before it is laid:
+
+1. Save the letter as a text file and read it.
+2. `python3 tools/stone.py letter.txt --approve "Dr. Freedom Cheteni"`. Add `--changed "..."` when the move changed a chapter, and that chapter will say so.
+3. `python3 tools/build.py`, check, commit and push.
+
+The build stops if a stone has no approval, holds an email address or phone number, or gives a full name for anyone under 18. To take a stone out, delete its entry from `moves.json` and build again. The five newest also open in the home page's wall. Never lay an invented one.
+
+## Sentences that answer
+
+Each date on the story page opens to show the record it rests on, where the Living Canon says it, and who approved that edition. `PROOF` in `tools/build.py` points to the book's own source notes and the build stops if a note has moved.
+
+## With your eyes closed
+
+`listen/` is the site as a walk in sound. The words are in `tools/journey.json`; the sounds are made in the browser by `assets/listen.js`. The browser's voice reads it until a step is given an `"audio"` file, such as a recording of Dr. Cheteni.
+
 ## Bricks
 
 `bricks.json` holds the live bricks in the wall, twelve at most. Each has an `id` (its link is `movementthinking.org/#brick-<id>`), a `name`, one `line`, and a door: `to` with a `go` label, a `list` of links, or `"library": true` for every free book. `wide` and `narrow` place it on large and small screens: how far left or right of center, and which course of stone. Nothing on the site announces them.

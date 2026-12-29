@@ -28,7 +28,13 @@
         "cover-small.jpg": "cover-small.jpg",
         "thumb.jpg": "thumb.jpg"
       },
-      "pages": 479
+      "pages": 479,
+      "hold": {
+        "short": "Cheteni",
+        "cloth": "#07071a",
+        "look": "On the cover, one endless cord of golden strands turns through five loops and returns to where it began, against an indigo night.",
+        "spine": 1
+      }
     },
     {
       "slug": "the-book-of-being",
@@ -54,7 +60,13 @@
         "cover-small.jpg": "cover-small.jpg",
         "thumb.jpg": "thumb.jpg"
       },
-      "pages": 401
+      "pages": 401,
+      "hold": {
+        "short": "Cheteni",
+        "cloth": "#081216",
+        "look": "On the cover, an adult and a child walk hand in hand toward a round gateway of golden light, set in dark stone.",
+        "spine": 1
+      }
     },
     {
       "slug": "your-name-is-freedom",
@@ -90,7 +102,153 @@
         "honorarium",
         "calendly"
       ],
-      "pages": 388
+      "pages": 388,
+      "hold": {
+        "short": "Cheteni & Mandela",
+        "cloth": "#10191d",
+        "look": "On the cover, Nelson Mandela’s drawing of two hands breaking free, beside a portrait of Freedom Cheteni smiling.",
+        "by": "Freedom Cheteni and Makaziwe Mandela",
+        "bands": [
+          [
+            0,
+            0.37
+          ],
+          [
+            0.88,
+            1
+          ]
+        ]
+      }
     }
-  ]
+  ],
+  "first": {
+    "slug": "pedagogy-of-the-oppressed",
+    "title": "Pedagogy of the Oppressed",
+    "by": "Paulo Freire",
+    "short": "Freire",
+    "cloth": "#6b2a17",
+    "pages": 330,
+    "kicker": "The first book",
+    "about": "At six, Freedom Cheteni picked this up from his father’s library in Southern Rhodesia. It was the first. A six-year-old can take from such a book its title, its weight, and the knowledge that the adults around him keep such books.",
+    "backTitle": "The first book, at six",
+    "look": "A plain cloth copy, made for this shelf.",
+    "read": "books/the-living-canon/#ch2",
+    "readText": "Read “Freire at Six”"
+  },
+  "jurisprudence": [
+    {
+      "slug": "norms-of-judging-in-the-agentic-age",
+      "title": "Norms of Judging in the Agentic Age",
+      "subtitle": "A Naturalistic Jurisprudence",
+      "by": "Freedom Cheteni, PhD, and Ahmed Allem",
+      "vol": "I",
+      "cover": "https://stanfordpress.org/images/book-norms-of-judging.webp",
+      "status": "Published November 29, 2026",
+      "about": "Can machines judge? This book argues that AI agents can run the operations of judging (drafting, ranking, summarizing) but cannot supply its authority. Building on the unfinished work of Stanford philosopher Kenneth A. Taylor, it treats legal norms as natural facts about communities of reason-giving people, and proposes a practical test for every court, firm and agency deploying AI: who signed this, and can they answer for it?",
+      "press": "https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age",
+      "short": "Cheteni & Allem",
+      "cloth": "#0b2415",
+      "pages": 456,
+      "sample": "https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age/sample"
+    },
+    {
+      "slug": "are-ai-agents-legal-agents",
+      "title": "Are AI Agents “Legal Agents”?",
+      "subtitle": "AI Personhood, Legal Engineering and the Agentic Bench",
+      "by": "Ahmed Allem and Freedom Cheteni, PhD",
+      "vol": "II",
+      "cover": "https://stanfordpress.org/images/book-are-ai-agents-legal-agents.png",
+      "status": "Forthcoming 2027",
+      "about": "Are AI agents “legal agents”? This volume introduces legal engineering as a discipline and proposes the Agentic Bench: a court that uses agents for the performance of adjudication while reserving its competence, its reasons and its signature to judges.",
+      "press": "https://stanfordpress.org/books/are-ai-agents-legal-agents",
+      "short": "Allem & Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    },
+    {
+      "slug": "who-governs-the-agents",
+      "title": "Who Governs the Agents?",
+      "subtitle": "Institutions, Authority and Legal AI",
+      "by": "Ahmed Allem and Freedom Cheteni, PhD",
+      "vol": "III",
+      "cover": "https://stanfordpress.org/images/book-who-governs-the-agents.png",
+      "status": "Forthcoming 2027",
+      "about": "Who decides how AI systems are deployed in courts, agencies and public institutions, and who holds them accountable? Volume III anchors the governance question in concrete systems: court technology procurement, automated public decisions, audit access and deployment controls.",
+      "press": "https://stanfordpress.org/books/who-governs-the-agents",
+      "short": "Allem & Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    },
+    {
+      "slug": "proving-the-machines-act",
+      "title": "Proving the Machine’s Act",
+      "subtitle": "Digital Evidence, Causation and Redress in the Agentic Age",
+      "by": "Ahmed Allem and Freedom Cheteni, PhD",
+      "vol": "IV",
+      "cover": "https://stanfordpress.org/images/book-proving-the-machines-act.png",
+      "status": "Forthcoming 2027",
+      "about": "When an AI agent causes harm, how do you prove it? Volume IV provides the litigation toolkit for the agentic age: reconstructing agent actions from logs and telemetry, establishing causation through digital forensics, examining the evidentiary weight of model outputs, and building or defending a case in court.",
+      "press": "https://stanfordpress.org/books/proving-the-machines-act",
+      "short": "Allem & Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    },
+    {
+      "slug": "how-context-uses-you",
+      "title": "How Context Uses You",
+      "subtitle": "Judging, Agents and the Context Window",
+      "by": "Freedom Cheteni, PhD",
+      "vol": "V",
+      "cover": "https://stanfordpress.org/images/book-how-context-uses-you.png",
+      "status": "Forthcoming",
+      "about": "Written from inside a pending federal lawsuit, this book dissects a deposition line by line and asks what a careful judge should make of inconsistencies in the record. It applies each chapter’s distinction to the same case, showing how context shapes every act of reading, judging and deciding.",
+      "press": "https://stanfordpress.org/books/how-context-uses-you",
+      "short": "Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    },
+    {
+      "slug": "the-record",
+      "title": "The Record",
+      "subtitle": "My Case Against the California Department of Education",
+      "by": "Freedom Cheteni, PhD",
+      "vol": "VI",
+      "cover": "https://stanfordpress.org/images/book-the-record.png",
+      "status": "Forthcoming",
+      "about": "Cheteni’s own case, told through the record. A self-represented litigant’s account of a federal lawsuit against the California Department of Education, structured through the five dimensions of Movement Thinking. The book asks officials, judges and AI systems the same question: who answers for what was done?",
+      "press": "https://stanfordpress.org/books/the-record",
+      "short": "Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    },
+    {
+      "slug": "the-judge-who-moved",
+      "title": "The Judge Who Moved",
+      "subtitle": "Richard Posner and the Anatomy of Judging",
+      "by": "Freedom Cheteni, PhD",
+      "vol": "VII",
+      "cover": "https://stanfordpress.org/images/book-the-judge-who-moved.png",
+      "status": "Forthcoming",
+      "about": "A reading of Richard Posner’s career through Movement Thinking. Thirty-five chapters across five parts (Brain, Heart, Muscles, Nerves, Soul) examine how the most influential federal judge of his generation actually judged.",
+      "press": "https://stanfordpress.org/books/the-judge-who-moved",
+      "short": "Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    },
+    {
+      "slug": "the-agentic-bench",
+      "title": "The Agentic Bench",
+      "subtitle": "A Court That Knows What It Signed",
+      "by": "Ahmed Allem and Freedom Cheteni, PhD",
+      "vol": "VIII",
+      "cover": "https://stanfordpress.org/images/book-the-agentic-bench.png",
+      "status": "Forthcoming 2028",
+      "about": "The final volume. The builder who engineered the systems and the scholar who walked the courtroom return to the bench where it began. Everything built and everything lived becomes a single architecture for courts that use agents while keeping judgment human.",
+      "press": "https://stanfordpress.org/books/the-agentic-bench",
+      "short": "Allem & Cheteni",
+      "cloth": "#0b2415",
+      "pages": 430
+    }
+  ],
+  "letters": "freedom@thevrschool.org"
 }

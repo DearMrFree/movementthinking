@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://movementthinking.org/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg?v=16a34d83" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=44632d5c">
+<link rel="stylesheet" href="../assets/site.css?v=ee40f8c2">
 <script src="../assets/site.js?v=dcc220f7"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
   <div class="w body" id="stage"><h1>Make a move</h1><p>This page needs JavaScript. The five questions are: What in you wants to begin? What do you expect will happen? Who will feel it, and what would they say? What will you do first? When will you look back?</p></div>
 </main>
 <section class="past" id="past" hidden><div class="w"><h2>Your moves</h2><p>Kept in this browser only. Nobody else can see them.</p><div id="list"></div></div></section>
-<div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer"><a href="../#books">Books</a><a href="../#movements">Five movements</a><a href="../move/">Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>
+<div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer"><a href="../#books">Books</a><a href="../library/">My Father’s Library</a><a href="../#movements">Five movements</a><a href="../move/">Make a move</a><a href="../wall/">The wall</a><a href="../story/">Story</a><a href="../listen/">Eyes closed</a><a href="../#find">Search</a></nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>
 <script>
 (function(){
 var Q=[
@@ -79,7 +79,7 @@ function finish(m,ok){prac.style.setProperty("--mv","#260b29");stage.textContent
   g.append(R);stage.append(g);h.focus({preventScroll:true});scrollTo(0,0)}
 function past(){var A=get(KEY,[]),L=$("#list");$("#past").hidden=!A.length;L.textContent="";A.forEach(function(m){var r=el("article"),d=el("dl"),row=el("div",{"class":"row"});r.append(el("h3",{},m.a[3]));
   [["Wanted",m.a[0]],["Expected",m.a[1]],["Heard",m.a[2]],["Signed",m.name+", "+nice(m.on)]].concat(m.after?[["Happened",m.after]]:[]).forEach(function(p){d.append(el("dt",{},p[0]),el("dd",{},p[1]))});r.append(d);
-  if(m.after){var ag=el("button",{type:"button","class":"btn"},"Begin the next move");ag.onclick=function(){D.a=["","","",""];set(DR,D);go(0)};row.append(ag)}
+  if(m.after){var ag=el("button",{type:"button","class":"btn"},"Begin the next move");ag.onclick=function(){D.a=["","","",""];set(DR,D);go(0)};var wl=el("a",{"class":"btn",href:"../wall/#offer-"+m.id},"Offer it to the wall");row.append(ag,wl)}
   else{var lb=el("label",{"class":"fld"},"What happened? You planned to look back on "+nice(m.back)+"."),t=el("textarea",{maxlength:"600"}),s=el("button",{type:"button","class":"btn"},"Keep the answer");lb.append(t);r.append(lb);s.onclick=function(){if(!t.value.trim()){t.focus();return}var B=get(KEY,[]);B.forEach(function(n){if(n.id===m.id)n.after=t.value.trim()});set(KEY,B);past()};row.append(s)}
   var x=el("button",{type:"button"},"Delete this move"),sure=false;x.onclick=function(){if(!sure){sure=true;x.textContent="Delete it for good?";return}set(KEY,get(KEY,[]).filter(function(n){return n.id!==m.id}));past()};row.append(x);r.append(row);L.append(r)})}
 draw();past();if(location.hash==="#past"&&!$("#past").hidden)$("#past").scrollIntoView();

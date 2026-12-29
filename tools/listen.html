@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD}}
+<link rel="stylesheet" href="../assets/rooms.css">
+</head>
+<body class="heard">
+<main id="dark">
+  <div id="glow" aria-hidden="true"></div>
+  <div class="top libtop">{{NAV}}</div>
+  <section id="start"><h1>With your eyes closed</h1><p>A walk through Movement Thinking in sound. It takes about six minutes. Headphones make it better.</p><button type="button" class="btn" id="begin">Begin</button><p class="fine" id="novoice" hidden>This browser has no voice, so the words will be shown instead.</p></section>
+  <section id="walk" hidden aria-label="The walk"><p id="words"></p><p id="doorway"></p></section>
+  <div id="hands" hidden><button type="button" id="back">Back</button><button type="button" id="hold">Pause</button><button type="button" id="on">Go on</button></div>
+</main>
+<section class="w transcript"><h2>The words</h2><ol id="script"></ol></section>
+{{FOOT}}
+<script type="application/json" id="journey">{{JOURNEY}}</script>
+<script src="../assets/listen.js"></script>
+</body>
+</html>

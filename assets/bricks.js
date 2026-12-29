@@ -13,7 +13,7 @@ window.layBricks = function (W, calm) {
       e.style.left = w / 2 + px * h + "px"; e.style.top = h / 2 - py * h + "px"; e.style.width = hw * 2 * h + "px"; e.style.height = RH * 2 * h + "px";
       e.classList.toggle("found", has(b)); e.setAttribute("aria-label", has(b) ? b.name : "An unmarked brick");
     });
-    while (a.length < 48) a.push(9, 9, 0, 0);
+    while (a.length < 68) a.push(9, 9, 0, 0);
     if (W) W.bricks(a);
   }
   function link(t, u) { var a = document.createElement("a"); a.href = u; a.textContent = t; return a; }

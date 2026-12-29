@@ -1,0 +1,15 @@
+[
+  {"t": "Movement Thinking, with your eyes closed. Tap anywhere, or press the space bar, to pause. The right arrow goes on, and the left arrow goes back. When I name a door, press Enter to go through it. On a phone, the buttons are along the bottom of the screen.", "s": "still"},
+  {"t": "You are standing before a wall of stone, laid without mortar, in the manner of Great Zimbabwe. It is dusk. The torch is in your hand, and wherever you turn, the stones turn gold. Three words stand on the wall. Freedom has arrived.", "s": "torch"},
+  {"t": "Walk toward it. The stones draw back, to your left and to your right, and daylight comes through.", "s": "open"},
+  {"t": "His grandmother named him Freedom. She meant his life to be a contribution, so that others could be free.", "s": "name", "to": "../books/your-name-is-freedom/#ch01-p4", "go": "Read “The Name”"},
+  {"t": "You step into a round room, his father’s library. Books stand on a ledge of stone, all the way around you. The first one he picked up, at six, was Paulo Freire’s Pedagogy of the Oppressed. It is straight ahead. There are twelve books here, and a thirteenth place, left empty for yours.", "s": "room", "to": "../library/", "go": "Enter My Father’s Library"},
+  {"t": "Listen now to a body beginning to move. There are five movements, always in this order.", "s": "still"},
+  {"each": "movement"},
+  {"t": "And the answer moves the soul again. This is all five, sounding as one.", "s": "all", "to": "../#movements", "go": "See the five movements"},
+  {"t": "Here are the books. Each one opens where you stand.", "s": "room"},
+  {"each": "book"},
+  {"t": "Beyond the books there is another wall, and it is not finished. Each stone is something a person went out and did. The foundation is his. The rest is left for readers.", "s": "stone", "to": "../wall/", "go": "Go to the wall"},
+  {"t": "Now you. Think of one thing that wants to begin in you. Something small enough to do this week, and real enough that it could fail. I will be quiet while you find it.", "s": "still", "hush": 12},
+  {"t": "Say it aloud. That was the first move. Humanity has not finished moving, and neither have you. You can open your eyes.", "s": "all", "to": "../move/", "go": "Make a move"}
+]

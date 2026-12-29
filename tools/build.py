@@ -5,6 +5,9 @@ Reads each book's own data file and writes:
   index.html              the library home
   assets/books.json       the list the bar above every book uses
   assets/search/*.json    the passages the home page searches
+  library/                My Father's Library, from tools/library.html
+  wall/, assets/moves.json  the wall that readers build, from moves.json
+  listen/                 the site with your eyes closed, from tools/journey.json
   move/, story/           the practice and the story, from tools/move.html and tools/story.html
   sitemap.xml             the library's pages and the approved books
 """
@@ -53,13 +56,40 @@ def nav(up, here=""):
             '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
+WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), NAVS[4]]
+
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
     return re.sub(r"(Raising) (Humans) ([IVX]+:)", "\\1\u00a0\\2\u00a0\\3", t)
 
 def foot(up):
-    ways = "".join(f'<a href="{up}{h}">{t}</a>' for h, t in NAVS)
+    ways = "".join(f'<a href="{up}{h}">{t}</a>' for h, t in WAYS)
     return (f'<div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer">{ways}</nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
+
+def shelf(lib, up):
+    """Every book on the shelf, in order: the first book, his own, then A Naturalistic Jurisprudence."""
+    f, out = lib["first"], []
+    out.append({**f, "kind": "seed", "read": up + f["read"]})
+    for b in lib["books"]:
+        h, d = b["hold"], f'{up}books/{b["slug"]}/'
+        o = {"slug": b["slug"], "kind": "home", "title": b["title"], "subtitle": b["subtitle"], "by": h.get("by", b["authors"]), "short": h["short"], "cloth": h["cloth"], "pages": b["pages"],
+             "status": b["edition"], "about": b["about"], "look": h["look"], "read": d, "readText": "Read it here", "leaf": d + "3d/p"}
+        if h.get("spine"): o["faces"] = d + "3d/"
+        else: o.update(cover=d + "3d/front.webp", bands=h["bands"], kicker=b["edition"])
+        out.append(o)
+    for b in lib["jurisprudence"]: out.append({**b, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume " + b["vol"], "foot": "stanfordpress.org"})
+    return out
+
+js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+
+def listing(S):
+    li = ""
+    for i, b in enumerate(S):
+        links = (f'<a href="{e(b["read"])}">{e(b["readText"])}</a>' if b.get("read") else "") + (f'<a href="{e(b["press"])}">See it at stanfordpress.org</a>' if b.get("press") else "")
+        by = ". ".join(x.rstrip(".") for x in (b["by"], b.get("status")) if x)
+        li += (f'<li><h3>{e(b["title"])}</h3>' + (f'<p class="sub">{e(b["subtitle"])}</p>' if b.get("subtitle") else "") + f'<p class="by">{e(by)}</p><p>{e(b["about"])}</p>'
+               f'<p class="go"><a href="#{b["slug"]}" class="lift" data-take="{b["slug"]}">Take it down</a>{links}</p></li>')
+    return li
 
 def head(site, path, title, desc):
     return f'''<meta charset="utf-8">
@@ -92,6 +122,111 @@ ERAS = [
      ["2025-10-09", "2025-12-09", "2026-06-07", "2026-10", "2026-11-29", "2026-12-06"]),
 ]
 
+# What each date in the story rests on. Each names the kind of record, the paragraph of the Living Canon that says it,
+# and that book's own source notes: a number is a note in the same chapter, "ch2:6" is note 6 of chapter 2, "ch6-p78" a paragraph.
+PROOF = {
+    "2006-04": ("His own CV", "ch2-p24", [2]), "2009": ("His own CV", "ch2-p29", [2]), "2011-08": ("His own CV", "ch2-p29", [2]), "2014-01": ("His own CV", "ch2-p3", [2]),
+    "2014-09": ("A dated file", "ch3-p39", [16]), "2015-05-15": ("An email", "ch2-p34", [17]), "2016-07-26": ("Three emails", "ch1-p45", [40, 39, 41]),
+    "2016-09-24": ("A signed letter", "ch11-p9", [2]), "2016-10-21": ("The document itself", "ch2-p5", [5]), "2016-10-22": ("The comments themselves", "prologue-p26", ["ch2:6"]),
+    "2016-10-23": ("The comments themselves", "prologue-p28", ["ch4:6"]), "2016-10-25": ("The comments themselves", "ch4-p41", [6]), "2016-10-26": ("The comment itself", "ch7-p26", [9]),
+    "2016-11-28": ("An email", "ch11-p14", [25]), "2017": ("A report and his own statement", "ch11-p38", [17]), "2017-07": ("An email, as his résumé gives it", "ch11-p22", [8]),
+    "2017-07-18": ("A student magazine", "ch11-p3", [5]), "2018-09-25": ("A public post", "ch11-p35", [11]), "2021-04-07": ("The comments themselves", "prologue-p52", ["ch2:6"]),
+    "2023-11": ("A dated draft", "ch14-p11", [6]), "2024-09": ("A recording", "ch14-p11", [7]), "2025-05": ("A report and his own statement", "ch11-p38", [17]), "2025-08": ("A dated plan", "ch14-p4", [2]),
+    "2025-10-09": ("An email", "prologue-p55", [21]), "2025-12-09": ("Two email notices", "prologue-p56", [22]), "2026-06-07": ("A speech", "ch14-p12", [10]),
+    "2026-10": ("A speech", "ch14-p12", ["ch6-p78"]), "2026-11-29": ("The published book", "ch14-p40", ["epilogue-p46"]), "2026-12-06": ("The book’s own ledger", "app-i", []),
+}
+
+def proof(canon, date):
+    """The answer behind one sentence: (kind of record, the record, the link, where the book says it). Stops the build if a note has moved."""
+    S = {s["id"]: s for s in canon["sections"]}
+    kind, at, refs = PROOF[date]
+    ch, _, n = at.partition("-p")
+    if ch == "app-i": n, ch = "", "app-i"
+    para = lambda c, k: next(p["text"] for p in S[c]["paras"] if p["n"] == int(k))
+    def note(c, k):
+        h = S[c]["html"]; L = re.findall(r'<li data-p="(\d+)"', h[h.rindex("<h2>Notes</h2>"):])
+        return para(c, L[k - 1])
+    out = []
+    for r in refs:
+        if isinstance(r, int):
+            if f"[{r}]" not in para(ch, n): sys.exit(f"proof {date}: note {r} is not beside {at}")
+            t = note(ch, r)
+        elif ":" in r: t = note(r.split(":")[0], int(r.split(":")[1]))
+        else: t = para(*r.split("-p"))
+        out.append(re.sub(r"; Director of Curriculum.*?2017|\s+(?=,)", "", t))
+    if date == "2026-12-06":
+        L = json.loads((ROOT / "books/the-living-canon/living.json").read_text(encoding="utf8"))["entries"][0]
+        out.append(f'The first entry in the ledger, {when(L["date"])}.')
+    s = S[ch]; where = s["label"] if not n else f'{s["label"]}, ¶{n}'
+    return kind, out, f"books/the-living-canon/#{at}", where
+
+def answer(canon, date, edition):
+    kind, recs, href, where = proof(canon, date)
+    return (f'<div class="ans"><p><b>It rests on</b> {e(kind)}</p>' + "".join(f"<p class=rec>{e(r)}</p>" for r in recs)
+            + f'<p><b>The book says it</b> <a href="../{href}">{e(where)}</a></p><p><b>Who approved it</b> {e(edition)}</p></div>')
+
+# The foundation of the wall: moves of his own, each already answered for above.
+FIRST = [("2026-12-06", "The Living Canon begins"), ("2026-11-29", "The first book in print"), ("2026-10", "Movement Thinking is launched"), ("2026-06-07", "The five are named"), ("2025-10-09", "“Lets get started on my book”"),
+         ("2024-09", "Every human being is a movement"), ("2021-04-07", "He returns to the draft"), ("2018-09-25", "The words appear"), ("2017", "He founds a school"),
+         ("2016-10-22", "Six notes in the margin"), ("2016-10-21", "He opens a document"), ("2011-08", "A school begins"), ("2009", "Three tribal governments"), ("2006-04", "A year studying ALS")]
+
+def moves(lib):
+    """Readers' moves that Dr. Cheteni has approved. The rules in README.md are checked here, so nothing unapproved can be built."""
+    L = json.loads((ROOT / "moves.json").read_text(encoding="utf8")); secs = {}
+    for b in lib["books"]:
+        for s in load(b)["sections"]: secs[f'{b["slug"]}/{s["id"]}'] = (b["title"], s)
+    for m in L:
+        for k in ("id", "did", "happened", "chapter", "name", "age", "approved_by", "approved_on"):
+            if not str(m.get(k, "")).strip(): sys.exit(f'moves.json: {m.get("id")} needs "{k}"')
+        if m["chapter"] not in secs: sys.exit(f'moves.json: {m["id"]}: no chapter {m["chapter"]}')
+        if m["age"] not in ("adult", "parent"): sys.exit(f'moves.json: {m["id"]}: age is "adult" or "parent"')
+        if m["age"] == "parent" and " " in m["name"].strip(): sys.exit(f'moves.json: {m["id"]}: a first name or initials only for anyone under 18')
+        if re.search(r"[\w.]+@[\w.]+|\+?\d[\d\s().-]{8,}", " ".join(str(v) for k, v in m.items() if k not in ("approved_on", "id"))): sys.exit(f'moves.json: {m["id"]}: take out the email address or phone number')
+        t, s = secs[m["chapter"]]; m["from"] = f'{t}, {s.get("label") or s["title"]}'; m["title"] = s["title"]
+    if len({m["id"] for m in L}) != len(L): sys.exit("moves.json: each move needs its own id")
+    return sorted(L, key=lambda m: m["approved_on"])
+
+def wall(canon, M, edition):
+    data = {}
+    def st(i, small, big, cls=""): return f'<button type="button" class="st {cls}" id="{e(i)}" data-i="{e(i)}"><small>{e(small)}</small>{e(big)}</button>'
+    ev = {}
+    for _, _, _, _, picks in ERAS:
+        for k in picks:
+            d, _, word = k.partition("|"); ev[d] = next(t["event"] for t in canon["timeline"] if t["date"] == d and t.get("kind") == "author" and word in t["event"])
+    base = []
+    for d, name in FIRST:
+        kind, recs, href, where = proof(canon, d); i = "first-" + d
+        data[i] = {"h": name, "by": when(d), "did": ev[d], "rests": kind, "recs": recs, "to": "../" + href, "go": "Read it in the book", "where": where, "ok": edition}
+        base.append(st(i, d[:4], name))
+    rows, n = "", [5, 4, 5]
+    for k in n: rows += '<div class="row">' + "".join(base[:k]) + "</div>"; base = base[k:]
+    top = ""; R = list(reversed(M))
+    for m in R:
+        data[m["id"]] = {"h": m["did"], "by": m["name"] + (", " + m["where"] if m.get("where") else ""), "happened": m["happened"], "to": f'../books/{m["chapter"].replace("/", "/#")}', "go": f'Read “{m["title"]}”', "where": m["from"],
+                         "changed": m.get("changed", ""), "ok": f'{m["approved_by"]}, {when(m["approved_on"])}'}
+    for a in range(0, len(R), 4): top += '<div class="row">' + "".join(st(m["id"], m["name"], m["did"] if len(m["did"]) < 64 else m["did"][:60].rsplit(" ", 1)[0] + "…", "lit") for m in R[a:a + 4]) + "</div>"
+    say = "The first stone from a reader has not been laid yet. It could be yours." if not M else f'{len(M)} {"stone" if len(M) == 1 else "stones"} from readers so far. The next could be yours.'
+    return top, rows, js(data), say
+
+def choices(lib):
+    out = ""
+    for b in lib["books"]:
+        o = "".join(f'<option value="{b["slug"]}/{s["id"]}">{e((s.get("label") + ": " if s.get("label") and s["label"] != s["title"] else "") + s["title"])}</option>' for s in load(b)["sections"]
+                    if re.match(r"(Chapter|Prologue|Preface|Foreword|Interlude|Epilogue)", str(s.get("label", ""))) and s.get("title"))
+        out += f'<optgroup label="{e(b["title"])}">{o}</optgroup>'
+    return out
+
+def journey(lib):
+    """The site as sound. Words that already live elsewhere are read from there, so the two never disagree."""
+    J = json.loads((ROOT / "tools" / "journey.json").read_text(encoding="utf8")); out = []
+    for j in J:
+        if j.get("each") == "movement":
+            for i, (n, act, line) in enumerate(MOVES): out.append({"t": f'{["First", "Second", "Third", "Fourth", "Fifth"][i]}, the {n}. {act.capitalize()}. {line}', "s": n.lower(), "to": f"../#{n.lower()}", "go": f"Follow the {n} through the books"})
+        elif j.get("each") == "book":
+            for b in lib["books"]: out.append({"t": f'{b["title"]}. {b["hold"]["look"]} {b["about"]}', "s": "page", "to": f'../books/{b["slug"]}/#{b["start"]}', "go": f'Read {b["title"]}'})
+        else: out.append(j)
+    return js(out)
+
 def bricks(lib):
     """The live bricks in the wall. Each needs a name, a line, and a door: a link, a list, or the free library."""
     L = json.loads((ROOT / "bricks.json").read_text(encoding="utf8"))
@@ -100,7 +235,11 @@ def bricks(lib):
         if b.pop("library", None):
             b["list"] = [[k["title"], f'books/{k["slug"]}/{k[f]}', f.upper()] for k in lib["books"] for f in ("pdf", "epub")]
         elif not b.get("list") and not b.get("to"): sys.exit(f'bricks.json: {b["id"]} has no door')
-    return json.dumps(L, ensure_ascii=False).replace("</", "<\\/")
+    # the five newest stones from readers also open in the home page's wall
+    W, N = [[.33, -24], [-.3, -28], [.02, -31], [.62, -27], [-.62, -22]], [[0, -28], [-.14, -28], [0, -30], [.13, -30], [0, -33]]
+    for i, m in enumerate(reversed(moves(lib)[-5:])):
+        L.append({"id": m["id"], "name": m["name"], "line": m["did"], "to": f'wall/#{m["id"]}', "go": "See what happened", "wide": W[i], "narrow": N[i]})
+    return js(L)
 
 def when(d):
     M = "January February March April May June July August September October November December".split()
@@ -114,7 +253,7 @@ def index():
     """The six parts of the story, each with the year it opens."""
     return "".join(f'<li><a href="#{slug(t)}"><b>{p[0][:4]}</b>{e(t)}</a></li>' for t, _, _, _, p in ERAS)
 
-def story(canon):
+def story(canon, edition):
     out = ""
     for title, line, ch, name, picks in ERAS:
         li = ""
@@ -122,7 +261,7 @@ def story(canon):
             d, _, word = k.partition("|")
             hit = [t for t in canon["timeline"] if t["date"] == d and t.get("kind") == "author" and word in t["event"]]
             if not hit: sys.exit(f"story: no timeline entry for {k}")
-            li += f'<li><time datetime="{d}">{when(d)}</time><p>{e(hit[0]["event"])}</p></li>'
+            li += f'<li><time datetime="{d}">{when(d)}</time><details><summary>{e(hit[0]["event"])}</summary>{answer(canon, d, edition)}</details></li>'
         out += (f'\n  <section class="era" id="{slug(title)}"><div class="w"><div class="side"><h2>{e(title)}</h2><p>{e(line)}</p>'
                 f'<a href="../books/the-living-canon/#{ch}">Read “{e(name)}”</a></div><ol>{li}</ol></div></section>')
     return out
@@ -180,15 +319,24 @@ def main():
                  "META": json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")}.items():
         t = t.replace("{{" + k + "}}", v)
     (ROOT / "index.html").write_text(fresh(t), encoding="utf8")
+    book = next(b for b in lib["books"] if b["slug"] == "the-living-canon")
+    if not book["approved"]: sys.exit("story: the Living Canon must be an approved edition")
+    edition = f'{book["edition"]}, {book["edition_note"][0].lower() + book["edition_note"][1:]}'
+    M, S13 = moves(lib), shelf(lib, "../"); T, F, WD, SAY = wall(canon, M, edition)
+    (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
     for name, title, desc in (
+        ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
+        ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
+        ("listen", "With your eyes closed | Movement Thinking", "The whole of Movement Thinking as a walk in sound: the wall, the library, the five movements and the books. No screen needed."),
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
         ("story", "The story of Movement Thinking", "How a 2016 draft at Stanford, and the comments in its margins, became the philosophy of Dr. Freedom Cheteni. Told date by date.")):
         t = (ROOT / "tools" / f"{name}.html").read_text(encoding="utf8")
-        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon), "INDEX": index()}.items():
+        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
+                     "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     print(f'Built {len(lib["books"])} books.')

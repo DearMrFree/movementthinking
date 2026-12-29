@@ -5,7 +5,7 @@ window.wall = function (canvas, opt) {
   var gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
   if (!gl) return null;
   var FS = `precision highp float;
-uniform vec2 R;uniform float T,open;uniform vec2 L;uniform vec3 dawn;uniform float rise,still;uniform vec4 B[12];
+uniform vec2 R;uniform float T,open;uniform vec2 L;uniform vec3 dawn;uniform float rise,still;uniform vec4 B[17];
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -14,7 +14,7 @@ const float RH=.0232,C0=.2885,C1=.3465;
 float jit(float i,float r){return (h2(vec2(i,r)+3.7)-.5)*.55;}
 // returns distance to the joint, stone id, and the tilt of its face
 vec4 stone(vec2 q){
-  for(int i=0;i<12;i++){vec2 a=abs(q-B[i].xy);if(B[i].z>0.&&a.x<B[i].z&&a.y<RH)return vec4(min(B[i].z-a.x,RH-a.y),700.+float(i)*3.7,900.,2.);}
+  for(int i=0;i<17;i++){vec2 a=abs(q-B[i].xy);if(B[i].z>0.&&a.x<B[i].z&&a.y<RH)return vec4(min(B[i].z-a.x,RH-a.y),700.+float(i)*3.7,900.,2.);}
   if(q.y>C0&&q.y<C1){
     float mid=(C0+C1)*.5,up=step(mid,q.y),y=up>.5?q.y-mid:q.y-C0,hh=mid-C0;
     float t=(q.x+(up>.5?-y:y)*1.0)/.0142,i=floor(t),f=t-i;
@@ -54,7 +54,7 @@ void main(){
   if(s.w>.5&&s.w<1.5){float wave=.5+.5*sin(q.x*5.-T*.55);float seam=exp(-s.x*900.);
     c+=vec3(1.,.66,.30)*seam*(.34+.85*wave*wave*wave)*rise;}
   // live bricks: a little warmer when the light finds them, lit from behind once their door has been opened
-  if(s.w>1.5)for(int i=0;i<12;i++){vec2 a=abs(q-B[i].xy);if(a.x<B[i].z&&a.y<RH){
+  if(s.w>1.5)for(int i=0;i<17;i++){vec2 a=abs(q-B[i].xy);if(a.x<B[i].z&&a.y<RH){
     float st=B[i].w,m=length(p-L),near=exp(-m*m*16.),seam=exp(-s.x*420.),f2=alb.r*(.6+.4*n.y);
     c+=vec3(1.,.64,.27)*f2*(near*.62+step(.5,st)*.16+step(1.5,st)*.55)*rise;
     c+=vec3(1.,.70,.36)*seam*(near*.20+step(.5,st)*.62+step(1.5,st)*.5)*rise;}}
@@ -90,7 +90,7 @@ void main(){
   var a = gl.getAttribLocation(P, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
   var U = {}; ["R", "T", "open", "L", "dawn", "rise", "B"].forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
   var still = matchMedia("(prefers-reduced-motion:reduce)").matches, q = Math.min(devicePixelRatio || 1, 1.5), seen = true, t0 = performance.now(), last = 0, slow = 0, lost = false;
-  var stones = new Float32Array(48), L = [-.95, .16], to = null, open = 0, dawn = [.98, .965, .98];
+  var stones = new Float32Array(68), L = [-.95, .16], to = null, open = 0, dawn = [.98, .965, .98];
   function size() { var w = Math.round(canvas.clientWidth * q), h = Math.round(canvas.clientHeight * q); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); } }
   function ground() { var m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g); if (m) dawn = m.slice(0, 3).map(function (x) { return x / 255; }); }
   function paint(now) {

@@ -67,7 +67,7 @@ function finish(m,ok){prac.style.setProperty("--mv","#260b29");stage.textContent
   g.append(R);stage.append(g);h.focus({preventScroll:true});scrollTo(0,0)}
 function past(){var A=get(KEY,[]),L=$("#list");$("#past").hidden=!A.length;L.textContent="";A.forEach(function(m){var r=el("article"),d=el("dl"),row=el("div",{"class":"row"});r.append(el("h3",{},m.a[3]));
   [["Wanted",m.a[0]],["Expected",m.a[1]],["Heard",m.a[2]],["Signed",m.name+", "+nice(m.on)]].concat(m.after?[["Happened",m.after]]:[]).forEach(function(p){d.append(el("dt",{},p[0]),el("dd",{},p[1]))});r.append(d);
-  if(m.after){var ag=el("button",{type:"button","class":"btn"},"Begin the next move");ag.onclick=function(){D.a=["","","",""];set(DR,D);go(0)};row.append(ag)}
+  if(m.after){var ag=el("button",{type:"button","class":"btn"},"Begin the next move");ag.onclick=function(){D.a=["","","",""];set(DR,D);go(0)};var wl=el("a",{"class":"btn",href:"../wall/#offer-"+m.id},"Offer it to the wall");row.append(ag,wl)}
   else{var lb=el("label",{"class":"fld"},"What happened? You planned to look back on "+nice(m.back)+"."),t=el("textarea",{maxlength:"600"}),s=el("button",{type:"button","class":"btn"},"Keep the answer");lb.append(t);r.append(lb);s.onclick=function(){if(!t.value.trim()){t.focus();return}var B=get(KEY,[]);B.forEach(function(n){if(n.id===m.id)n.after=t.value.trim()});set(KEY,B);past()};row.append(s)}
   var x=el("button",{type:"button"},"Delete this move"),sure=false;x.onclick=function(){if(!sure){sure=true;x.textContent="Delete it for good?";return}set(KEY,get(KEY,[]).filter(function(n){return n.id!==m.id}));past()};row.append(x);r.append(row);L.append(r)})}
 draw();past();if(location.hash==="#past"&&!$("#past").hidden)$("#past").scrollIntoView();
