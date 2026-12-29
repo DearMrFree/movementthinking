@@ -53,6 +53,10 @@ def nav(up, here=""):
             '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
+def keep(t):
+    """Raising Humans II: stays on one line with its numeral."""
+    return re.sub(r"(Raising) (Humans) ([IVX]+:)", "\\1\u00a0\\2\u00a0\\3", t)
+
 FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through Stanford Press, <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
 
 def head(site, path, title, desc):
@@ -154,12 +158,12 @@ def main():
         k = n.lower()
         cols = ""
         for b in lib["books"]:
-            li = "".join(f'<li><a href="books/{b["slug"]}/#{s["id"]}">{e(s["title"])}<small>{e(s["label"])}</small></a></li>'
+            li = "".join(f'<li><a href="books/{b["slug"]}/#{s["id"]}">{keep(e(s["title"]))}<small>{e(s["label"])}</small></a></li>'
                          for bb, s in rows[i] if bb is b and s["title"])
             if li: cols += f'<div><h4>{e(b["title"])}</h4><ul>{li}</ul></div>'
         panels += f'''
       <section class="stone m{i}{" on" if i == 0 else ""}" id="{k}"><h3><button type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="in-{k}">{n}</button></h3>
-        <div class="in" id="in-{k}"><p><i>{act[0].upper() + act[1:]}.</i> {e(line)}</p><div class="chs">{cols}</div></div>
+        <div class="in" id="in-{k}"><p><i>{act[0].upper() + act[1:]}</i> {e(line)}</p><div class="chs">{cols}</div></div>
       </section>'''
     t = (ROOT / "tools" / "home.html").read_text(encoding="utf8")
     canon = load(next(b for b in lib["books"] if b["slug"] == "the-living-canon"))

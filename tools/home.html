@@ -82,8 +82,8 @@ var M=JSON.parse(document.getElementById("meta").textContent),$=function(q,r){re
 M.forEach(function(b){var last=-1,p=0;b.order.forEach(function(o,i){var v=0;try{v=+JSON.parse(localStorage.getItem(b.key+o[0]))||0}catch(e){}if(v>.02){last=i;p=v}});
   if(last<0)return;if(p>.9&&last<b.order.length-1)last++;var o=b.order[last],r=$('[data-slug="'+b.slug+'"] .resume'),a=document.createElement("a");a.href="books/"+b.slug+"/#"+o[0];a.textContent="Continue at "+o[1];r.appendChild(a);r.hidden=false});
 /* five standing stones: one stands open at a time */
-var stones=all(".stone"),wide=matchMedia("(min-width:900px)"),row=$(".stones");
-function pick(i){stones.forEach(function(s,k){s.classList.toggle("on",k===i);$("button",s).setAttribute("aria-expanded",k===i)});row.style.setProperty("--cols",stones.map(function(s,k){return k===i?"6.4fr":"1fr"}).join(" "))}
+var stones=all(".stone"),wide=matchMedia("(min-width:900px)");
+function pick(i){stones.forEach(function(s,k){s.classList.toggle("on",k===i);$("button",s).setAttribute("aria-expanded",k===i)})}
 stones.forEach(function(s,i){$("button",s).addEventListener("click",function(){if(!wide.matches&&s.classList.contains("on")){pick(-1);return}pick(i);history.replaceState(null,"","#"+s.id)})});
 function fromHash(){var i=stones.findIndex(function(s){return"#"+s.id===location.hash});if(i>=0){pick(i);$("#movements").scrollIntoView()}return i}
 if(fromHash()<0)pick(wide.matches?0:-1);addEventListener("hashchange",fromHash);
