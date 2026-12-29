@@ -53,8 +53,7 @@ def nav(up, here=""):
             '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through Stanford Press, <a href="https://stanfordpress.org">stanfordpress.org</a>.</p>'
-        '<p>Stanford Press is not affiliated with Stanford University or Stanford University Press.</p></div></footer>')
+FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through Stanford Press, <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
 
 def head(site, path, title, desc):
     return f'''<meta charset="utf-8">
