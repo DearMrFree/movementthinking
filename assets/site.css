@@ -104,7 +104,7 @@ a{color:var(--link);text-underline-offset:5px;text-decoration-thickness:1px}
 .js .stone:not(.on) .in{visibility:hidden}.js .stone.on .in{animation:light .6s both}
 .chs{max-width:1180px;margin:48px auto 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(36px,5vw,76px)}
 .chs>div{display:grid;grid-row:span 7;grid-template-rows:subgrid;align-content:start}.chs ul{display:contents}.chs h4{margin-bottom:8px;font-size:20px}}
-@media(max-width:899px){.js .stone:not(.on) .in{display:none}}@keyframes light{from{opacity:0}}
+@media(max-width:899px){.js .stone:not(.on) .in{display:none}}@media(max-width:899px){.chs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:699px){.chs{grid-template-columns:minmax(0,26em);justify-content:center}}@keyframes light{from{opacity:0}}
 /* search */
 .find{padding-block:clamp(90px,10vw,150px)}
 .find form{display:flex;max-width:760px;margin:34px auto 0;border-bottom:2px solid var(--ink)}
