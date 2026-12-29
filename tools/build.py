@@ -57,7 +57,7 @@ def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
     return re.sub(r"(Raising) (Humans) ([IVX]+:)", "\\1\u00a0\\2\u00a0\\3", t)
 
-FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through Stanford Press, <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
+FOOT = ('<div class="frieze" aria-hidden="true"></div><footer><div class="w"><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>')
 
 def head(site, path, title, desc):
     return f'''<meta charset="utf-8">
