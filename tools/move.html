@@ -6,6 +6,7 @@
 <body>
 <main class="prac" id="prac">
   {{NAV}}
+  <a id="words" tabindex="-1"></a>
   <div class="w body" id="stage"><h1>Make a move</h1><p>This page needs JavaScript. The five questions are: What in you wants to begin? What do you expect will happen? Who will feel it, and what would they say? What will you do first? When will you look back?</p></div>
 </main>
 <section class="past" id="past" hidden><div class="w"><h2>Your moves</h2><p>Kept in this browser only. Nobody else can see them.</p><div id="list"></div></div></section>
@@ -33,12 +34,12 @@ function steps(){var o=el("ol",{"class":"steps","aria-label":"Steps"});Q.map(fun
 function go(n){i=n;draw();stage.querySelector("h1").focus({preventScroll:true});scrollTo(0,0)}
 function draw(){
   prac.style.setProperty("--mv",i<5?Q[i][7]:"#260b29");stage.textContent="";stage.append(steps());
-  var g=el("div",{"class":"q1"}),L=el("div"),need=el("p",{"class":"need",role:"status"}),nav=el("div",{"class":"nav2"}),nx,bk=el("button",{type:"button"},"Back");
+  var g=el("div",{"class":"q1"}),L=el("div"),need=el("p",{"class":"need",role:"status",id:"need"}),nav=el("div",{"class":"nav2"}),nx,bk=el("button",{type:"button"},"Back");
   bk.onclick=function(){go(i-1)};
   if(i<5){var q=Q[i],h=el("h1",{tabindex:"-1",id:"qh"},q[1]);h.style.outline="none";L.append(h,el("p",{"class":"hint"},q[2]));
     var f=i<4?el("textarea",{"aria-labelledby":"qh",maxlength:"180",rows:"3"}):el("input",{type:"date","aria-labelledby":"qh",min:plus(0)});f.value=i<4?D.a[i]:D.back;if(i===4)f.style.marginTop="26px";
     f.oninput=function(){if(i<4)D.a[i]=f.value;else D.back=f.value;need.textContent="";set(DR,D)};L.append(f,need);
-    nx=el("button",{type:"button","class":"btn"},i<4?"Next: "+Q[i+1][0]:"Next: sign it");nx.onclick=function(){if(!f.value.trim()){need.textContent=i<4?"Write a few words first. They can be rough.":"Choose a day.";f.focus();return}if(i===4&&f.value<iso(new Date())){need.textContent="Choose today or a later day.";return}go(i+1)};
+    nx=el("button",{type:"button","class":"btn"},i<4?"Next: "+Q[i+1][0]:"Next: sign it");nx.onclick=function(){if(!f.value.trim()){need.textContent=i<4?"Write a few words first. They can be rough.":"Choose a day.";f.setAttribute("aria-invalid","true");f.setAttribute("aria-describedby","need");f.focus();return}if(i===4&&f.value<iso(new Date())){need.textContent="Choose today or a later day.";return}go(i+1)};
     if(i<4)f.onkeydown=function(e){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();nx.click()}};
     var A=el("div",{"class":"aside"});A.append(el("b",{},q[3]),el("span",{},q[4]+" "));var a=el("a",{href:q[5]},"Read “"+q[6]+"”");A.append(el("br"),a);g.append(L,A);
   }else{var h2=el("h1",{tabindex:"-1"},"Will you put your name to it?");h2.style.outline="none";L.append(h2,el("p",{"class":"hint"},"A signature is not a sixth movement. It is the test the other five must pass."));

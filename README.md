@@ -15,9 +15,19 @@ The website at https://movementthinking.org. It holds the Movement Thinking book
 
 `index.html`, `move/`, `story/`, `sitemap.xml`, `assets/books.json` and `assets/search/` are generated. Edit the sources, not these.
 
+## Blind First: the standing rule
+
+We build for the ear and the fingertip first, and for the eye after. If a blind person cannot do something here, it is not finished.
+
+- Before anything is published, run `python3 tools/blind_first.py --axe <folder of axe-core>`. It opens every page and every section of every book, in light and dark. Do not publish until it passes.
+- A pass means a machine found nothing. Blind readers have the last word, and `tools/blind-first.html` says plainly what they have and have not tried.
+- A new picture comes with its words. A new tool works by keyboard, says what changed, and lets people hear what sighted people see.
+- `assets/blind.js` mends the books from outside, so an update from the living version keeps the repairs.
+- After a book's text changes, run `python3 tools/braille.py` (needs `liblouis-bin`), then `python3 tools/build.py`, which warns when a braille edition is behind.
+
 ## Add a book
 
-1. Put the book's site in `books/<slug>/`, with `index.html`, its data file (`book.json` or `book.js`), a PDF, an EPUB and `cover-shelf.jpg` (720 × 1080).
+1. Put the book's site in `books/<slug>/`, with `index.html`, its data file (`book.json` or `book.js`), a PDF, an EPUB, a braille edition from `tools/braille.py` and `cover-shelf.jpg` (720 × 1080).
 2. In its `index.html`, add this straight after `<body>`:
    `<script src="../../assets/bar.js" data-book="<slug>"></script>`
 3. Copy an entry in `library.json` and change the details. `pages` sets how thick the book looks on the shelf. Set `approved` to `true` only once LegalAgento has approved the edition.

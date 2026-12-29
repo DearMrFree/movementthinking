@@ -52,12 +52,13 @@ NAVS = [("#books", "Books"), ("#movements", "Five movements"), ("move/", "Make a
 
 def nav(up, here=""):
     links = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t.replace("Five movements", "<i>Five movements</i><b>Movements</b>")}</a>' for h, t in NAVS)
-    return (f'<nav class="w site" aria-label="Main"><a class="name" href="{up or "./"}">Movement Thinking</a><span class="links">{links}</span>'
+    return ('<nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a></nav>'
+            f'<nav class="w site" aria-label="Main"><a class="name" href="{up or "./"}">Movement Thinking</a><span class="links">{links}</span>'
             '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), NAVS[4]]
+WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), NAVS[4], ("blind-first/", "Blind First")]
 
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
@@ -275,7 +276,7 @@ def main():
     cards, meta = "", []
     for b in lib["books"]:
         D = load(b); base = f'books/{b["slug"]}/'
-        for f in ("index.html", "cover-shelf.jpg", b["pdf"], b["epub"]):
+        for f in ("index.html", "cover-shelf.jpg", b["pdf"], b["epub"], b["slug"] + ".brf"):
             if not (ROOT / base / f).exists(): sys.exit(f'{b["slug"]}: missing {f}')
         S = D["sections"]; mv = {s["id"]: movement(s, D) for s in S if movement(s, D) is not None}
         chapters = [s for s in S if str(s.get("label", "")).startswith("Chapter")]
@@ -298,7 +299,7 @@ def main():
           <p class="ab">{e(b["about"])}</p>
           <p class="by">{e(b["authors"])}</p>
           <p class="by">{e(b["edition"])}, {len(chapters)} chapters. {e(b["edition_note"])}.</p>
-          <p class="go"><a class="btn" href="{base}#{e(b["start"])}">Read</a><a href="{base}{e(b["pdf"])}">PDF<span class="sr"> of {e(b["title"])}</span></a><a href="{base}{e(b["epub"])}">EPUB<span class="sr"> of {e(b["title"])}</span></a></p>
+          <p class="go"><a class="btn" href="{base}#{e(b["start"])}">Read</a><a href="{base}{e(b["epub"])}">EPUB<span class="sr"> of {e(b["title"])}</span></a><a href="{base}{b["slug"]}.brf" download>Braille<span class="sr"> edition of {e(b["title"])}, BRF file</span></a><a href="{base}{e(b["pdf"])}">PDF<span class="sr"> of {e(b["title"])}, for print</span></a></p>
           <p class="resume" hidden></p>
         </div>
       </article>'''
@@ -323,23 +324,29 @@ def main():
     book = next(b for b in lib["books"] if b["slug"] == "the-living-canon")
     if not book["approved"]: sys.exit("story: the Living Canon must be an approved edition")
     edition = f'{book["edition"]}, {book["edition_note"][0].lower() + book["edition_note"][1:]}'
+    B6 = json.loads((ROOT / "tools" / "braille.json").read_text())
     M, S13 = moves(lib), shelf(lib, "../"); T, F, WD, SAY = wall(canon, M, edition)
     (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
     for name, title, desc in (
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
+        ("blind-first", "Blind First | Movement Thinking", "Movement Thinking is built for blind readers first: how to move through it by ear and by touch, the braille editions, and what is not good enough yet."),
         ("listen", "With your eyes closed | Movement Thinking", "The whole of Movement Thinking as a walk in sound: the wall, the library, the five movements and the books. No screen needed."),
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
         ("story", "The story of Movement Thinking", "How a 2016 draft at Stanford, and the comments in its margins, became the philosophy of Dr. Freedom Cheteni. Told date by date.")):
         t = (ROOT / "tools" / f"{name}.html").read_text(encoding="utf8")
         for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
-                     "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
+                     "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
+    made = json.loads((ROOT / "tools" / "braille.json").read_text())
+    for b in lib["books"]:
+        now = hashlib.sha256(json.dumps([[s["id"], s["title"], s.get("html")] for s in load(b)["sections"]], ensure_ascii=False).encode()).hexdigest()[:16]
+        if made.get(b["slug"], {}).get("text") != now: print(f'The braille edition of {b["title"]} is behind its text. Run tools/braille.py.')
     print(f'Built {len(lib["books"])} books.')
 
-main()
+if __name__ == "__main__": main()

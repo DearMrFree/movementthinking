@@ -9,7 +9,7 @@
 <section id="dark">
   <div id="glow" aria-hidden="true"></div>
   <div class="top libtop">{{NAV}}</div>
-  <div id="start"><h1>With your eyes closed</h1><p>A walk through Movement Thinking in sound. It takes about six minutes. Headphones make it better.</p><button type="button" class="btn" id="begin">Begin</button><p class="fine">Every page and every chapter here can be heard this way. Look for the closed eye.</p></div>
+  <div id="start"><h1 id="words" tabindex="-1">With your eyes closed</h1><p>A walk through Movement Thinking in sound. It takes about six minutes. Headphones make it better.</p><button type="button" class="btn" id="begin">Begin</button><p class="fine">Every page and every chapter here can be heard this way. Look for the closed eye. <a href="../blind-first/">How to use it</a></p></div>
 </section>
 <section class="w transcript"><h2>The words</h2><ol id="script"></ol></section>
 </main>
@@ -19,7 +19,7 @@
 (function(){var J=JSON.parse(document.getElementById("journey").textContent),L=document.getElementById("script");
 J.forEach(function(j){var li=document.createElement("li"),p=document.createElement("p");p.textContent=j.t;li.append(p);if(j.to){var a=document.createElement("a");a.href=j.to;a.textContent=j.go;li.append(a)}L.append(li)});
 window.startWalk=function(auto){closeEyes({steps:J.map(function(j){return Object.assign({},j)}),auto:auto})};
-document.getElementById("begin").onclick=document.getElementById("eyes").onclick=function(e){e.stopImmediatePropagation();startWalk()}})();
+document.getElementById("begin").onclick=function(){startWalk()}})();
 </script>
 </body>
 </html>

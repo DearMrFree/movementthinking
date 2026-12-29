@@ -12,16 +12,17 @@
 <meta property="og:image" content="https://movementthinking.org/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg?v=16a34d83" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=fe3f2c5d">
-<script src="../assets/site.js?v=9d1d36ae"></script>
+<link rel="stylesheet" href="../assets/site.css?v=5db22a17">
+<script src="../assets/site.js?v=2db83aec"></script>
 </head>
 <body>
 <main class="prac" id="prac">
-  <nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../move/" aria-current=page>Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>
+  <nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a></nav><nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../move/" aria-current=page>Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>
+  <a id="words" tabindex="-1"></a>
   <div class="w body" id="stage"><h1>Make a move</h1><p>This page needs JavaScript. The five questions are: What in you wants to begin? What do you expect will happen? Who will feel it, and what would they say? What will you do first? When will you look back?</p></div>
 </main>
 <section class="past" id="past" hidden><div class="w"><h2>Your moves</h2><p>Kept in this browser only. Nobody else can see them.</p><div id="list"></div></div></section>
-<div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer"><a href="../#books">Books</a><a href="../library/">My Father’s Library</a><a href="../#movements">Five movements</a><a href="../move/">Make a move</a><a href="../wall/">The wall</a><a href="../story/">Story</a><a href="../listen/">Eyes closed</a><a href="../#find">Search</a></nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>
+<div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer"><a href="../#books">Books</a><a href="../library/">My Father’s Library</a><a href="../#movements">Five movements</a><a href="../move/">Make a move</a><a href="../wall/">The wall</a><a href="../story/">Story</a><a href="../listen/">Eyes closed</a><a href="../#find">Search</a><a href="../blind-first/">Blind First</a></nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>
 <script>
 (function(){
 var Q=[
@@ -45,12 +46,12 @@ function steps(){var o=el("ol",{"class":"steps","aria-label":"Steps"});Q.map(fun
 function go(n){i=n;draw();stage.querySelector("h1").focus({preventScroll:true});scrollTo(0,0)}
 function draw(){
   prac.style.setProperty("--mv",i<5?Q[i][7]:"#260b29");stage.textContent="";stage.append(steps());
-  var g=el("div",{"class":"q1"}),L=el("div"),need=el("p",{"class":"need",role:"status"}),nav=el("div",{"class":"nav2"}),nx,bk=el("button",{type:"button"},"Back");
+  var g=el("div",{"class":"q1"}),L=el("div"),need=el("p",{"class":"need",role:"status",id:"need"}),nav=el("div",{"class":"nav2"}),nx,bk=el("button",{type:"button"},"Back");
   bk.onclick=function(){go(i-1)};
   if(i<5){var q=Q[i],h=el("h1",{tabindex:"-1",id:"qh"},q[1]);h.style.outline="none";L.append(h,el("p",{"class":"hint"},q[2]));
     var f=i<4?el("textarea",{"aria-labelledby":"qh",maxlength:"180",rows:"3"}):el("input",{type:"date","aria-labelledby":"qh",min:plus(0)});f.value=i<4?D.a[i]:D.back;if(i===4)f.style.marginTop="26px";
     f.oninput=function(){if(i<4)D.a[i]=f.value;else D.back=f.value;need.textContent="";set(DR,D)};L.append(f,need);
-    nx=el("button",{type:"button","class":"btn"},i<4?"Next: "+Q[i+1][0]:"Next: sign it");nx.onclick=function(){if(!f.value.trim()){need.textContent=i<4?"Write a few words first. They can be rough.":"Choose a day.";f.focus();return}if(i===4&&f.value<iso(new Date())){need.textContent="Choose today or a later day.";return}go(i+1)};
+    nx=el("button",{type:"button","class":"btn"},i<4?"Next: "+Q[i+1][0]:"Next: sign it");nx.onclick=function(){if(!f.value.trim()){need.textContent=i<4?"Write a few words first. They can be rough.":"Choose a day.";f.setAttribute("aria-invalid","true");f.setAttribute("aria-describedby","need");f.focus();return}if(i===4&&f.value<iso(new Date())){need.textContent="Choose today or a later day.";return}go(i+1)};
     if(i<4)f.onkeydown=function(e){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();nx.click()}};
     var A=el("div",{"class":"aside"});A.append(el("b",{},q[3]),el("span",{},q[4]+" "));var a=el("a",{href:q[5]},"Read “"+q[6]+"”");A.append(el("br"),a);g.append(L,A);
   }else{var h2=el("h1",{tabindex:"-1"},"Will you put your name to it?");h2.style.outline="none";L.append(h2,el("p",{"class":"hint"},"A signature is not a sixth movement. It is the test the other five must pass."));

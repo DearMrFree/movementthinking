@@ -56,7 +56,7 @@ window.MTEyes = (function () {
   function read() {
     var out = [], app = document.getElementById("app"), prose = app && app.querySelector(".reader .prose"), root = prose ? prose.closest("article,.reader>div,.reader>section") || app : app || document.body, ended = false, m = null;
     var id = location.hash.slice(1).replace(/-p\d+$/, ""), same = document.querySelector(".mtbar .mts"); if (same && !same.hidden) MV.forEach(function (n) { if (same.hash === "#" + n) m = n; });
-    var take = "h1,h2,h3,h4,p,li,blockquote,figcaption,tr,summary,img[alt],a.way,.toc a,.st,textarea,select,input[type=search],input[type=date],input[type=text],.stone .in>p";
+    var take = "h1,h2,h3,h4,p,li,blockquote,figcaption,tr,summary,img[alt],a.way,.toc a,.st,textarea,select,input[type=search],input[type=date],input[type=text],input:not([type]),.stone .in>p";
     var skip = "nav,footer,.mtbar,.mtchg,.rail,.skip,.go,.chs,.act,.resume,.pager,[hidden],[aria-hidden=true],dialog,#out,#room>:not(#open1),.ans,#hands,.steps,script,template,.tools,.crumb,.due";
     [].forEach.call(root.querySelectorAll(take), function (n) {
       if (ended || n.closest(skip)) return; var stone = n.matches(".stone .in>p"); if (!stone && !seen(n)) return;
@@ -90,7 +90,7 @@ window.MTEyes = (function () {
   function hush() { run++; timers.forEach(clearTimeout); timers = []; if (S) S.cancel(); if (clip) { clip.pause(); clip = null; } }
   function step(n, from) {
     hush(); if (n < 0) n = 0; if (n >= J.length) { playing = false; paint(); light(0, 1); return; }
-    at = n; part = from || 0; playing = true; var j = J[n], me = run, L = j.parts || (j.parts = split(j.t)); paint();
+    at = n; part = from || 0; playing = true; mark1(); var j = J[n], me = run, L = j.parts || (j.parts = split(j.t)); paint();
     if (j.el && j.el.isConnected && reading) { var ds = document.documentElement.style, was = ds.scrollBehavior; ds.scrollBehavior = "auto"; j.el.scrollIntoView({ block: "center" }); ds.scrollBehavior = was; }
     var wait = from || !ac ? .1 : (P[j.s || "none"] || P.none)();
     function done() { if (me !== run) return; later(function () { if (j.next) return through(j); if (j.hush && ac) key(0, 5, 0, .22); step(n + 1); }, (j.hush || (j.next ? 2.5 : j.go && !j.soft ? 2.4 : j.s ? .7 : .3)) * 1000); }
@@ -112,24 +112,28 @@ window.MTEyes = (function () {
   function paint() { var j = J[at]; mark(); ui.door.textContent = ""; if (j.go) { var b = el("button", "", j.go); b.type = "button"; b.onclick = function () { through(j); }; ui.door.append(b); } ui.hold.textContent = playing ? "Pause" : at >= J.length - 1 ? "Begin again" : "Carry on"; }
   function toggle() { if (turning) return; if (waiting) return waiting(); if (playing) { playing = false; hush(); paint(); if (ac) ac.suspend(); } else { if (ac) ac.resume(); at >= J.length - 1 && part ? step(0) : step(at, part); } }
   function move(d) { if (turning) return; if (waiting) return waiting(); if (ac) ac.resume(); if (d > 0 && J[at].next) return through(J[at]); step(at + d); }
+  function leap(d) { if (turning) return; if (waiting) return waiting(); if (ac) ac.resume(); var i = at + d; while (i > 0 && i < J.length && J[i].s !== "head") i += d; step(Math.max(0, Math.min(i, J.length - 1))); }
+  function mark1() { var p = reading && document.getElementById("app") && location.hash.replace(/-p\d+$/, ""); if (p && J[at] && J[at].t) put("ear:" + location.pathname + p, at > 3 && at < J.length - 2 ? J[at].t.slice(0, 80) : ""); }
   function pace(d) { rate = d ? Math.min(RATES.length - 1, Math.max(0, rate + d)) : (rate + 1) % RATES.length; put("pace", rate); label(); if (playing && !turning) step(at, part); }
   function label() { ui.pace.textContent = "Pace: " + ["slow", "easy", "natural", "brisk", "fast"][rate]; }
   function keys(e) {
     if (!live || e.metaKey || e.ctrlKey || e.altKey) return; var b = host.shadowRoot.activeElement, mine = !b || b.parentElement === ui.hands; if (e.key === "Tab") { var B = [].slice.call(host.shadowRoot.querySelectorAll("button")), i = B.indexOf(b); e.preventDefault(); B[(i + (e.shiftKey ? -1 : 1) + B.length) % B.length].focus(); e.stopPropagation(); return; }
-    var k = { ArrowRight: 1, ArrowLeft: 1, ArrowUp: 1, ArrowDown: 1, Escape: 1 }[e.key] || ((e.key === " " || e.key === "Enter") && mine); if (waiting && !/^(Escape|Shift)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); waiting(); return; }
-    if (!k) return; e.preventDefault(); e.stopPropagation(); if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1); else if (e.key === "ArrowUp") pace(1); else if (e.key === "ArrowDown") pace(-1); else if (e.key === "Escape") shut(); else if (e.key === " ") toggle(); else if (J[at].go) through(J[at]); }
+    var k = { ArrowRight: 1, ArrowLeft: 1, ArrowUp: 1, ArrowDown: 1, PageDown: 1, PageUp: 1, Escape: 1 }[e.key] || ((e.key === " " || e.key === "Enter") && mine); if (waiting && !/^(Escape|Shift)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); waiting(); return; }
+    if (!k) return; e.preventDefault(); e.stopPropagation(); if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1); else if (e.key === "PageDown") leap(1); else if (e.key === "PageUp") leap(-1); else if (e.key === "ArrowUp") pace(1); else if (e.key === "ArrowDown") pace(-1); else if (e.key === "Escape") shut(); else if (e.key === " ") toggle(); else if (J[at].go) through(J[at]); }
   function build() {
     host = el("div"); host.id = "mteyes"; var r = host.attachShadow({ mode: "open" }), css = el("link"); css.rel = "stylesheet"; css.href = home + "assets/walk.css";
     var w = el("div", "walk"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "With your eyes closed"); w.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#0c030e;color:#fff4e4";
-    ui = { glow: el("div", "glow"), words: el("p", "words"), door: el("div", "door"), hands: el("div", "hands"), pace: el("button"), out: el("button", "", "Open my eyes"), back: el("button", "", "Back"), hold: el("button", "", "Pause"), on: el("button", "", "Go on") };
-    var bar = el("div", "bar"), mid = el("div", "mid"); [ui.pace, ui.out, ui.back, ui.hold, ui.on].forEach(function (b) { b.type = "button"; }); bar.append(ui.pace, ui.out); mid.append(ui.words, ui.door); ui.hands.append(ui.back, ui.hold, ui.on); w.append(ui.glow, bar, mid, ui.hands); r.append(css, w); label();
-    ui.pace.onclick = function () { pace(0); }; ui.out.onclick = shut; ui.back.onclick = function () { move(-1); }; ui.hold.onclick = toggle; ui.on.onclick = function () { move(1); }; w.onclick = function (e) { if (!e.target.closest("button")) toggle(); };
+    ui = { glow: el("div", "glow"), words: el("p", "words"), door: el("div", "door"), hands: el("div", "hands"), pace: el("button"), next: el("button", "", "Next heading"), out: el("button", "", "Open my eyes"), back: el("button", "", "Back"), hold: el("button", "", "Pause"), on: el("button", "", "Go on") };
+    var bar = el("div", "bar"), mid = el("div", "mid"); [ui.pace, ui.next, ui.out, ui.back, ui.hold, ui.on].forEach(function (b) { b.type = "button"; }); bar.append(ui.pace, ui.next, ui.out); mid.append(ui.words, ui.door); ui.hands.append(ui.back, ui.hold, ui.on); w.append(ui.glow, bar, mid, ui.hands); r.append(css, w); label();
+    ui.pace.onclick = function () { pace(0); }; ui.next.onclick = function () { leap(1); }; ui.out.onclick = shut; ui.back.onclick = function () { move(-1); }; ui.hold.onclick = toggle; ui.on.onclick = function () { move(1); }; w.onclick = function (e) { if (!e.target.closest("button")) toggle(); };
   }
   function shut() { hush(); turning = false; live = false; playing = false; waiting = null; flag(false); if (ac) ac.suspend(); document.documentElement.style.overflow = ""; if (host) host.remove(); removeEventListener("keydown", keys, true); if (before && before.isConnected) before.focus({ preventScroll: true }); }
   function open(o) {
     o = o || {}; if (live) return; reading = !o.steps; J = o.steps || read(); if (!J.length) return; before = document.activeElement; if (!host) build(); at = 0; part = 0; live = true;
     if (S) S.cancel(); document.body.append(host); document.documentElement.style.overflow = "hidden"; addEventListener("keydown", keys, true); ui.hold.focus({ preventScroll: true });
-    var n = reading ? whereabouts() : 0; if (reading && !get("eyes-told")) { put("eyes-told", 1); J.splice(n, 0, { t: "Close your eyes. Space pauses. The right and left arrows go on and back. Up and down change the pace. When you hear of a door, Enter goes through it, and on a new page any key carries on. Escape opens your eyes. On a phone, tap anywhere to pause.", s: "still" }); }
+    var n = reading ? whereabouts() : 0; if (reading && !get("eyes-told")) { put("eyes-told", 1); J.splice(n, 0, { t: "Close your eyes. Space pauses. The right and left arrows go on and back. Page Down goes to the next heading, and Page Up to the last one. The up and down arrows change the pace. When you hear of a door, Enter goes through it, and on a new page any key carries on. Escape opens your eyes. On a phone, tap anywhere to pause.", s: "still" }); }
+    var kept = reading && !n && document.getElementById("app") && get("ear:" + location.pathname + location.hash), k = kept ? J.findIndex(function (j) { return j.t.slice(0, 80) === kept; }) : -1;
+    if (k > 3) { var tell = J[0].t.indexOf("Close your eyes") === 0 ? 1 : 0; J.splice(tell, 0, { t: "You have been here before.", s: "still", go: "Carry on from where you stopped", act: function () { step(k + 1); } }); }
     function begin() { waiting = null; flag(false); try { sound(); } catch (e) { ac = null; } step(n); }
     if (o.auto && navigator.userActivation && !navigator.userActivation.hasBeenActive) { at = n; paint(); ui.words.textContent = "Tap anywhere, or press any key, to carry on."; ui.words.classList.remove("long"); ui.door.textContent = ""; ui.hold.textContent = "Carry on"; waiting = begin; }
     else begin();

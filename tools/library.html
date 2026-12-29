@@ -5,7 +5,6 @@
 <link rel="stylesheet" href="../assets/library.css">
 </head>
 <body class="lib">
-<a class="skip" href="#list">Skip to the shelf as a list</a>
 <main>
 <section id="room" aria-label="The library">
   <canvas id="hall" aria-hidden="true"></canvas>
@@ -22,7 +21,7 @@
     <ol id="trail"><li><i></i>Soul<em class="sr"></em></li><li><i></i>Brain<em class="sr"></em></li><li><i></i>Heart<em class="sr"></em></li><li><i></i>Muscles<em class="sr"></em></li><li><i></i>Nerves<em class="sr"></em></li></ol></div>
   <p class="sr" id="saylive" aria-live="polite"></p>
 </section>
-<section class="w" id="list"><h2>The shelf</h2><ol>{{LIST}}<li class="mine"><h3>The thirteenth place</h3><p>Think of the first book, teacher or sentence that moved you. Say its name, and what it set in motion.</p><p class="go"><a href="#yours" class="lift" onclick="document.getElementById('yours').showModal();return false">Place your book</a></p></li></ol></section>
+<section class="w" id="list"><h2 id="words" tabindex="-1">The shelf</h2><ol>{{LIST}}<li class="mine"><h3>The thirteenth place</h3><p>Think of the first book, teacher or sentence that moved you. Say its name, and what it set in motion.</p><p class="go"><a href="#yours" class="lift" onclick="document.getElementById('yours').showModal();return false">Place your book</a></p></li></ol></section>
 </main>
 <dialog id="yours" aria-labelledby="yh"><form id="yform"><h2 id="yh">The thirteenth place</h2><p>Name the book that first moved you. It will stand here beside Freire, in this browser, for you alone.</p>
   <label>The book<input name="title" required maxlength="90" autocomplete="off"></label><label>Who wrote it<input name="by" maxlength="60" autocomplete="off"></label>

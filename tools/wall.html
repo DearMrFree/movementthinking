@@ -6,7 +6,7 @@
 </head>
 <body class="walled">
 <div class="top inner" id="top">{{NAV}}</div>
-<main>
+<main id="words" tabindex="-1">
 <header class="dusk w"><h1>A wall that readers build</h1><p class="lead">Each stone is something a person went out and did. Touch one to hear what happened.</p></header>
 <div class="masonry" id="masonry">
   <div class="row open" aria-hidden="true"><i style="flex:1.1"></i><b style="flex:7"></b><i style="flex:.9"></i></div>
@@ -54,7 +54,7 @@ $("dhear").onclick=function(){if(S.speaking){S.cancel();return}var u=new SpeechS
 var L=[];try{L=JSON.parse(localStorage.getItem("mtsite:moves")||"[]").filter(function(m){return m.after})}catch(e){}
 if(L.length){for(var a=0;a<Math.min(L.length,8);a+=4){var r=el("div","row");L.slice(a,Math.min(a+4,8)).forEach(function(m){var i="offer-"+m.id,b=el("button","st own");b.type="button";b.append(el("small","","Only you can see this"),m.a[3].length<64?m.a[3]:m.a[3].slice(0,60).replace(/\s\S*$/,"")+"…");b.onclick=function(){fill(m)};r.append(b)});$("own").append(r)}}
 function fill(m){F.did.value=m.a[3];F.happened.value=m.after;F.name.value=m.name||"";$("lay").scrollIntoView();F.did.focus({preventScroll:true})}
-function need(t,f){$("need").textContent=t;if(f)f.focus();return null}
+function need(t,f){$("need").textContent=t;[].forEach.call(F.elements,function(n){n.removeAttribute("aria-invalid")});if(f){f.setAttribute("aria-invalid","true");f.setAttribute("aria-describedby","need");f.focus()}return null}
 function letter(){var v=function(n){return F[n].value.replace(/\s+/g," ").trim()},age=F.age.value;
   if(!v("did"))return need("Say what you did.",F.did);if(!v("happened"))return need("Say what happened. A few words are enough.",F.happened);if(!v("chapter"))return need("Choose the chapter that moved you.",F.chapter);
   if(!age)return need("Choose who this is about.",F.querySelector("[name=age]"));if(age==="minor")return need("Please ask a parent or guardian to send this with you. They choose the second answer, and the wall shows only your first name or initials.");

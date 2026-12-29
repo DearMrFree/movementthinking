@@ -22,17 +22,16 @@ document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dr. Freedom Cheteni","url":"{{SITE}}/","image":"{{SITE}}/assets/freedom-cheteni.jpg","sameAs":["https://orcid.org/0009-0006-3507-0094","https://www.linkedin.com/in/superintendents/"]}</script>
 </head>
 <body>
-<a class="skip" href="#books">Skip to the books</a><a class="skip" href="listen/">Take the site with your eyes closed</a>
 <div class="due" id="due" hidden></div>
 <div class="top" id="top">{{NAV}}</div>
 <header class="gate" id="gate"><div class="hold">
   <canvas id="wall" aria-hidden="true"></canvas>
-  <div id="bricks" role="group" aria-label="Bricks in the wall"></div>
+  <div id="bricks" role="group" aria-label="Bricks in the wall. Some of them open. The arrow keys move between them."></div>
   <div class="say1"><h1>Freedom has arrived.</h1>
   <p class="sub1">Dr. Freedom Cheteni, creator of Movement Thinking</p></div>
   <a class="enter" href="#name">Enter</a>
 </div></header>
-<main>
+<main id="words" tabindex="-1">
   <section class="named w" id="name">
     <p class="big">His grandmother named him Freedom. She meant his life to be a contribution, so that others could be free.</p>
     <p class="src">As his students printed it in 2015. <a href="books/your-name-is-freedom/#ch01-p4">Read “The Name”</a></p>
@@ -65,7 +64,7 @@ document.documentElement.classList.add("js")</script>
   </section>
   <section class="find w" id="find"><h2>Find a passage</h2>
     <form role="search"><label class="sr" for="q">Search every book</label><input id="q" type="search" placeholder="integrity, ants, grandmother" autocomplete="off"><button class="btn">Search</button></form>
-    <div id="out" aria-live="polite"></div>
+    <p class="sr" role="status" id="found"></p><div id="out"></div>
   </section>
   <section class="last w"><h2>Humanity has not finished moving.</h2><div class="truth">
     <p>Movement Thinking is a philosophy of learning and leadership. It is not connected with the use of the same phrase in advertising.</p>
@@ -98,7 +97,7 @@ function show(){var words=norm(q.value).split(/[^a-z0-9#']+/).filter(function(w)
   var note=document.createElement("p");note.textContent="Searching…";out.appendChild(note);
   load().then(function(B){var R=words.map(function(w){return new RegExp("(^|[^a-z0-9])"+w.replace(/[#']/g,"\\$&"),"g")}),flat=[].concat.apply([],B),df=words.map(function(w,i){return flat.filter(function(d){R[i].lastIndex=0;return R[i].test(d.k)}).length}),per=[],total=0;
     B.forEach(function(L){var h=[];L.forEach(function(d){var s=0,c=0;R.forEach(function(r,i){var m=(d.k.match(r)||[]).length;if(m){c++;s+=Math.log(1+flat.length/df[i])*m*2.2/(m+.6+.6*d.k.length/500)}});if(c)h.push([c*100+s,d])});var full=h.filter(function(x){return x[0]>=words.length*100});if(full.length)h=full;h.sort(function(a,b){return b[0]-a[0]});per.push(h);total+=h.length});
-    out.textContent="";note.textContent=total?total+(total===1?" passage":" passages")+". The closest from each book come first.":"No passage uses those words. Try a shorter or different word.";out.appendChild(note);
+    out.textContent="";$("#found").textContent=note.textContent=total?total+(total===1?" passage":" passages")+". The closest from each book come first.":"No passage uses those words. Try a shorter or different word.";out.appendChild(note);
     var pickd=[];for(var i=0;i<8;i++)per.forEach(function(h){if(h[i])pickd.push(h[i][1])});
     pickd.forEach(function(d){var el=document.createElement("div");el.className="hit";var a=document.createElement("a");a.href="books/"+d.b.slug+"/#"+d.id+"-p"+d.n;a.textContent=d.b.title+", "+d.t+", ¶"+d.n;var p=document.createElement("p"),at=d.k.length===d.x.length?Math.max(0,Math.min.apply(null,R.map(function(r){r.lastIndex=0;var m=r.exec(d.k);return m?m.index:1e9}))):0;if(at>=1e9)at=0;var st=d.x.length<340||at<140?0:d.x.lastIndexOf(" ",at-100)+1,tx=d.x.slice(st,st+330);if(st+330<d.x.length)tx=tx.replace(/\s\S*$/,"")+" …";if(st)tx="… "+tx;
       var re=new RegExp("("+words.map(function(w){return w.replace(/[#']/g,"\\$&")}).join("|")+")","gi");tx.split(re).forEach(function(s,i){if(i%2){var m=document.createElement("mark");m.textContent=s;p.appendChild(m)}else p.appendChild(document.createTextNode(s))});el.append(a,p);out.appendChild(el)})

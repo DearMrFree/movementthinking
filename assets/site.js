@@ -11,7 +11,8 @@
     function dark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches; }
     function label() { th.setAttribute("aria-label", dark() ? "Use light colors" : "Use dark colors"); }
     if (th) { label(); th.addEventListener("click", function () { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {} label(); }); }
-    var ey = document.getElementById("eyes"); if (ey) ey.addEventListener("click", function () { if (stopReading) stopReading(); closeEyes(); });
+    var ey = document.getElementById("eyes"); [ey, document.getElementById("eyes1")].forEach(function (b) { if (b) b.addEventListener("click", hear); });
+    function hear() { if (stopReading) stopReading(); window.startWalk ? startWalk() : closeEyes(); }
     if (!li) return;
     if (!S || !window.SpeechSynthesisUtterance) { li.hidden = true; return; }
     var run = 0, on = false;
