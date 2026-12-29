@@ -89,7 +89,7 @@ def listing(S):
     for i, b in enumerate(S):
         links = (f'<a href="{e(b["read"])}">{e(b["readText"])}</a>' if b.get("read") else "") + (f'<a href="{e(b["press"])}">See it at stanfordpress.org</a>' if b.get("press") else "")
         by = ". ".join(x.rstrip(".") for x in (b["by"], b.get("status")) if x)
-        li += (f'<li><h3>{e(b["title"])}</h3>' + (f'<p class="sub">{e(b["subtitle"])}</p>' if b.get("subtitle") else "") + f'<p class="by">{e(by)}</p><p>{e(b["about"])}</p>'
+        li += (f'<li><h3>{e(b["title"])}</h3>' + (f'<p class="sub">{e(b["subtitle"])}</p>' if b.get("subtitle") else "") + (f'<p class="sr">{e(b["look"])}</p>' if b.get("look") else "") + f'<p class="by">{e(by)}</p><p>{e(b["about"])}</p>'
                f'<p class="go"><a href="#{b["slug"]}" class="lift" data-take="{b["slug"]}">Take it down</a>{links}</p></li>')
     return li
 
@@ -297,6 +297,7 @@ def main():
           <h3><a href="{base}">{e(b["title"])}</a></h3>
           <p class="sub">{e(b["subtitle"])}</p>
           <p class="ab">{e(b["about"])}</p>
+          <p class="sr">{e(b["hold"]["look"])}</p>
           <p class="by">{e(b["authors"])}</p>
           <p class="by">{e(b["edition"])}, {len(chapters)} chapters. {e(b["edition_note"])}.</p>
           <p class="go"><a class="btn" href="{base}#{e(b["start"])}">Read</a><a href="{base}{e(b["epub"])}">EPUB<span class="sr"> of {e(b["title"])}</span></a><a href="{base}{b["slug"]}.brf" download>Braille<span class="sr"> edition of {e(b["title"])}, BRF file</span></a><a href="{base}{e(b["pdf"])}">PDF<span class="sr"> of {e(b["title"])}, for print</span></a></p>

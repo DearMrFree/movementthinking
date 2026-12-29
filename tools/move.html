@@ -21,6 +21,7 @@ var Q=[
  ["Nerves","When will you look back?","A move is not finished until you have seen what it did and answered it.","The answer starts the next one","What you learn on that day is what moves you to begin again.","../books/the-living-canon/#ch15","The Practice of Response","#23438c"]],
 TESTS=["I can give the reasons in my own words.","I could have said no.","I will still be here if it goes wrong."],
 KEY="mtsite:moves",DR="mtsite:draft",$=function(q,r){return(r||document).querySelector(q)},prac=$("#prac"),stage=$("#stage"),i=0,D={a:["","","",""],back:"",name:""};
+window.eyesKept=function(f){if(!stage.contains(f)||f.type==="text")return false;var b=stage.querySelector(".nav2 .btn");if(b)b.click();return true};
 function iso(d){return d.toLocaleDateString("en-CA")}
 function plus(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
 function nice(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}

@@ -18,10 +18,30 @@
     <dt>Right and left arrows</dt><dd>Go on, and go back.</dd>
     <dt>Page Down and Page Up</dt><dd>Go to the next heading, and the last one.</dd>
     <dt>Up and down arrows</dt><dd>Read faster, and slower.</dd>
-    <dt>Enter</dt><dd>Go through the door you have just heard named.</dd>
+    <dt>Enter</dt><dd>Go through the door you have just heard named, or take the first choice. The number keys take the others.</dd>
+    <dt>W</dt><dd>Hear where you are, and how long is left.</dd>
+    <dt>P</dt><dd>Hear the places you can go, such as every chapter of the book. Press it again to come back.</dd>
+    <dt>S</dt><dd>Turn the sounds down, off, or back up. The voice stays.</dd>
     <dt>Escape</dt><dd>Open your eyes, at the passage you were hearing.</dd>
   </dl>
-  <p>On a phone, tap anywhere to pause. The large buttons along the bottom go back, pause and go on. In a book it goes from chapter to chapter by itself, and it remembers where you stopped.</p>
+  <p>On a phone, tap anywhere to pause, and swipe left or right to go on or back. The large buttons along the bottom go back, pause and go on. In a book it goes from chapter to chapter by itself, and it remembers where you stopped.</p>
+
+  <h2>Answer with your voice</h2>
+  <p>Where a page asks you something, you can answer aloud in most browsers. You hear your words back before they are kept. You can make a whole move this way, from the first question to your name. Your browser may send your voice to its maker to turn it into words. This site does not keep it. You can always type instead.</p>
+
+  <h2>What the sounds mean</h2>
+  <p>Each place has its own sound, so that you know where you are before a word is said. Press one to hear it.</p>
+  <ul class="tones">
+    <li><button type="button" data-tone="soul">Soul</button> Two notes, a low one and then a higher one.</li>
+    <li><button type="button" data-tone="brain">Brain</button> Four quick, light notes from the right, looking ahead.</li>
+    <li><button type="button" data-tone="heart">Heart</button> A heartbeat.</li>
+    <li><button type="button" data-tone="muscles">Muscles</button> Steady steps, left and right.</li>
+    <li><button type="button" data-tone="nerves">Nerves</button> A fast run from left to right, and one low note in answer.</li>
+    <li><button type="button" data-tone="head">A heading</button> A breath, then two rising notes.</li>
+    <li><button type="button" data-tone="door">A door</button> One high note, a little to the right.</li>
+    <li><button type="button" data-tone="all">The end of a page</button> All five movements together.</li>
+  </ul>
+  <p>In <i>Your Name Is Freedom</i>, the people in conversation speak in different voices where your device has them. The narrator names each one first. Dr. Makaziwe Mandela writes her own words, so no voice is given to her until she does.</p>
 
   <h2>With your own screen reader</h2>
   <p>The site is built for the voice you already know, too. Ours speaks only when you ask it to. If you use both, turn your screen reader’s speech off while you walk, so the two do not talk over each other.</p>
@@ -48,5 +68,6 @@
   <p>Write to <a href="mailto:{{MAIL}}?subject=Blind%20First">{{MAIL}}</a>. Say which page you were on, what you were trying to do, and what you use to read.</p>
 </div></main>
 {{FOOT}}
+<script>document.querySelector(".tones").addEventListener("click",function(e){var b=e.target.closest("[data-tone]");if(!b)return;function go(){MTEyes.play(b.dataset.tone)}if(window.MTEyes)return go();var s=document.createElement("script");s.src="../assets/eyes.js";s.onload=go;document.head.appendChild(s)})</script>
 </body>
 </html>

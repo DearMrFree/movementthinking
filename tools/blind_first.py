@@ -20,6 +20,8 @@ OWN = """()=>{const o=[],v=e=>e.checkVisibility({visibilityProperty:true});if(!d
 [...document.querySelectorAll('[data-i],[data-r],[onclick]')].filter(e=>v(e)&&!e.matches('a,button,input,summary,select,textarea,[role=button],[tabindex]')&&getComputedStyle(e).cursor==='pointer').forEach(e=>o.push('works by mouse only: '+e.outerHTML.slice(0,80)));return o}"""
 n = 0
 try:
+    # signs and shorthand that a voice would stumble on
+    SAID = r"""window.MTEyes ? [...new Set(MTEyes.read().map(j => MTEyes.spoken(j.t).match(/.{0,18}([¶§→×÷≈]|#[A-Za-z]|\b(Part|Volume|Chapter) [IVX]+\b|\bCh\. ?\d|\b[ap]\.m\.).{0,18}/)).filter(Boolean).map(m => "a voice would stumble on: " + m[0]))].slice(0, 5) : []"""
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome", args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
         def look(g, name):
@@ -29,6 +31,8 @@ try:
                 if k == "color-contrast" and name == "/ light" and '"#fff4e4","#faf6fa"' in w: continue
                 bad[k, w].add(name)
             for w in g.evaluate(OWN): bad["own", w].add(name)
+            if g.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") > 1: bad["own", "the page is wider than its window"].add(name)
+            for w in g.evaluate(SAID): bad["heard", w].add(name)
         pages = ["/"] + [f"/{d}/" for d in ("blind-first", "library", "wall", "listen", "story", "move")] + ["/404.html"]
         for u in pages:
             for sch in ("light", "dark"):
@@ -40,6 +44,7 @@ try:
                     if f != "words": bad["own", "the skip link does not land: " + f].add(u)
                     g.add_script_tag(url=B + "/assets/eyes.js")
                     if g.evaluate("MTEyes.read().length") < 4: bad["own", "nothing to hear"].add(u)
+                    for w in g.evaluate(SAID): bad["heard", w].add(u)
                 g.close()
         for sl in ("the-living-canon", "the-book-of-being", "your-name-is-freedom"):
             for sch in ("light", "dark"):

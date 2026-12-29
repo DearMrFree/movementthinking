@@ -63,6 +63,15 @@ Each date on the story page opens to show the record it rests on, where the Livi
 
 `listen/` is the site as a walk in sound. The words are in `tools/journey.json`. The closed eye in every page's menu, and in the bar above every book, plays that page or chapter the same way: `assets/eyes.js` reads what is on the page, leaves out note numbers, stops before the Notes and goes on to the next chapter. `assets/walk.css` is its look. The browser's voice reads it until a step is given an `"audio"` file, such as a recording of Dr. Cheteni.
 
+What the listener can do is all in `assets/eyes.js`:
+
+- `spoken()` turns the written page into words a voice can say (Part II, Ch. 5, ¶, p.m., hashtags, capitals, year ranges). The page itself never changes. Names the device says wrongly go in `assets/names.json` as `[["Name", "how it sounds"]]`. Only Dr. Cheteni decides how a name is said.
+- `CAST` gives the speakers in *Your Name Is Freedom* and quotations their own voices. Never imitate a real person, and give no voice to the spaces held for Dr. Makaziwe Mandela.
+- `field()`, `listen()` and `kept()` let someone answer a page aloud. A page can say what follows an answer with `window.eyesKept(field)`, and set the scene with `window.eyesIntro`.
+- W says where you are and how long is left, P lists the places to go, S changes the sounds.
+
+Whatever a page asks, a listener must be able to finish by ear. When you add a button, a form or a drawing, walk it with your eyes closed before publishing.
+
 ## Bricks
 
 `bricks.json` holds the live bricks in the wall, twelve at most. Each has an `id` (its link is `movementthinking.org/#brick-<id>`), a `name`, one `line`, and a door: `to` with a `go` label, a `list` of links, or `"library": true` for every free book. `wide` and `narrow` place it on large and small screens: how far left or right of center, and which course of stone. Nothing on the site announces them.

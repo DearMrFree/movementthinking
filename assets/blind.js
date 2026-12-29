@@ -32,9 +32,12 @@
     put(document.getElementById("rungT"), "role", "status");
   }
 
+  /* the drawings of hands, in words */
+  var HANDS = { struggle: "One raised fist on a bare forearm, seen from the palm side, the thumb folded across the fingers", imprisonment: "Two hands hanging down, shackled at the wrists, with a short chain between them", freedom: "Two raised fists, apart, each still wearing a shackle. The chain that joined them has snapped", unity: "Two hands clasped upright, palm to palm, one arm coming from each side", future: "A large hand closing around a small one, the small fingers resting in its palm" };
   /* ---- names, groups, headings ---- */
   function mend() {
     if (busy || !app) return; busy = true; eye.disconnect();
+    $$("img.ink").forEach(function (g) { var k = (g.getAttribute("src").match(/art\/(\w+)\.svg/) || [])[1]; if (HANDS[k]) put(g, "alt", k[0].toUpperCase() + k.slice(1) + ". " + HANDS[k] + ". Redrawn after Nelson Mandela"); });
     $$("canvas[aria-label]:not([role])").forEach(function (c) { put(c, "role", "img"); });
     $$('svg[role="img"]').forEach(function (s) { if (s.querySelector("a,[tabindex],[role=button]")) put(s, "role", "group"); });
     $$("input:not([type=hidden]),textarea,select", app).forEach(function (f) { if (f.getAttribute("aria-label") || f.getAttribute("aria-labelledby") || (f.labels && f.labels.length)) return; var p = f.previousElementSibling, n = p && p.tagName === "LABEL" ? txt(p) : f.placeholder || f.title; if (n) put(f, "aria-label", n); });
