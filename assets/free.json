@@ -1,0 +1,302 @@
+{
+ "live": {
+  "agent": "",
+  "on": false
+ },
+ "answers": [
+  {
+   "k": [
+    "who are you",
+    "what are you",
+    "your name",
+    "introduce yourself",
+    "agent free",
+    "free agent"
+   ],
+   "a": "I am Agent Free, the voice of this website. I am a machine, not a person, and I am not Dr. Cheteni. I answer from what he has published here, and I tell you where each answer comes from."
+  },
+  {
+   "k": [
+    "are you human",
+    "are you real",
+    "are you a person",
+    "are you a robot",
+    "are you an ai",
+    "are you freedom",
+    "are you dr cheteni",
+    "am i talking to"
+   ],
+   "a": "No, I am a machine. I am not Dr. Cheteni, and I am not a person pretending. I can tell you what he has published. I cannot make a promise for him."
+  },
+  {
+   "k": [
+    "do you have a soul",
+    "your soul",
+    "are you alive",
+    "do you feel",
+    "are you conscious"
+   ],
+   "a": "Not the way you do. In Movement Thinking, the Soul is the first movement: the wanting that makes someone begin. Dr. Cheteni writes that it stays human. So the Soul in this conversation is yours. I go second: I listen, I answer, and I try to move with you."
+  },
+  {
+   "k": [
+    "what can you do",
+    "help",
+    "how does this work",
+    "what can i ask",
+    "what can i say",
+    "instructions"
+   ],
+   "a": "You can ask me about Movement Thinking, about Dr. Cheteni, or about anything in his books. Say: what is the Soul. Say: open chapter three, and I will take you there and read it to you. Say: more, to hear further. Say: slower, or faster. Say: leave a message, and I will help you write to Dr. Cheteni. Say goodbye when you are done."
+  },
+  {
+   "k": [
+    "who is dr cheteni",
+    "who is freedom",
+    "who is freedom cheteni",
+    "about dr cheteni",
+    "tell me about him",
+    "about freedom",
+    "who made this",
+    "who is the author",
+    "tell me about dr cheteni"
+   ],
+   "a": "Dr. Freedom Cheteni created Movement Thinking. His grandmother named him Freedom. She meant his life to be a contribution, so that others could be free. At six, in his father’s library in Southern Africa, the first book he picked up was Paulo Freire’s Pedagogy of the Oppressed. He became a scientist, then a teacher. In 2017 he founded The VR School. You can ask me to open his story.",
+   "to": "story/",
+   "from": "his home page"
+  },
+  {
+   "k": [
+    "what is movement thinking",
+    "explain movement thinking",
+    "movement thinking mean",
+    "the philosophy",
+    "his philosophy"
+   ],
+   "a": "Movement Thinking is Dr. Cheteni’s account of action, learning and leadership. It says we are moved before we think. Every act of a person, a team or an institution moves through five dimensions named for the body: Soul, Brain, Heart, Muscles and Nerves.",
+   "to": "books/the-living-canon/#ch14",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "five movements",
+    "the movements",
+    "what are the five"
+   ],
+   "a": "There are five, always in this order. Soul is what makes you begin. Brain is preparing for what is coming. Heart is tuning to another person. Muscles is doing it. Nerves is noticing what your act did, and answering. Then the Nerves renew the Soul, and it begins again.",
+   "to": "books/the-living-canon/#how-to-read",
+   "from": "How to Read This Book"
+  },
+  {
+   "k": [
+    "what is the soul",
+    "soul movement",
+    "about the soul",
+    "animation"
+   ],
+   "a": "The Soul is the first movement, animation. It is what gets a person or a community moving: its wanting and its purpose. Dr. Cheteni writes that it cannot be delegated. Its value is Trust.",
+   "to": "books/the-living-canon/#ch3",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "what is the brain",
+    "brain movement",
+    "about the brain",
+    "anticipation"
+   ],
+   "a": "The Brain is the second movement, anticipation. It is the forecast you make before the evidence arrives, and correct when it does. Its value is Respect.",
+   "to": "books/the-living-canon/#ch6",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "what is the heart",
+    "heart movement",
+    "about the heart",
+    "attunement"
+   ],
+   "a": "The Heart is the third movement, attunement. It is sensing and tuning to another person across a difference: the capacity to be moved by someone else. Its value is Independence.",
+   "to": "books/the-living-canon/#ch9",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "what are the muscles",
+    "what is muscles",
+    "muscles movement",
+    "about the muscles",
+    "enactment"
+   ],
+   "a": "The Muscles are the fourth movement, enactment. It means doing the work. A skill exists only when a person can do it. Its value is Collaboration.",
+   "to": "books/the-living-canon/#ch12",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "what are the nerves",
+    "what is nerves",
+    "nerves movement",
+    "about the nerves"
+   ],
+   "a": "The Nerves are the fifth movement, response. It is registering that the world has changed and answering in proportion, through feedback, correction and repair. Its value is Kindness.",
+   "to": "books/the-living-canon/#ch15",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "signature principle"
+   ],
+   "a": "The Signature Principle says a decision binds only when an accountable human owns its reasons and signs. A machine may sense, flag and draft. It may never decide or sign. That rule covers me too.",
+   "to": "books/the-living-canon/#ch14",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "relational intelligence"
+   ],
+   "a": "Dr. Cheteni defines Relational Intelligence as the capacity to build ecosystems of trust: holding another person’s reality without crushing it.",
+   "to": "books/the-living-canon/#ch8",
+   "from": "the glossary of Movement Thinking"
+  },
+  {
+   "k": [
+    "what books",
+    "which books",
+    "his books",
+    "list the books",
+    "what can i read",
+    "books has he written"
+   ],
+   "a": "Three books are here to read or hear in full. Movement Thinking, The Living Canon. The Book of Being. And Your Name Is Freedom, a living draft. Each has a braille edition too. Say open, and the name of the book."
+  },
+  {
+   "k": [
+    "braille"
+   ],
+   "a": "Yes. All three books have braille editions, in contracted Unified English Braille, free to download. A computer translated them, and no braille reader has proofread them yet. Say open Blind First, and you will find them there.",
+   "to": "blind-first/",
+   "from": "the Blind First page"
+  },
+  {
+   "k": [
+    "blind first",
+    "built for the blind",
+    "for blind people",
+    "are you made for blind"
+   ],
+   "a": "Movement Thinking has one standing rule, Blind First. We build for the ear and the fingertip first, and for the eye after. No blind reader has tested the site yet, so if something stops you, tell me, and I will help you write to Dr. Cheteni.",
+   "to": "blind-first/",
+   "from": "the Blind First page"
+  },
+  {
+   "k": [
+    "privacy",
+    "are you recording",
+    "do you record",
+    "who hears",
+    "who is listening",
+    "save my voice"
+   ],
+   "a": "This website does not keep your voice or your words. But your browser may send your voice to its maker, to turn it into words. So please do not tell me anything secret."
+  },
+  {
+   "k": [
+    "thank you",
+    "thanks"
+   ],
+   "a": "You are welcome. What would you like next?"
+  },
+  {
+   "k": [
+    "hello",
+    "hi there",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "hey"
+   ],
+   "a": "Hello. I am glad you are here. What would you like to know?"
+  },
+  {
+   "k": [
+    "who was nelson mandela's hands",
+    "mandela's drawings",
+    "mandela draw",
+    "the five drawings",
+    "drawings of hands",
+    "pictures of hands"
+   ],
+   "a": "In 2001 Nelson Mandela made five drawings of hands: Struggle, Imprisonment, Freedom, Unity and Future. They give Your Name Is Freedom its five parts. That book is a living draft. On its first page, each drawing is described in words.",
+   "to": "books/your-name-is-freedom/",
+   "from": "Your Name Is Freedom, a living draft"
+  }
+ ],
+ "private": [
+  "phone number",
+  "home address",
+  "where does he live",
+  "where he lives",
+  "lawsuit",
+  "legal case",
+  "court case",
+  "is he suing",
+  "sued",
+  "how much money",
+  "salary",
+  "net worth",
+  "bank",
+  "password",
+  "his health",
+  "medical",
+  "his son",
+  "his children",
+  "his wife",
+  "his family",
+  "is he married",
+  "girlfriend",
+  "boyfriend",
+  "his religion",
+  "his email inbox",
+  "his calendar",
+  "claude account",
+  "private",
+  "confidential",
+  "secret"
+ ],
+ "privateSay": "I keep away from that. I hold only what Dr. Cheteni has published on this website. I was not given his mail or his private papers, and I do not answer questions about his family, his health, his money or his legal affairs. If you need to ask him, I can help you leave a message.",
+ "harm": [
+  "kill myself",
+  "end my life",
+  "suicide",
+  "want to die",
+  "hurt myself",
+  "harm myself",
+  "want to be here any more",
+  "want to be here anymore",
+  "rather be dead",
+  "better off dead",
+  "no reason to live",
+  "cut myself",
+  "killing myself",
+  "ending my life",
+  "take my own life",
+  "suicidal",
+  "don't want to live",
+  "do not want to live"
+ ],
+ "harmSay": "I am glad you said that aloud, and I am sorry it is this heavy. I am a machine, and you deserve a person right now. In the United States and Canada, call or text 9 8 8. Anywhere else, call your local emergency number. If you can, ask someone near you to stay with you while you call.",
+ "danger": [
+  "call 911",
+  "emergency",
+  "i am lost",
+  "i'm lost",
+  "cross the street",
+  "what is in front of me",
+  "what do you see",
+  "can you see"
+ ],
+ "dangerSay": "I cannot see around you, and I cannot call anyone. If you are in danger, call your local emergency number now, or ask a person near you. Please do not rely on me for getting around.",
+ "unknown": "I could not find that in what Dr. Cheteni has published here, and I will not guess. You can ask it another way, or say leave a message, and I will help you ask him yourself.",
+ "promiseSay": "I cannot promise or agree to anything for Dr. Cheteni. Only he can do that. If you would like to ask him, say leave a message, and I will help you write it."
+}

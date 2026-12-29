@@ -52,13 +52,13 @@ NAVS = [("#books", "Books"), ("#movements", "Five movements"), ("move/", "Make a
 
 def nav(up, here=""):
     links = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t.replace("Five movements", "<i>Five movements</i><b>Movements</b>")}</a>' for h, t in NAVS)
-    return ('<nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a></nav>'
+    return ('<nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a><button type="button" class="skip" id="free1">Speak with Agent Free</button></nav>'
             f'<nav class="w site" aria-label="Main"><a class="name" href="{up or "./"}">Movement Thinking</a><span class="links">{links}</span>'
-            '<span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed">'
+            '<span class="tools"><button type="button" id="free" aria-label="Talk with Agent Free">Talk</button><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), NAVS[4], ("blind-first/", "Blind First")]
+WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First")]
 
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
@@ -327,10 +327,12 @@ def main():
     edition = f'{book["edition"]}, {book["edition_note"][0].lower() + book["edition_note"][1:]}'
     B6 = json.loads((ROOT / "tools" / "braille.json").read_text())
     M, S13 = moves(lib), shelf(lib, "../"); T, F, WD, SAY = wall(canon, M, edition)
+    (ROOT / "assets" / "free.json").write_text((ROOT / "tools" / "free.json").read_text(encoding="utf8"), encoding="utf8")
     (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
     for name, title, desc in (
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
+        ("free", "Agent Free | Movement Thinking", "Speak to Movement Thinking and it speaks back. Agent Free answers aloud from Dr. Freedom Cheteni’s published books, and says so when it cannot find an answer."),
         ("blind-first", "Blind First | Movement Thinking", "Movement Thinking is built for blind readers first: how to move through it by ear and by touch, the braille editions, and what is not good enough yet."),
         ("listen", "With your eyes closed | Movement Thinking", "The whole of Movement Thinking as a walk in sound: the wall, the library, the five movements and the books. No screen needed."),
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
@@ -341,7 +343,7 @@ def main():
             t = t.replace("{{" + k + "}}", v)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     made = json.loads((ROOT / "tools" / "braille.json").read_text())

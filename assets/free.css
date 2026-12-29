@@ -1,0 +1,15 @@
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2")}
+:host{position:fixed;inset:0;z-index:2147483000;display:grid;grid-template-rows:auto 1fr auto;background:#1c0820;color:#ffe9cc;font:400 19px/1.5 Marcellus,Palatino,serif}
+*{box-sizing:border-box}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;background:none;border:0}
+.top{display:flex;align-items:center;gap:8px 28px;padding:12px clamp(16px,4vw,56px);flex-wrap:wrap}h2{font-size:26px;font-weight:400;margin:0;margin-right:auto}.top button{padding:0;border-bottom:1px solid #e9b872;min-height:44px}
+.mid{display:grid;justify-items:center;align-content:center;gap:10px;padding:10px;text-align:center;position:relative;overflow:hidden}
+.ring{width:clamp(70px,17vh,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e9b872 0 18%,#a35c2c 38%,#4a1c3e 66%,#1c082000 72%);opacity:.75;transition:transform .5s,opacity .5s}
+:host([data-state=listening]) .ring,:host([data-state=live]) .ring{animation:b 1.6s ease-in-out infinite}:host([data-state=speaking]) .ring{transform:scale(1.12);opacity:1}:host([data-state=ready]) .ring{opacity:.5}
+@keyframes b{50%{transform:scale(1.16);opacity:1}}
+.state{font-size:28px;margin:0}.now{margin:0;min-height:1.5em;max-width:34em}.talk{background:#e9b872;color:#260b29;padding:14px 38px;font-size:22px;min-height:68px}
+.bot{border-top:1px solid #6d4a5c;padding:14px clamp(16px,4vw,56px) 18px}.log{max-height:27vh;overflow:auto;max-width:46em;margin:0 auto 12px}.ln{padding:6px 0}.ln b{font-weight:400;color:#e9b872}.ln p{margin:0;font-size:18px}.ln a{color:#ffe9cc;text-underline-offset:4px;display:inline-block;padding:8px 0}
+.form{display:flex;max-width:46em;margin:0 auto;gap:10px}.box{flex:1;min-width:0;background:#fff8ef;color:#260b29;border:0;padding:12px 16px;min-height:52px}.box::placeholder{color:#6b4a60;opacity:1}.send{border:1px solid #e9b872;padding:0 24px}
+:focus-visible{outline:3px solid #ffd58f;outline-offset:3px}
+@media(max-width:560px){.top button{font-size:16px}h2{width:100%;font-size:23px}.log{max-height:24vh}.state{font-size:23px}}
+@media(max-height:560px){.ring{display:none}.log{max-height:22vh}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none!important;transition:none}}

@@ -144,6 +144,7 @@ window.MTEyes = (function () {
     if (!N1.length) return; stash = { J: J, at: at, part: part }; var me = Math.max(0, N1.findIndex(function (j) { return j.cur; })); if (N1[me] && N1[me].cur) N1[me].t += " You are here."; J = [{ t: "Places. The arrows move through them, and Enter goes there. Press P to come back to where you were.", s: "still" }].concat(N1); step(0); stash.me = me;
   }
   function sounds() { loud = (loud + 1) % 3; put("sounds", loud); if (bus) bus.gain.setTargetAtTime([0, .22, .5][loud], ac.currentTime, .1); label(); if (playing) step(at, part); }
+  function talk() { shut(); if (window.AgentFree) return AgentFree.open(); var s = document.createElement("script"); s.src = home + "assets/free.js"; s.onload = function () { AgentFree.open(); }; document.head.appendChild(s); }
   function whereabouts() { if (scrollY < 120 && !/-p\d+$/.test(location.hash)) return 0; var i = J.findIndex(function (j) { return j.el && j.el.getBoundingClientRect().bottom > 110; }); return Math.max(0, i); }
 
   /* ---- the walk ---- */
@@ -199,7 +200,7 @@ window.MTEyes = (function () {
   function keys(e) {
     if (!live || e.metaKey || e.ctrlKey || e.altKey) return; var b = host.shadowRoot.activeElement, mine = !b || b.parentElement === ui.hands; if (e.key === "Tab") { var B = [].slice.call(host.shadowRoot.querySelectorAll("button")), i = B.indexOf(b); e.preventDefault(); B[(i + (e.shiftKey ? -1 : 1) + B.length) % B.length].focus(); e.stopPropagation(); return; }
     if (!waiting && /^[1-9]$/.test(e.key) && J[at].acts && J[at].acts[e.key - 1]) { e.preventDefault(); e.stopPropagation(); return through(J[at], e.key - 1); }
-    var L1 = { w: where, p: places, s: sounds }[e.key.toLowerCase()]; if (L1 && !waiting) { e.preventDefault(); e.stopPropagation(); return L1(); }
+    var L1 = { w: where, p: places, s: sounds, f: talk }[e.key.toLowerCase()]; if (L1 && !waiting) { e.preventDefault(); e.stopPropagation(); return L1(); }
     var k = { ArrowRight: 1, ArrowLeft: 1, ArrowUp: 1, ArrowDown: 1, PageDown: 1, PageUp: 1, Escape: 1 }[e.key] || ((e.key === " " || e.key === "Enter") && mine); if (waiting && !/^(Escape|Shift)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); waiting(); return; }
     if (!k) return; e.preventDefault(); e.stopPropagation(); if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1); else if (e.key === "PageDown") leap(1); else if (e.key === "PageUp") leap(-1); else if (e.key === "ArrowUp") pace(1); else if (e.key === "ArrowDown") pace(-1); else if (e.key === "Escape") shut(); else if (e.key === " ") toggle(); else if (e.key === "Enter") { if (J[at].go || J[at].acts) through(J[at]); } }
   function build() {
@@ -218,12 +219,12 @@ window.MTEyes = (function () {
   function open(o) {
     o = o || {}; if (live) return; reading = !o.steps; J = o.steps || read(); at = 0; if (reading) time(); if (!J.length) return; before = document.activeElement; if (!host) build(); at = 0; part = 0; live = true; doors = 0; awake();
     if (S) S.cancel(); document.body.append(host); document.documentElement.style.overflow = "hidden"; addEventListener("keydown", keys, true); ui.hold.focus({ preventScroll: true });
-    var n = reading ? whereabouts() : 0; if (reading && !get("eyes-told")) { put("eyes-told", 1); J.splice(n, 0, { t: "Close your eyes. Space pauses. The right and left arrows go on and back. Page Down goes to the next heading, and Page Up to the last one. The up and down arrows change the pace. Press W to ask where you are, P for places to go, and S for the sounds. When you hear of a door, Enter goes through it, and on a new page any key carries on. Escape opens your eyes. On a phone, tap anywhere to pause, and swipe to go on or back.", s: "still" }); }
+    var n = reading ? whereabouts() : 0; if (reading && !get("eyes-told")) { put("eyes-told", 1); J.splice(n, 0, { t: "Close your eyes. Space pauses. The right and left arrows go on and back. Page Down goes to the next heading, and Page Up to the last one. The up and down arrows change the pace. Press W to ask where you are, P for places to go, S for the sounds, and F to speak with Agent Free. When you hear of a door, Enter goes through it, and on a new page any key carries on. Escape opens your eyes. On a phone, tap anywhere to pause, and swipe to go on or back.", s: "still" }); }
     var kept = reading && !n && document.getElementById("app") && get("ear:" + location.pathname + location.hash), k = kept ? J.findIndex(function (j) { return j.t.slice(0, 80) === kept; }) : -1;
     if (k > 3) { var tell = J[0].t.indexOf("Close your eyes") === 0 ? 1 : 0; J.splice(tell, 0, { t: "You have been here before.", s: "still", go: "Carry on from where you stopped", act: function () { step(k + 1); } }); }
     function begin() { waiting = null; flag(false); try { sound(); } catch (e) { ac = null; } step(n); }
     if (o.auto && navigator.userActivation && !navigator.userActivation.hasBeenActive) { at = n; paint(); ui.words.textContent = "Tap anywhere, or press any key, to carry on."; ui.words.classList.remove("long"); ui.door.textContent = ""; ui.hold.textContent = "Carry on"; waiting = begin; }
     else begin();
   }
-  addEventListener("pagehide", hush); if (S) S.getVoices(); return { open: open, close: shut, read: read, spoken: spoken, play: function (n) { try { sound(); P[n](); } catch (e) {} } };
+  addEventListener("pagehide", hush); if (S) S.getVoices(); return { open: open, close: shut, read: read, spoken: spoken, voice: voice, play: function (n) { try { sound(); P[n](); } catch (e) {} } };
 })();

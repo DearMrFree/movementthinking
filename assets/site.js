@@ -3,6 +3,7 @@
   var base = document.currentScript.src.replace(/site\.js.*$/, "");
   /* any page can be heard with the eyes closed; the player loads the first time it is asked for */
   window.closeEyes = function (o) { if (window.MTEyes) return MTEyes.open(o); var s = document.createElement("script"); s.src = base + "eyes.js"; s.onload = function () { MTEyes.open(o); }; document.head.appendChild(s); };
+  window.talkFree = function () { if (window.AgentFree) return AgentFree.open(); var s = document.createElement("script"); s.src = base + "free.js"; s.onload = function () { AgentFree.open(); }; document.head.appendChild(s); };
   addEventListener("load", function () { var go = 0; try { go = sessionStorage.getItem("mtsite:eyes"); } catch (e) {} if (go) setTimeout(function () { window.startWalk ? startWalk(true) : closeEyes({ auto: true }); }, 500); });
   var root = document.documentElement, KEY = "mtsite:theme";
   try { var t = localStorage.getItem(KEY); if (t) root.dataset.theme = t; } catch (e) {}
@@ -11,6 +12,7 @@
     function dark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches; }
     function label() { th.setAttribute("aria-label", dark() ? "Use light colors" : "Use dark colors"); }
     if (th) { label(); th.addEventListener("click", function () { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {} label(); }); }
+    [].forEach.call(document.querySelectorAll("#free,#free1,.talkfree"), function (b) { b.addEventListener("click", function () { if (stopReading) stopReading(); talkFree(); }); });
     var ey = document.getElementById("eyes"); [ey, document.getElementById("eyes1")].forEach(function (b) { if (b) b.addEventListener("click", hear); });
     function hear() { if (stopReading) stopReading(); window.startWalk ? startWalk() : closeEyes(); }
     if (!li) return;

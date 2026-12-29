@@ -96,3 +96,11 @@ Each book in `library.json` names its living version in Claude (`artifact`). A n
 *Your Name Is Freedom* is a living draft and asks search engines not to list it. Dr. Maria Armstrong's invitation letter is held back from the site, PDF and EPUB until she gives written permission. When the draft is approved, set `approved` to `true`, remove the `robots` line near the top of its `index.html`, and rebuild.
 
 The books are drafted with AI assistance. The authors make every final choice.
+
+## Agent Free
+
+`assets/free.js` lets a visitor speak to any page and hear an answer. "Talk" in each menu, the third Tab stop, and F during the walk all open it. What it says about itself, its short answers, and what it will not discuss are in `tools/free.json`; every short answer must already be true and public on this site. Anything else is searched for in the published books, with the source said aloud. If nothing fits, it says so.
+
+It never has private material to leak: do not add any. It never speaks as Dr. Cheteni or agrees to anything for him. Messages open in the visitor's own mail app with "[Agent Free]" in the subject.
+
+The live conversation runs on ElevenLabs (`assets/free-live.js`, built from `@elevenlabs/client`) and is off until `live.on` is true and `live.agent` holds the agent's id. When it cannot be reached, the built-in one takes over.
