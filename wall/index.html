@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://movementthinking.org/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg?v=16a34d83" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=ee40f8c2">
-<script src="../assets/site.js?v=dcc220f7"></script>
-<link rel="stylesheet" href="../assets/rooms.css?v=663db1d3">
+<link rel="stylesheet" href="../assets/site.css?v=fe3f2c5d">
+<script src="../assets/site.js?v=9d1d36ae"></script>
+<link rel="stylesheet" href="../assets/rooms.css?v=3b2d6bd6">
 </head>
 <body class="walled">
-<div class="top inner" id="top"><nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../move/">Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav></div>
+<div class="top inner" id="top"><nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../move/">Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav></div>
 <main>
 <header class="dusk w"><h1>A wall that readers build</h1><p class="lead">Each stone is something a person went out and did. Touch one to hear what happened.</p></header>
 <div class="masonry" id="masonry">
@@ -57,6 +57,7 @@ function open(i,from){var d=D[i];if(!d)return;last=from||$(i);$("dh").textConten
   if(d.rests)n.append(pair("It rests on",d.rests));(d.recs||[]).forEach(function(r){n.append(el("p","rec",r))});n.append(pair(d.happened?"The chapter that moved them":"The book says it",d.where));if(d.ok)n.append(pair("Who approved it",d.ok));
   $("dgo").href=d.to;$("dgo").textContent=d.go;$("dhear").hidden=!S;words=[d.h,d.by,d.did,d.happened&&"What happened: "+d.happened,d.changed&&"What it changed in the book: "+d.changed].filter(Boolean).map(function(x){return x.replace(/\.?$/,".")}).join(" ");
   if(!door.open)door.showModal();door.scrollTop=0;$("dh").focus();history.replaceState(null,"","#"+i)}
+window.eyesFor=function(b){var d=D[b.dataset.i];return d?[d.h,d.by,d.did,d.happened&&"What happened: "+d.happened,d.changed&&"What it changed in the book: "+d.changed].filter(Boolean).map(function(x){return/[.!?”]$/.test(x)?x:x+"."}).join(" "):b.textContent};
 document.getElementById("masonry").addEventListener("click",function(e){var b=e.target.closest(".st");if(b)open(b.dataset.i,b)});
 $("dshut").onclick=function(){door.close()};door.onclick=function(e){if(e.target===door)door.close()};
 door.addEventListener("close",function(){S&&S.cancel();history.replaceState(null,"",location.pathname);if(last)last.focus({preventScroll:true})});

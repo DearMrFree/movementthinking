@@ -1,16 +1,22 @@
 /* Shared by every library page: light or dark, and Listen. */
 (function () {
+  var base = document.currentScript.src.replace(/site\.js.*$/, "");
+  /* any page can be heard with the eyes closed; the player loads the first time it is asked for */
+  window.closeEyes = function (o) { if (window.MTEyes) return MTEyes.open(o); var s = document.createElement("script"); s.src = base + "eyes.js"; s.onload = function () { MTEyes.open(o); }; document.head.appendChild(s); };
+  addEventListener("load", function () { var go = 0; try { go = sessionStorage.getItem("mtsite:eyes"); } catch (e) {} if (go) setTimeout(function () { window.startWalk ? startWalk(true) : closeEyes({ auto: true }); }, 500); });
   var root = document.documentElement, KEY = "mtsite:theme";
   try { var t = localStorage.getItem(KEY); if (t) root.dataset.theme = t; } catch (e) {}
   addEventListener("DOMContentLoaded", function () {
-    var th = document.getElementById("theme"), li = document.getElementById("listen"), S = window.speechSynthesis;
+    var stopReading = null, th = document.getElementById("theme"), li = document.getElementById("listen"), S = window.speechSynthesis;
     function dark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches; }
     function label() { th.setAttribute("aria-label", dark() ? "Use light colors" : "Use dark colors"); }
     if (th) { label(); th.addEventListener("click", function () { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {} label(); }); }
+    var ey = document.getElementById("eyes"); if (ey) ey.addEventListener("click", function () { if (stopReading) stopReading(); closeEyes(); });
     if (!li) return;
     if (!S || !window.SpeechSynthesisUtterance) { li.hidden = true; return; }
     var run = 0, on = false;
     function stop() { run++; on = false; S.cancel(); li.textContent = "Listen"; var c = document.querySelector(".saying"); if (c) c.classList.remove("saying"); }
+    stopReading = stop;
     function say() {
       var me = ++run; on = true; li.textContent = "Stop";
       var L = [].slice.call(document.querySelectorAll("h1,h2,h3,h4,header p,main p,main li,.test,.steps")).filter(function (n) {

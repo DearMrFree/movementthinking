@@ -1,5 +1,5 @@
 [
-  {"t": "Movement Thinking, with your eyes closed. Tap anywhere, or press the space bar, to pause. The right arrow goes on, and the left arrow goes back. When I name a door, press Enter to go through it. On a phone, the buttons are along the bottom of the screen.", "s": "still"},
+  {"t": "Movement Thinking, with your eyes closed. Tap anywhere, or press the space bar, to pause. The right arrow goes on, and the left arrow goes back. When I name a door, press Enter to go through it, and on the new page press any key to carry on. Escape opens your eyes. On a phone, the buttons are along the bottom of the screen.", "s": "still"},
   {"t": "You are standing before a wall of stone, laid without mortar, in the manner of Great Zimbabwe. It is dusk. The torch is in your hand, and wherever you turn, the stones turn gold. Three words stand on the wall. Freedom has arrived.", "s": "torch"},
   {"t": "Walk toward it. The stones draw back, to your left and to your right, and daylight comes through.", "s": "open"},
   {"t": "His grandmother named him Freedom. She meant his life to be a contribution, so that others could be free.", "s": "name", "to": "../books/your-name-is-freedom/#ch01-p4", "go": "Read “The Name”"},

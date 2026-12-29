@@ -51,7 +51,7 @@ Each date on the story page opens to show the record it rests on, where the Livi
 
 ## With your eyes closed
 
-`listen/` is the site as a walk in sound. The words are in `tools/journey.json`; the sounds are made in the browser by `assets/listen.js`. The browser's voice reads it until a step is given an `"audio"` file, such as a recording of Dr. Cheteni.
+`listen/` is the site as a walk in sound. The words are in `tools/journey.json`. The closed eye in every page's menu, and in the bar above every book, plays that page or chapter the same way: `assets/eyes.js` reads what is on the page, leaves out note numbers, stops before the Notes and goes on to the next chapter. `assets/walk.css` is its look. The browser's voice reads it until a step is given an `"audio"` file, such as a recording of Dr. Cheteni.
 
 ## Bricks
 

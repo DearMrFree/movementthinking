@@ -45,6 +45,7 @@ function open(i,from){var d=D[i];if(!d)return;last=from||$(i);$("dh").textConten
   if(d.rests)n.append(pair("It rests on",d.rests));(d.recs||[]).forEach(function(r){n.append(el("p","rec",r))});n.append(pair(d.happened?"The chapter that moved them":"The book says it",d.where));if(d.ok)n.append(pair("Who approved it",d.ok));
   $("dgo").href=d.to;$("dgo").textContent=d.go;$("dhear").hidden=!S;words=[d.h,d.by,d.did,d.happened&&"What happened: "+d.happened,d.changed&&"What it changed in the book: "+d.changed].filter(Boolean).map(function(x){return x.replace(/\.?$/,".")}).join(" ");
   if(!door.open)door.showModal();door.scrollTop=0;$("dh").focus();history.replaceState(null,"","#"+i)}
+window.eyesFor=function(b){var d=D[b.dataset.i];return d?[d.h,d.by,d.did,d.happened&&"What happened: "+d.happened,d.changed&&"What it changed in the book: "+d.changed].filter(Boolean).map(function(x){return/[.!?”]$/.test(x)?x:x+"."}).join(" "):b.textContent};
 document.getElementById("masonry").addEventListener("click",function(e){var b=e.target.closest(".st");if(b)open(b.dataset.i,b)});
 $("dshut").onclick=function(){door.close()};door.onclick=function(e){if(e.target===door)door.close()};
 door.addEventListener("close",function(){S&&S.cancel();history.replaceState(null,"",location.pathname);if(last)last.focus({preventScroll:true})});
