@@ -327,6 +327,8 @@ def main():
     edition = f'{book["edition"]}, {book["edition_note"][0].lower() + book["edition_note"][1:]}'
     B6 = json.loads((ROOT / "tools" / "braille.json").read_text())
     M, S13 = moves(lib), shelf(lib, "../"); T, F, WD, SAY = wall(canon, M, edition)
+    pub = json.loads((ROOT / "tools" / "public.json").read_text(encoding="utf8")); (ROOT / "assets" / "public.json").write_text(js(pub), encoding="utf8")
+    PUBLIC = "".join(f'<h3>{e(i["title"])}</h3><p>{e(i["a"])}</p>' + "".join(f"<p>{e(m.split(' Say open it')[0])}</p>" for m in i.get("more", [])) + '<p class="srcs">Source: ' + "; ".join(f'<a href="{e(u)}">{e(n)}</a>' if u else e(n) for n, u in i["src"]) + "</p>" for i in pub["items"] if not i.get("quiet"))
     (ROOT / "assets" / "free.json").write_text((ROOT / "tools" / "free.json").read_text(encoding="utf8"), encoding="utf8")
     (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
     for name, title, desc in (
@@ -338,7 +340,7 @@ def main():
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
         ("story", "The story of Movement Thinking", "How a 2016 draft at Stanford, and the comments in its margins, became the philosophy of Dr. Freedom Cheteni. Told date by date.")):
         t = (ROOT / "tools" / f"{name}.html").read_text(encoding="utf8")
-        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
+        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "PUBLIC": PUBLIC, "CHECKED": pub["checked"], "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
                      "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")

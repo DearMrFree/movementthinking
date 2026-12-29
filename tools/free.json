@@ -13,7 +13,7 @@
     "agent free",
     "free agent"
    ],
-   "a": "I am Agent Free, the voice of this website. I am a machine, not a person, and I am not Dr. Cheteni. I answer from what he has published here, and I tell you where each answer comes from."
+   "a": "I am Agent Free, the voice of this website. I am a machine, not a person, and I am not Dr. Cheteni. I answer from his published books and from the public record about him, good and bad, and I tell you where each answer comes from."
   },
   {
    "k": [
@@ -47,7 +47,7 @@
     "what can i say",
     "instructions"
    ],
-   "a": "You can ask me about Movement Thinking, about Dr. Cheteni, or about anything in his books. Say: what is the Soul. Say: open chapter three, and I will take you there and read it to you. Say: more, to hear further. Say: slower, or faster. Say: leave a message, and I will help you write to Dr. Cheteni. Say goodbye when you are done."
+   "a": "You can ask me about Movement Thinking, about Dr. Cheteni, or about anything in his books. If someone tells you Google said something about him, tell me what they said, and I will check it. Say: what is the Soul. Say: open chapter three, and I will take you there and read it to you. Say: more, to hear further. Say: slower, or faster. Say: leave a message, and I will help you write to Dr. Cheteni. Say goodbye when you are done."
   },
   {
    "k": [
@@ -237,11 +237,6 @@
   "home address",
   "where does he live",
   "where he lives",
-  "lawsuit",
-  "legal case",
-  "court case",
-  "is he suing",
-  "sued",
   "how much money",
   "salary",
   "net worth",
@@ -264,7 +259,7 @@
   "confidential",
   "secret"
  ],
- "privateSay": "I keep away from that. I hold only what Dr. Cheteni has published on this website. I was not given his mail or his private papers, and I do not answer questions about his family, his health, his money or his legal affairs. If you need to ask him, I can help you leave a message.",
+ "privateSay": "I keep away from that. I hold what Dr. Cheteni has published here, and what courts and named publications have published about him. I was not given his mail or his private papers, and I do not discuss his children, his family life, his health or his money. If you need to ask him, I can help you leave a message.",
  "harm": [
   "kill myself",
   "end my life",
@@ -297,6 +292,6 @@
   "can you see"
  ],
  "dangerSay": "I cannot see around you, and I cannot call anyone. If you are in danger, call your local emergency number now, or ask a person near you. Please do not rely on me for getting around.",
- "unknown": "I could not find that in what Dr. Cheteni has published here, and I will not guess. You can ask it another way, or say leave a message, and I will help you ask him yourself.",
+ "unknown": "I could not find that in his published books, or in the public record I hold, and I will not guess. You can ask it another way, or say leave a message, and I will help you ask him yourself.",
  "promiseSay": "I cannot promise or agree to anything for Dr. Cheteni. Only he can do that. If you would like to ask him, say leave a message, and I will help you write it."
 }

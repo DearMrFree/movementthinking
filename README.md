@@ -104,3 +104,5 @@ The books are drafted with AI assistance. The authors make every final choice.
 It never has private material to leak: do not add any. It never speaks as Dr. Cheteni or agrees to anything for him. Messages open in the visitor's own mail app with "[Agent Free]" in the subject.
 
 The live conversation runs on ElevenLabs (`assets/free-live.js`, built from `@elevenlabs/client`) and is off until `live.on` is true and `live.agent` holds the agent's id. When it cannot be reached, the built-in one takes over.
+
+What it says about the public record is in `tools/public.json`: court decisions, articles and interviews, each with its source and date. It says what is unfavorable as plainly as what is favorable, and where a claim is only his own account it says so. Search again and update `checked` at least once a month, and the day the Ninth Circuit decides No. 26-2278. Nothing about a child or a private person goes in. Entries marked `"quiet": 1` are said when someone asks, and are not printed on the Agent Free page.

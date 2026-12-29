@@ -195,3 +195,4 @@ footer .ways{max-width:900px;margin-inline:auto}
 .bf .tones{list-style:none;padding:0!important}.tones button{min-height:48px;min-width:190px;margin-right:16px;background:none;border:1px solid currentColor;color:inherit;font:400 19px var(--cap);cursor:pointer;padding:0 16px}.tones button:hover{background:var(--gold);color:#260b29}
 .info{position:relative}.info .sr{left:0}
 @media(min-width:861px) and (max-width:1010px){.site{gap:0 20px}.site .links{gap:0 18px}.site .tools{gap:0 14px}.site a,.site button{font-size:16px}.site .name{font-size:20px}}@media(max-width:480px){.site .name{font-size:19px;white-space:nowrap}.site .tools{gap:0 14px}.site{gap:0 10px}}@media(max-width:350px){.site .name{font-size:17px}.site .tools{gap:0 10px}.site .tools button{font-size:15px}}
+.bf .srcs{font-size:.92em}.bf h3{margin-top:1.6em}
