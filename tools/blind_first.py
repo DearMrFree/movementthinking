@@ -33,7 +33,7 @@ try:
             for w in g.evaluate(OWN): bad["own", w].add(name)
             if g.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") > 1: bad["own", "the page is wider than its window"].add(name)
             for w in g.evaluate(SAID): bad["heard", w].add(name)
-        pages = ["/"] + [f"/{d}/" for d in ("blind-first", "library", "wall", "listen", "story", "move")] + ["/404.html"]
+        pages = ["/"] + [f"/{d}/" for d in ("blind-first", "free", "courts", "library", "wall", "listen", "story", "move")] + ["/404.html"]
         for u in pages:
             for sch in ("light", "dark"):
                 g = b.new_page(viewport={"width": 1280, "height": 800}, reduced_motion="reduce", color_scheme=sch); g.goto(B + u); g.wait_for_timeout(1300); g.evaluate(AXE); look(g, u + " " + sch)

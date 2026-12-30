@@ -12,6 +12,8 @@ sync "live":     a living draft. New text is published as it changes.
 sync "approved": a fixed edition. Published only when the book carries a new approval.
 """
 import json, re, subprocess, sys, tempfile
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +94,13 @@ def main():
     for dst, raw in out.items(): dst.parent.mkdir(parents=True, exist_ok=True); dst.write_bytes(raw)
     state.write_text(json.dumps(seen, indent=2) + "\n")
     if not out: print("No change to publish."); sys.exit(2)
+    # Agent Free says what is new when someone asks; keep the last thirty changes
+    if notes:
+        said = [n for n in dict.fromkeys(notes) if n != "page design and features"]
+        what = f'{book["title"]} was updated: ' + ("; ".join(said[:4]) + (f"; and {len(said) - 4} more parts" if len(said) > 4 else "") if said else "how the book looks and works")
+        log = ROOT / "tools" / "new.json"; L = json.loads(log.read_text(encoding="utf8"))
+        day = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+        log.write_text(json.dumps([{"on": day, "what": what}] + L[:29], ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], check=True)
     print("UPDATED:", "; ".join(notes) or ", ".join(p.name for p in out))
 

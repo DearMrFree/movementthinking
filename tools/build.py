@@ -58,7 +58,7 @@ def nav(up, here=""):
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First")]
+WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), ("courts/", "Courts by ear"), NAVS[4], ("blind-first/", "Blind First")]
 
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
@@ -328,24 +328,37 @@ def main():
     B6 = json.loads((ROOT / "tools" / "braille.json").read_text())
     M, S13 = moves(lib), shelf(lib, "../"); T, F, WD, SAY = wall(canon, M, edition)
     pub = json.loads((ROOT / "tools" / "public.json").read_text(encoding="utf8")); (ROOT / "assets" / "public.json").write_text(js(pub), encoding="utf8")
+    ct = json.loads((ROOT / "tools" / "courts.json").read_text(encoding="utf8")); (ROOT / "assets" / "courts.json").write_text(js(ct), encoding="utf8")
+    COURTS = "".join(f'<h3>{e(c["name"])}</h3><p>' + (e("It covers " + ", ".join(c["states"][:-1]) + (" and " if len(c["states"]) > 1 else "") + c["states"][-1] + ".") if c["states"] else e(c["note"])) + f'</p><p class="srcs"><a href="{e(c["pod"])}">{e(c["name"])}, arguments podcast</a> <a href="{e(c["site"])}">{e(c["name"])}, the court’s own site</a> <a href="{e(c["feed"])}">{e(c["name"])}, feed of new decisions</a></p>' for c in ct)
     PUBLIC = "".join(f'<h3>{e(i["title"])}</h3><p>{e(i["a"])}</p>' + "".join(f"<p>{e(m.split(' Say open it')[0])}</p>" for m in i.get("more", [])) + '<p class="srcs">Source: ' + "; ".join(f'<a href="{e(u)}">{e(n)}</a>' if u else e(n) for n, u in i["src"]) + "</p>" for i in pub["items"] if not i.get("quiet"))
     (ROOT / "assets" / "free.json").write_text((ROOT / "tools" / "free.json").read_text(encoding="utf8"), encoding="utf8")
     (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
     for name, title, desc in (
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
+        ("courts", "Courts by ear | Movement Thinking", "How to follow any federal circuit in the United States by ear, for free: recordings of the arguments, the written decisions, and which court covers your state."),
         ("free", "Agent Free | Movement Thinking", "Speak to Movement Thinking and it speaks back. Agent Free answers aloud from Dr. Freedom Cheteni’s published books, and says so when it cannot find an answer."),
         ("blind-first", "Blind First | Movement Thinking", "Movement Thinking is built for blind readers first: how to move through it by ear and by touch, the braille editions, and what is not good enough yet."),
         ("listen", "With your eyes closed | Movement Thinking", "The whole of Movement Thinking as a walk in sound: the wall, the library, the five movements and the books. No screen needed."),
         ("move", "Make a move | Movement Thinking", "Five short questions turn something you care about into something you will do. Sign it, keep the card, and come back to say what happened."),
         ("story", "The story of Movement Thinking", "How a 2016 draft at Stanford, and the comments in its margins, became the philosophy of Dr. Freedom Cheteni. Told date by date.")):
         t = (ROOT / "tools" / f"{name}.html").read_text(encoding="utf8")
-        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "PUBLIC": PUBLIC, "CHECKED": pub["checked"], "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
+        for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "PUBLIC": PUBLIC, "COURTS": COURTS, "CHECKED": pub["checked"], "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
                      "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    # every page and its parts, so that Agent Free knows a new page the day it is built
+    text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
+    places = []
+    for d in [""] + sorted(p.parent.name + "/" for p in ROOT.glob("*/index.html")):
+        body = re.sub(r"<(script|template|style|footer|nav)\b.*?</\1>", "", (ROOT / d / "index.html").read_text(encoding="utf8"), flags=re.S)
+        H = [(n, a, text(h)) for n, a, h in re.findall(r"<h([123])([^>]*)>(.*?)</h\1>", body, re.S) if text(h) and "aria-hidden" not in a]
+        title = next((h for n, a, h in H if n == "1"), d.strip("/"))
+        places.append({"to": d, "name": title, "heads": [[h, m[0] if (m := re.findall(r'\bid="([^"]+)"', a)) else ""] for n, a, h in H if n != "1"]})
+    (ROOT / "assets" / "places.json").write_text(js(places), encoding="utf8")
+    (ROOT / "assets" / "new.json").write_text(js(json.loads((ROOT / "tools" / "new.json").read_text(encoding="utf8"))), encoding="utf8")
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "courts/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     made = json.loads((ROOT / "tools" / "braille.json").read_text())

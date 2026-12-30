@@ -106,3 +106,9 @@ It never has private material to leak: do not add any. It never speaks as Dr. Ch
 The live conversation runs on ElevenLabs (`assets/free-live.js`, built from `@elevenlabs/client`) and is off until `live.on` is true and `live.agent` holds the agent's id. When it cannot be reached, the built-in one takes over.
 
 What it says about the public record is in `tools/public.json`: court decisions, articles and interviews, each with its source and date. It says what is unfavorable as plainly as what is favorable, and where a claim is only his own account it says so. Search again and update `checked` at least once a month, and the day the Ninth Circuit decides No. 26-2278. Nothing about a child or a private person goes in. Entries marked `"quiet": 1` are said when someone asks, and are not printed on the Agent Free page.
+
+`assets/free-nav.js` moves a visitor around by voice. A page change would cut off speech and the microphone, so the next page opens in a frame underneath and the conversation goes on; closing Agent Free leaves the visitor there. It learns every page and heading from `assets/places.json`, which `tools/build.py` writes, so a new page needs no work here. "What is new" reads `tools/new.json`: `tools/sync.py` adds book changes, and anyone who changes the site by hand adds a line.
+
+## Courts by ear
+
+`courts/` and Agent Free tell a listener which federal circuit covers a state and how to follow it free. The courts are in `tools/courts.json`. PACER's fees are dated on the page; check them when you check the public record.

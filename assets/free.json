@@ -47,7 +47,7 @@
     "what can i say",
     "instructions"
    ],
-   "a": "You can ask me about Movement Thinking, about Dr. Cheteni, or about anything in his books. If someone tells you Google said something about him, tell me what they said, and I will check it. Say: what is the Soul. Say: open chapter three, and I will take you there and read it to you. Say: more, to hear further. Say: slower, or faster. Say: leave a message, and I will help you write to Dr. Cheteni. Say goodbye when you are done."
+   "a": "You can ask me about Movement Thinking, about Dr. Cheteni, or about anything in his books. If someone tells you Google said something about him, tell me what they said, and I will check it. Say: what is the Soul. Say: which circuit is Texas in, and I will tell you how to follow that court by ear, free. Say: open chapter three, and I will take you there and read it to you. Say: where am I, what is on this page, next, or go back, and I will move you around this website. Say: more, to hear further. Say: slower, or faster. Say: leave a message, and I will help you write to Dr. Cheteni. Say goodbye when you are done."
   },
   {
    "k": [
@@ -230,6 +230,43 @@
    "a": "In 2001 Nelson Mandela made five drawings of hands: Struggle, Imprisonment, Freedom, Unity and Future. They give Your Name Is Freedom its five parts. That book is a living draft. On its first page, each drawing is described in words.",
    "to": "books/your-name-is-freedom/",
    "from": "Your Name Is Freedom, a living draft"
+  },
+  {
+   "k": [
+    "what is a circuit",
+    "what are circuits",
+    "circuit mean",
+    "what does circuit mean"
+   ],
+   "a": "In the federal courts, a circuit is a region. There are eleven numbered circuits, one for the District of Columbia, and the Federal Circuit, which handles certain subjects for the whole country. Each has a court of appeals, which reviews decisions made by the trial courts below it.",
+   "to": "courts/",
+   "from": "the Courts by ear page"
+  },
+  {
+   "k": [
+    "do you know everything",
+    "know everything about him",
+    "connected to his claude",
+    "connected to claude",
+    "access to his claude",
+    "read his email",
+    "read his mail",
+    "see his email",
+    "connected to his email",
+    "his google drive"
+   ],
+   "a": "I know what is published here: every page of this website, every chapter of his books, and the public record about him. I am not connected to his Claude account, his mail or his files, so nothing private can reach you through me, by mistake or on purpose."
+  },
+  {
+   "k": [
+    "how often are you updated",
+    "are you up to date",
+    "how current are you",
+    "when were you updated",
+    "do you update",
+    "how do you stay up to date"
+   ],
+   "a": "I look at this website fresh each time you open me. When a chapter changes, I answer from the new words. His books are checked for changes every night. The public record about him is searched again once a month. Say, what is new, to hear the latest changes."
   }
  ],
  "private": [
