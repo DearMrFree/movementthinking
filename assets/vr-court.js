@@ -102,7 +102,19 @@
       const space=await session.requestReferenceSpace("local");
       await image.decode();
       if(ended)return;
-      const renderer=makeRenderer(gl,image,JSON.parse(document.getElementById("readings").textContent));
+      // Place the exhibits along the outer curve; leave the reading table in view.
+      const backdrop=document.createElement("canvas");
+      backdrop.width=image.naturalWidth; backdrop.height=image.naturalHeight;
+      const ctx=backdrop.getContext("2d");
+      ctx.drawImage(image,0,0);
+      const frames=await window.libraryGalleryFrames().catch(()=>[]);
+      if(ended)return;
+      frames.forEach((panel,i)=>{
+        const w=backdrop.width*.078,h=w*panel.height/panel.width;
+        const x=[.085,.245,.395,.745,.905][i]*backdrop.width;
+        ctx.drawImage(panel,x-w/2,backdrop.height*.515-h/2,w,h);
+      });
+      const renderer=makeRenderer(gl,backdrop,JSON.parse(document.getElementById("readings").textContent));
       const layer=new XRWebGLLayer(session,gl,{alpha:false,antialias:false,depth:false});
       session.updateRenderState({baseLayer:layer});status("");
       session.addEventListener("select",()=>{if(!renderer.next())session.end().catch(()=>{});});

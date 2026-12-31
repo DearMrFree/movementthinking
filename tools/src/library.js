@@ -1,5 +1,5 @@
 /* My Father's Library: a round stone room that turns. Twelve books, and a thirteenth place for the visitor's own. */
-import {Scene,PerspectiveCamera,Mesh,CylinderGeometry,RingGeometry,PlaneGeometry,CircleGeometry,ShaderMaterial,MeshBasicMaterial,MeshStandardMaterial,CanvasTexture,Raycaster,Vector2,Vector3,Color,DirectionalLight,AmbientLight,PointLight,BackSide,AdditiveBlending,Points,BufferGeometry,BufferAttribute,PointsMaterial,FrontSide} from "three";
+import {SRGBColorSpace,Scene,PerspectiveCamera,Mesh,CylinderGeometry,RingGeometry,PlaneGeometry,CircleGeometry,ShaderMaterial,MeshBasicMaterial,MeshStandardMaterial,CanvasTexture,Raycaster,Vector2,Vector3,Color,DirectionalLight,AmbientLight,PointLight,BackSide,AdditiveBlending,Points,BufferGeometry,BufferAttribute,PointsMaterial,FrontSide} from "three";
 import {Book,studio,renderer,clamp,mix,ease,calm,fonts} from "./books3d.js";
 const $=(q,r)=>(r||document).querySelector(q),all=(q,r)=>[...(r||document).querySelectorAll(q)],TAU=Math.PI*2;
 const data=JSON.parse($("#shelfdata").textContent),N=data.length+1,KEY="mtlib:",MV=["Soul","Brain","Heart","Muscles","Nerves"];
@@ -51,6 +51,15 @@ const amb=new AmbientLight("#cbb4ff",.22),key=new DirectionalLight("#fff3e2",1.6
 /* CylinderGeometry: u=0 at +z, growing toward +x. The door is at u=0, and the shelf runs to the right from it, so the thirteenth place is the door itself. */
 const ang=k=>-((k+1)%N)/N*TAU,dir=a=>new Vector3(Math.sin(a),0,Math.cos(a));sun.position.copy(dir(ang(N-1)).multiplyScalar(31)).setY(1);
 const blob=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,"rgba(0,0,0,.85)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new CanvasTexture(c)})();
+// Hang the five drawings above successive books, facing the room's centre.
+window.libraryGalleryFrames().then(frames => frames.forEach((canvas, k) => {
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  const panel = new Mesh(new PlaneGeometry(7.8, 6.93), new MeshBasicMaterial({map:texture, toneMapped:false}));
+  panel.position.copy(dir(ang(k + .5)).multiplyScalar(33.4)).setY(4.5);
+  panel.lookAt(0, panel.position.y, 0);
+  sc.add(panel);
+})).catch(() => {});
 const slots=[];function place(d,k){const b=new Book(d),a=ang(k),s={b,d,k,a,h:0,lift:0,home:dir(a).multiplyScalar(R)};s.sh=new Mesh(new PlaneGeometry(9,5),new MeshBasicMaterial({map:blob,transparent:true,depthWrite:false}));s.sh.rotation.set(-Math.PI/2,0,a);s.sh.position.copy(s.home).setY(-4.98);sc.add(b.root,s.sh);slots[k]=s;b.load();return s}
 data.forEach(place);if(mine)place(yours(),N-1);
 /* the room falls back when a book is in the visitor's hands */

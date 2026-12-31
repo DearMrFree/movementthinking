@@ -400,3 +400,19 @@ body:has(dialog[open]){overflow:hidden}
 .walk-prompt{border-top:1px solid #c2ad8d;padding-top:13px}
 #walks :focus-visible{outline:3px solid #8e4a0d;outline-offset:-3px}
 @media(max-width:900px){.walk-intro{display:block}.walk-intro p{margin-top:16px}.walk-folios{grid-template-columns:1fr}.walk-folios summary{min-height:80px}.walk-folios summary img{width:32px;height:48px}.shelf-foot{flex-wrap:wrap;gap:8px 18px}}
+#mandela{background:radial-gradient(ellipse at 50% 0,#34504b,#142d29 65%,#112420);color:#fff3d9;border-block:4px double #a28955}
+#mandela .w{padding-block:clamp(42px,5vw,82px)}
+.gallery-head{text-align:center;margin:0 auto 36px}
+#mandela .eyebrow{color:#edce92}.gallery-head .eyebrow::after{content:"";width:38px;border-top:1px solid}
+.gallery-head h2{font:400 clamp(43px,5vw,82px)/1.05 var(--text);letter-spacing:-.04em;margin:12px 0}
+.gallery-head p{max-width:53ch;margin:auto;font:400 21px/1.4 var(--text)}
+.gallery-works{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,36px)}
+.gallery-works figure{margin:0;text-align:center}
+.gallery-works a{display:block;padding:7px;background:linear-gradient(135deg,#805628,#f2d69b 22%,#8d642e 50%,#ddc28f 81%,#745025);box-shadow:0 9px 18px #09171180}
+.gallery-mat{display:grid;place-items:center;aspect-ratio:1.04;background:#f6efde;border:3px double #816741;padding:13%}
+.gallery-mat img{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-works figcaption{font:400 clamp(22px,2vw,32px)/1.2 var(--text);margin:16px 0 6px;color:#ffe5ae}
+.gallery-works p{font:var(--small);color:#e4e0cf;line-height:1.5}
+#mandela a:focus-visible{outline:3px solid #ffdb86;outline-offset:4px}
+@media(max-width:800px){.gallery-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.gallery-works figure:last-child{grid-column:1/-1;width:calc(50% - 9px);justify-self:center}}
+@media(max-width:430px){.gallery-works{grid-template-columns:1fr}.gallery-works figure,.gallery-works figure:last-child{width:100%;max-width:330px;justify-self:center}.gallery-head p{font-size:19px}}
