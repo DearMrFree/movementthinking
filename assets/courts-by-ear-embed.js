@@ -1,0 +1,15 @@
+/* Courts by Ear: opt-in law-site launcher; not loaded on Movement Thinking itself. */
+(function(){
+"use strict";
+var script=document.currentScript;if(!script||script.hasAttribute("data-disabled"))return;
+var label=script.getAttribute("data-label")||"Courts by ear",left=script.getAttribute("data-position")==="left";
+function init(){
+var style=document.createElement("style");style.textContent=".cbe-launch{position:fixed;bottom:24px;"+(left?"left":"right")+":24px;z-index:2147483000;border:0;border-radius:28px;padding:12px 19px;background:#143c3a;color:white;font:600 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 24px #0003}.cbe-launch:focus-visible,.cbe-close:focus-visible{outline:3px solid #efae5d;outline-offset:3px}.cbe-overlay{position:fixed;inset:0;z-index:2147483001;background:#0018;display:grid;place-items:center;padding:12px}.cbe-dialog{width:min(850px,100%);height:min(720px,95dvh);background:white;display:flex;flex-direction:column;border-radius:12px;overflow:hidden}.cbe-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#143c3a;color:white;padding:10px 15px;font:600 15px system-ui,sans-serif}.cbe-close{background:transparent;color:white;border:1px solid #fffa;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer}.cbe-dialog iframe{flex:1;border:0;width:100%}";document.head.appendChild(style);
+var launch=document.createElement("button");launch.type="button";launch.className="cbe-launch";launch.textContent="🎙 "+label;launch.setAttribute("aria-haspopup","dialog");launch.setAttribute("aria-expanded","false");document.body.appendChild(launch);
+var overlay,prev;
+function close(){if(!overlay)return;overlay.remove();overlay=null;launch.setAttribute("aria-expanded","false");(prev||launch).focus();}
+launch.addEventListener("click",function(){if(overlay)return;prev=document.activeElement;overlay=document.createElement("div");overlay.className="cbe-overlay";var dialog=document.createElement("div");dialog.className="cbe-dialog";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","Courts by ear");var bar=document.createElement("div");bar.className="cbe-bar";var name=document.createElement("span");name.textContent="Courts by ear · Federal courts";var exit=document.createElement("button");exit.className="cbe-close";exit.type="button";exit.textContent="Close";exit.addEventListener("click",close);bar.append(name,exit);var frame=document.createElement("iframe");frame.src="https://movementthinking.org/courts/";frame.title="Federal court audio guide";frame.allow="microphone";dialog.append(bar,frame);overlay.append(dialog);document.body.append(overlay);overlay.addEventListener("click",function(e){if(e.target===overlay)close()});launch.setAttribute("aria-expanded","true");exit.focus();});
+document.addEventListener("keydown",function(e){if(!overlay)return;if(e.key==="Escape"){e.preventDefault();close()}});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
