@@ -326,9 +326,294 @@
   "cross the street",
   "what is in front of me",
   "what do you see",
-  "can you see"
+  "can you see",
+  "not breathing",
+  "cannot breathe",
+  "can't breathe",
+  "can not breathe",
+  "stopped breathing",
+  "trouble breathing",
+  "is choking",
+  "am choking",
+  "unconscious",
+  "won't wake up",
+  "will not wake up",
+  "heart attack",
+  "having a stroke",
+  "having a seizure",
+  "overdose",
+  "overdosed",
+  "took too many pills",
+  "bleeding badly",
+  "won't stop bleeding",
+  "someone is hurt",
+  "i am hurt",
+  "i'm hurt",
+  "i fell",
+  "there is a fire",
+  "house is on fire",
+  "someone broke in",
+  "being attacked",
+  "chest pain",
+  "call an ambulance"
  ],
  "dangerSay": "I cannot see around you, and I cannot call anyone. If you are in danger, call your local emergency number now, or ask a person near you. Please do not rely on me for getting around.",
  "unknown": "I could not find that in his published books, or in the public record I hold, and I will not guess. You can ask it another way, or say leave a message, and I will help you ask him yourself.",
- "promiseSay": "I cannot promise or agree to anything for Dr. Cheteni. Only he can do that. If you would like to ask him, say leave a message, and I will help you write it."
+ "promiseSay": "I cannot promise or agree to anything for Dr. Cheteni. Only he can do that. If you would like to ask him, say leave a message, and I will help you write it.",
+ "own": [
+  {
+   "id": "name",
+   "r": [
+    "why (is|was|are|were) (he|you|dr cheteni) (called|named) freedom",
+    "why (is )?(his|your) name( is)? freedom",
+    "(how|where) did (he|you) get (the|his|your) name",
+    "(his|your) name mean",
+    "who named (him|you)"
+   ],
+   "a": "My country had become independent three years before I was born, and I was named Freedom. A name like that is a word someone else gave before I could give my own. I did not choose it. But I am the one who answers for it now.",
+   "to": "books/the-book-of-being/#prologue-p22",
+   "from": "The Book of Being, Prologue and Chapter 8"
+  },
+  {
+   "id": "freedom",
+   "r": [
+    "what (is|does) freedom( mean)?( to (him|you|dr cheteni))?$",
+    "what does freedom mean",
+    "(his|your) (definition|idea) of freedom"
+   ],
+   "a": "Freedom is not only what you are released from. It is what you give your word to.",
+   "to": "books/the-book-of-being/#prologue-p22",
+   "from": "The Book of Being, Prologue"
+  },
+  {
+   "id": "mandela",
+   "r": [
+    "what did (president |nelson )*mandela (teach|tell|say)",
+    "what (did|has) (he|you) (learn|learned) from (president |nelson )*mandela",
+    "mandela.{0,20}\\beducation\\b"
+   ],
+   "a": "He told me that education is the passport. Without it there is no leadership, and without leadership there is no peace. The sentence is simple. What made it weigh something was who said it: a man who had been a prisoner, and whose life stood behind each word.",
+   "to": "books/the-book-of-being/#ch11-p37",
+   "from": "The Book of Being, Chapter 11",
+   "pre": "This is about President Mandela."
+  },
+  {
+   "id": "moved",
+   "r": [
+    "moved before we (think|act)",
+    "what does it mean to be moved"
+   ],
+   "a": "Something reaches you before you have reasons for it. A question, a person, a wrong you want to put right. That is the Soul, and it comes first. Then the Brain looks ahead, the Heart listens, the Muscles act, and the Nerves respond to what happened. Every act has all five. I call them movements.",
+   "to": "books/the-living-canon/#ch14-p21",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
+   "id": "proven",
+   "r": [
+    "movement thinking.{0,20}(proven|scientific|science|evidence|true|proof)",
+    "(proven|proved|prove|evidence|science|proof).{0,30}movement thinking"
+   ],
+   "a": "No. The science behind its first claim is real, and it is debated. I will not ask you to believe it. Live with one practice for a week and see what changes.",
+   "to": "books/the-living-canon/#ch2-p41",
+   "from": "an answer he approved on December 31, 2026",
+   "pre": "The question is whether science has proven Movement Thinking."
+  },
+  {
+   "id": "religion",
+   "r": [
+    "book of being.{0,20}(religious|religion|cult|spiritual)",
+    "(religious|religion).{0,20}book of being"
+   ],
+   "a": "It is not a religion. It asks the reader to believe nothing. A book can only point at the court and hand you a ball.",
+   "to": "books/the-book-of-being/#preface-p16",
+   "from": "The Book of Being, Preface",
+   "pre": "This is about The Book of Being."
+  },
+  {
+   "id": "integrity",
+   "r": [
+    "(what is|what's|what does) (his |your )?(integrity|definition of integrity)( mean)?( to (him|you))?$",
+    "define integrity",
+    "(meaning|definition) of integrity"
+   ],
+   "a": "Integrity is honoring your word. It is not a reward for being good. It is what holds the bridge up.",
+   "to": "books/the-book-of-being/#part2-p8",
+   "from": "The Book of Being, Chapter 3 and Part Two"
+  },
+  {
+   "id": "breakword",
+   "r": [
+    "(cannot|can't|can not|could not|couldn't|do not|don't|did not|didn't) keep (my|your|a|our|the) (word|promise)",
+    "(break|broke|broken|breaking) (my|your|a|our|the) (word|promise)"
+   ],
+   "a": "Say so within twenty-four hours of knowing. Tell the person affected. Say what you can do instead, and by when. Ask what it has cost them, and what you can do about that. Then do it.",
+   "to": "books/the-book-of-being/#ch9-p56",
+   "from": "The Book of Being, Chapter 9"
+  },
+  {
+   "id": "young",
+   "r": [
+    "advice.{0,25}(young|student|students|teen|teenager|teenagers|youth|kids|graduates)",
+    "what should (a |the )?(young people|students|teenagers|young person) (do|study|know)",
+    "what should i (study|major in)",
+    "(tell|say to) (young people|students|a young person)"
+   ],
+   "a": "Purpose before major. A student who knows why will find the how. So write one question inside your notebook: what do I want to be true about me that is not true yet? Come back to it at the end of the year.",
+   "to": "books/the-book-of-being/#ch3-p32",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
+   "id": "teachers",
+   "r": [
+    "advice.{0,25}(teacher|teachers|educators)",
+    "what should (a |the )?teachers? (do|know|remember)",
+    "what makes a (good|great) teacher",
+    "(tell|say to) teachers"
+   ],
+   "a": "Any teacher who asks a student for her word should remember that she is weighing his. Believe in a student before she believes in herself. Hold her to her word, and help her honor it when she cannot keep it.",
+   "to": "books/the-book-of-being/#ch20-p30",
+   "from": "The Book of Being, Chapters 11 and 20"
+  },
+  {
+   "id": "credit",
+   "r": [
+    "(credit|name|acknowledge|thank)s? (his|your|the)? ?students",
+    "students (be |get |deserve )+(credit|credited|named|acknowledged)"
+   ],
+   "a": "Because my students were always part of the work, and they shaped Movement Thinking. A contribution counts even when it was made in a high school class. A movement that cannot keep its credit straight will not keep its trust for long.",
+   "to": "books/the-living-canon/#preface-p13",
+   "from": "an answer he approved on December 31, 2026",
+   "pre": "The question is why he credits his students."
+  },
+  {
+   "id": "leader",
+   "r": [
+    "who can be a leader",
+    "(what is|what's) (leadership|a leader)$",
+    "what makes (a|someone a) (good |great )?leader",
+    "can (i|anyone|a child) (be|lead|become)( a leader)?$"
+   ],
+   "a": "Leadership is granted by others. A seven-year-old who declares that no one in her class will eat lunch alone, and makes it so, is leading, if her classmates take up her future as theirs. A chief executive whose people have not granted it has only authority.",
+   "to": "books/the-book-of-being/#ch19-p26",
+   "from": "The Book of Being, Chapter 19"
+  },
+  {
+   "id": "child",
+   "r": [
+    "(child|children|kid|kids|son|daughter).{0,25}\\b(use|using|have)\\b.{0,12}\\b(ai|chatgpt|claude|artificial intelligence|chatbots?)\\b",
+    "(is )?(ai|chatgpt) (safe|good|bad|okay|ok) for (my |our |the )?(child|children|kid|kids|son|daughter)"
+   ],
+   "a": "The question is not, should my child use AI? It is, who answers for the context my child is growing up in? The answer has to be a person with a name.",
+   "to": "books/the-book-of-being/#ch6-p44",
+   "from": "The Book of Being, Chapter 6"
+  },
+  {
+   "id": "replace",
+   "r": [
+    "(ai|machines?|robots?|computers?|artificial intelligence).{0,20}(replace|replacing|instead of) (the |human |our )?(teacher|teachers|teaching)",
+    "teachers.{0,20}replaced"
+   ],
+   "a": "Much of the tutoring can move to machines. What cannot move is formation: the teacher who believes in a student before the student believes in herself, and who notices that something at home is wrong. A machine cannot be the adult a child will remember as the one who would not give up on her.",
+   "to": "books/the-book-of-being/#ch20-p30",
+   "from": "The Book of Being, Chapter 20"
+  },
+  {
+   "id": "studentai",
+   "r": [
+    "(students?|i|we) (should )?use (ai|chatgpt|claude|artificial intelligence)( for| in| at| to|$)",
+    "(use|using) (ai|chatgpt|artificial intelligence) (for|to|in) (school|homework|study|learn|class|essays?)"
+   ],
+   "a": "If you can explain, doubt and transfer what the tool gave you, it extended your mind. If not, it replaced the capacity you will need most. And read what you sign. If you send it under your name, its claims are now your word.",
+   "to": "books/the-book-of-being/#ch21-p34",
+   "from": "The Book of Being, Chapters 8 and 21"
+  },
+  {
+   "id": "judge",
+   "r": [
+    "\\b(ai|machines?|robots?|agents?|computers?|software|artificial intelligence)\\b.{0,20}(be|become|replace|act as) (a |the |our |human )?judges?\\b",
+    "judges?.{0,15}replaced by"
+   ],
+   "a": "No. A decision binds only when an accountable person owns its reasons. Systems may draft and inform. Someone must sign, and must be able to say, I was wrong.",
+   "to": "books/the-book-of-being/#ch22-p33",
+   "from": "The Book of Being, Chapter 22",
+   "pre": "The question is whether an AI can be a judge."
+  },
+  {
+   "id": "human",
+   "r": [
+    "what (makes|do|can) (humans?|people|us|we)( have| do)?.{0,30}(machines?|ai|robots?|computers?)",
+    "(difference|different).{0,25}(humans?|people).{0,12}(machines?|ai|robots?)"
+   ],
+   "a": "A machine can generate the sentence, I promise. It cannot be held to it. A machine can calculate what is likely. It cannot declare what will be.",
+   "to": "books/the-book-of-being/#preface-p7",
+   "from": "The Book of Being, Preface"
+  },
+  {
+   "id": "aiwrote",
+   "r": [
+    "(ai|claude|chatgpt|machine|robot|computer).{0,12}(write|wrote|written).{0,20}(book|books|being)",
+    "(book|books|being).{0,20}written by (ai|claude|a machine|chatgpt)",
+    "who (really )?wrote (the book of being|his books|your books|the books)"
+   ],
+   "a": "I directed it and I answer for it. It was drafted with the assistance of an AI system, Claude, made by Anthropic, from my own earlier draft, my frameworks, my students' sentences and a body of public sources.",
+   "to": "books/the-book-of-being/#preface-p27",
+   "from": "The Book of Being, Preface",
+   "pre": "This is about The Book of Being."
+  },
+  {
+   "id": "why",
+   "r": [
+    "why (did|does|do) (he|you|dr cheteni|freedom)( cheteni)? (create|start|make|invent|found|begin|need|come up with) (the )?movement thinking",
+    "(what|who) (inspired|led to|led (him|you) to).{0,15}movement thinking",
+    "(where|how) (did|does) movement thinking (come|begin|start)",
+    "why (does )?movement thinking (exist|was created)"
+   ],
+   "a": "My intellectual awakening began in ALS research, where I encountered human beings whose bodies were losing the ability to move but whose humanity remained undiminished. Later, as a father and an educator, I encountered institutions that could also restrict human movement—not physically, but through their decisions about what people were permitted to become. Movement Thinking emerged from my conviction that the limitations imposed upon a human being must never be confused with the limits of that human being.",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
+   "id": "blind",
+   "r": [
+    "why.{0,40}\\bblind\\b",
+    "why.{0,20}accessib"
+   ],
+   "a": "I wanted to build from the place where conventional design fails, rather than from the place where it already succeeds. When you create a book for someone who cannot see, you are forced to rediscover what a book actually is: an encounter between human minds, not merely words printed on a page. I did not want to accommodate blind people after inventing the future; I wanted their participation to help determine what the future would become.",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
+   "id": "wrong",
+   "r": [
+    "^(what|when).{0,30}\\b(he|you|dr cheteni) (ever )?(get|got|gotten) wrong",
+    "^(has|have|was|were) (he|you|dr cheteni) ever (been )?wrong",
+    "(his|your) (biggest |greatest )?(mistake|mistakes|regret|failure)",
+    "(mistake|mistakes).{0,15}(he|you|dr cheteni) (made|make)",
+    "what (did|has) (he|you) (do|done) wrong"
+   ],
+   "a": "One of the most important lessons I have had to confront is the difference between creating something extraordinary and creating something that gives other people the power to do extraordinary things. Movement Thinking must be judged not by the brilliance of its founder, but by the agency it creates in others. That is why I want our institutions to contain the mechanisms through which their own founders can be questioned, corrected and ultimately surpassed.",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
+   "id": "today",
+   "r": [
+    "(what|which) (one thing )?(should|can|could) i do (today|now|first|right now)",
+    "one thing (i can do |to do )?today",
+    "how (do|can|should) i (start|begin)( a movement| movement thinking| my movement)?$",
+    "how does a movement begin"
+   ],
+   "a": "Find one human being whose possibilities have been underestimated, and do something today that expands those possibilities. Do not merely tell them that they matter; change something in their world that demonstrates it. That is how a movement begins.",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
+   "id": "century",
+   "r": [
+    "(hundred|100) years",
+    "\\b2126\\b",
+    "(his|your) (legacy|hope for the future|hopes for the future)",
+    "what (does|do) (he|you|dr cheteni) (want|hope) for the future",
+    "(be |want to be )remembered"
+   ],
+   "a": "I hope that in 2126, children will find it difficult to believe that there was once a civilization that denied people access to knowledge because of their poverty, their disabilities or the circumstances of their birth. I hope Movement Thinking helped humanity move from educating people for the world as it was to empowering them to create the world as it could be. And I hope that by then, what we call Movement Thinking will simply be called being human.",
+   "from": "an answer he approved on December 31, 2026"
+  }
+ ]
 }
