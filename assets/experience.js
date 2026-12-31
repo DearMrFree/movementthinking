@@ -44,7 +44,7 @@ function draw(focus=false){
  else if(data.response===null){title="What happened?";detail="Your prediction was: “"+predictions[data.prediction]+".” Notice what actually happened.";choices=responses.map((t,k)=>[t,()=>change("response",k,4)])}
  else{title="What you learned moves you again.";detail=responses[data.response]+". Let what happened shape your next act.";choices=[["Begin another movement",newJourney],["Revisit my response",()=>{data.response=null;draw(true)}]]}
  const h=node("h1",title,{tabindex:"-1"});stage.append(h,node("p",detail));
- choices.forEach(([text,fn],k)=>{const b=node("button","",{type:"button",class:"experience-choice","aria-label":(k+1)+". "+text});b.append(node("span",String(k+1),{class:"choice-number","aria-hidden":"true"}),node("span",text));if(selected===k)b.setAttribute("aria-current","true");b.onclick=fn;stage.append(b);currentChoices.push(b)});
+ choices.forEach(([text,fn],k)=>{const b=node("button","",{type:"button",class:"experience-choice"});b.append(node("span",String(k+1),{class:"choice-number"})," ",node("span",text));if(selected===k)b.setAttribute("aria-current","true");b.onclick=fn;stage.append(b);currentChoices.push(b)});
  if(i===2||i===3){link("Invite someone through the family shelf","../library/open/");link("Ask for a perspective from the books","../library/#desk")}
  if(i===4){link("Write a fuller reflection","../move/");if(data.done&&data.response!==null)link("Visit the wall of human action","../wall/")}
  currentSpeech=names[i]+". "+title+" "+detail+" "+choices.map(([t],k)=>"Choice "+(k+1)+". "+t+".").join(" ")+(i===2||i===3?" You can also open the family shelf or the reading desk.":i===4?" You can also write a fuller reflection.":"");

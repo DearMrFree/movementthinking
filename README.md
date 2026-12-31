@@ -107,7 +107,7 @@ The books are drafted with AI assistance. The authors make every final choice.
 
 `assets/free.js` lets a visitor speak to any page and hear an answer. "Talk" in each menu, the third Tab stop, and F during the walk all open it. What it says about itself, its short answers, and what it will not discuss are in `tools/free.json`; every short answer must already be true and public on this site. Anything else is searched for in the published books, with the source said aloud. If nothing fits, it says so.
 
-It never has private material to leak: do not add any. It never agrees to anything for him. The `own` answers in `tools/free.json` are in his own words: he approved all 23 on December 31, 2026. They are said exactly as written, after "Dr. Cheteni’s answer, in his own words". Add or change one only when he approves the wording. Messages open in the visitor's own mail app with "[Agent Free]" in the subject.
+It never has private material to leak: do not add any. It never agrees to anything for him. The `own` answers in `tools/free.json` are in his own words: he approved all 24 on December 31, 2026. They are said exactly as written, after "Dr. Cheteni’s answer, in his own words". Add or change one only when he approves the wording. Messages open in the visitor's own mail app with "[Agent Free]" in the subject.
 
 The live conversation runs on ElevenLabs (`assets/free-live.js`, built from `@elevenlabs/client`) and is off until `live.on` is true and `live.agent` holds the agent's id. When it cannot be reached, the built-in one takes over.
 

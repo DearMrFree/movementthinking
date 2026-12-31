@@ -421,6 +421,20 @@
    "pre": "This is about President Mandela."
   },
   {
+   "id": "thinkact",
+   "r": [
+    "\\bthink(ing)?\\b.{0,45}\\b(act|acting)\\b",
+    "\\b(act|acting)\\b.{0,45}\\bthink(ing)?\\b",
+    "\\bseeing\\b.{0,15}\\bdoing\\b",
+    "(thinking|seeing) (an act|a way of acting|enough)",
+    "before we act (and|or|instead|not)"
+   ],
+   "a": "Thinking is acting. Seeing is doing. So the two sentences say one thing. We do not first understand a world and then enter it. We understand by entering: by turning, reaching, testing, retreating, returning, and choosing again. You can do that with your eyes, your ears or your hands. Watching from outside is not enough. And before any of it, something has already moved us.",
+   "pre": "His books say we are moved before we think. His manifesto says we are moved before we act.",
+   "to": "manifesto/#think-and-act",
+   "from": "an answer he approved on December 31, 2026"
+  },
+  {
    "id": "moved",
    "r": [
     "moved before we (think|act)",
