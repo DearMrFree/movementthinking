@@ -267,6 +267,29 @@
     "how do you stay up to date"
    ],
    "a": "I look at this website fresh each time you open me. When a chapter changes, I answer from the new words. His books are checked for changes every night. The public record about him is searched again once a month. Say, what is new, to hear the latest changes."
+  },
+  {
+   "k": [
+    "what is the manifesto",
+    "his manifesto",
+    "the manifesto",
+    "movement thinking manifesto"
+   ],
+   "a": "His manifesto is called We Are Moved Before We Act. Dr. Cheteni published it on December 31, 2026. It has nine parts, five questions that he answers, and ten principles. Say open it, and I will read it to you.",
+   "to": "manifesto/",
+   "from": "the manifesto page"
+  },
+  {
+   "k": [
+    "what are his principles",
+    "cheteni principles",
+    "ten principles",
+    "his principles",
+    "what are the principles"
+   ],
+   "a": "There are ten, in his own words. One. Movement precedes action. We are moved before we act. Two. Human possibility precedes institutional judgment. No circumstance is a complete definition of a person. Three. Design begins at the margins. Accessibility is a measure of civilization. Four. Purpose precedes curriculum. Declare missions, not majors. Five. Knowledge carries responsibility. What we discover must serve life. Six. Suffering can become infrastructure. Build what you once needed but could not find. Seven. Evidence must outrank authority. Even the founder must be correctable. Eight. Education must create agency. Do not simply teach people. Expand what they can do. Nine. The future belongs to everyone. Nobody should have to ask permission to participate in humanity. Ten. Legacy is transferred possibility. Build something that no longer needs you.",
+   "to": "manifesto/#the-cheteni-principles",
+   "from": "his manifesto"
   }
  ],
  "private": [

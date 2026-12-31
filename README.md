@@ -118,3 +118,7 @@ What it says about the public record is in `tools/public.json`: court decisions,
 ## Courts by ear
 
 `courts/` and Agent Free tell a listener which federal circuit covers a state and how to follow it free. The courts are in `tools/courts.json`. PACER's fees are dated on the page; check them when you check the public record.
+
+## The manifesto
+
+`manifesto/` is Dr. Cheteni's text, published at his word on December 31, 2026. The words are in `tools/manifesto.html`, and again in `tools/manifesto.json` for Agent Free. Change both together, and only as he directs.

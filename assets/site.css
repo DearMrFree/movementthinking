@@ -197,3 +197,9 @@ footer .ways{max-width:900px;margin-inline:auto}
 @media(min-width:861px) and (max-width:1010px){.site{gap:0 20px}.site .links{gap:0 18px}.site .tools{gap:0 14px}.site a,.site button{font-size:16px}.site .name{font-size:20px}}@media(max-width:480px){.site .name{font-size:19px;white-space:nowrap}.site .tools{gap:0 14px}.site{gap:0 10px}}@media(max-width:350px){.site .name{font-size:17px}.site .tools{gap:0 10px}.site .tools button{font-size:15px}}
 .bf .srcs{font-size:.92em}.bf h3{margin-top:1.6em}
 .bf .srcs a{margin-right:1.2em;display:inline-block;padding:9px 0}
+
+/* the manifesto: the numerals stand in the margin, and are left out when it is read aloud */
+.mani main .w{max-width:900px}.mani main h1{max-width:9em;text-wrap:balance}.mani main h2{position:relative;margin-top:clamp(84px,10vw,140px);text-wrap:balance}.mani main p{max-width:35em;text-wrap:pretty}
+.mani .no{display:block;font-size:.62em;line-height:1.6;color:var(--link)}@media(min-width:1180px){.mani .no{position:absolute;right:calc(100% + 34px);top:.32em;white-space:nowrap}}
+.mani main h3{font-size:clamp(23px,2.2vw,29px);line-height:1.25;margin-top:1.8em}.mani .principles{padding-left:1.7em}.mani .principles li{padding-left:.5em;margin-top:28px}.mani .principles li::marker{font-family:var(--cap);color:var(--link)}.mani .principles h3{margin:0}.mani .principles p{margin-top:4px}
+.mani main .signed{font-family:var(--cap);margin-top:44px}.mani main .last{text-align:left;margin-inline:0;font:400 clamp(27px,3vw,40px)/1.35 var(--cap);margin-top:44px;text-wrap:balance}
