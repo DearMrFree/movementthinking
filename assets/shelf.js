@@ -499,3 +499,11 @@
   document.body.classList.add("ready");
   filterCards("all");
 })();
+
+// A curator’s walk can be bookmarked, shared or revisited with the Back button.
+function openLinkedWalk() {
+  const walk = document.getElementById(location.hash.slice(1));
+  if (walk?.matches(".walk-folios details")) walk.open = true;
+}
+addEventListener("hashchange", openLinkedWalk);
+openLinkedWalk();

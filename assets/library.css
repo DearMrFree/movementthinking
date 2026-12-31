@@ -376,3 +376,27 @@ body:has(dialog[open]){overflow:hidden}
 [data-vr-status]{display:block;font:var(--small);max-width:40ch}
 [data-vr-status]:not(:empty){padding:8px;background:#161720;color:#fff}
 @media(max-width:680px){#welcome .actions:has([data-vr]:not([hidden])){flex-wrap:wrap}}
+
+#walks{color:#fff3df;background:linear-gradient(115deg,#221425,#332234 60%,#211d2c);border-block:4px double #a78d68}
+#walks>.w{padding-block:clamp(34px,5vw,78px)}
+.walk-intro{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+#walks .eyebrow{color:#edc98d}
+.walk-intro h2{font:400 clamp(42px,4.7vw,80px)/1.05 var(--text);letter-spacing:-.04em;margin:12px 0 0}
+.walk-intro p{max-width:36ch;font:400 clamp(19px,1.5vw,25px)/1.42 var(--text)}
+.walk-folios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}
+.walk-folios details{background:#fbf4e7;color:#30241e;border-top:3px double #9e7a47;scroll-margin-top:12px}
+.walk-folios summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;min-height:112px;padding:18px;font:400 clamp(22px,1.85vw,31px)/1.12 var(--text)}
+.walk-folios summary::-webkit-details-marker{display:none}
+.walk-folios summary img{width:42px;height:63px;object-fit:cover;box-shadow:2px 3px 4px #3213}
+.walk-folios summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-left:auto}
+.walk-folios details[open] summary::after{transform:rotate(225deg)}
+.walk-leaf{padding:0 22px 22px;font:400 19px/1.48 var(--text)}
+.walk-leaf ol{padding-left:1.25em;margin:16px 0}
+.walk-leaf li{margin:10px 0}
+.walk-leaf a{text-decoration:underline;text-underline-offset:4px}
+.walk-leaf small,.walk-leaf>a{font:var(--small);display:block}
+.walk-leaf small{color:#644d3c}
+.walk-leaf>a{padding-block:12px}
+.walk-prompt{border-top:1px solid #c2ad8d;padding-top:13px}
+#walks :focus-visible{outline:3px solid #8e4a0d;outline-offset:-3px}
+@media(max-width:900px){.walk-intro{display:block}.walk-intro p{margin-top:16px}.walk-folios{grid-template-columns:1fr}.walk-folios summary{min-height:80px}.walk-folios summary img{width:32px;height:48px}.shelf-foot{flex-wrap:wrap;gap:8px 18px}}
