@@ -89,6 +89,43 @@ def exercise(page):
     page.keyboard.press("Escape")
 
 
+def reading_desk(page):
+    page.click('#welcome a[href="#desk"]')
+    page.wait_for_selector("#desk-next")
+    assert page.locator("#desk-source").get_attribute("href").endswith("#ch2-p10")
+    page.click("#desk-next")
+    assert page.evaluate("document.activeElement.id") == "desk-text"
+    page.keyboard.press("ArrowLeft")
+    assert page.locator("#desk-source").get_attribute("href").endswith("#ch2-p10")
+    page.click("#desk-settings summary")
+    for name, value in [("face", "sans"), ("size", "largest"), ("spacing", "wide")]:
+        page.select_option("#desk-" + name, value)
+        assert page.locator(".desk-leaf").get_attribute("data-" + name) == value
+    page.click("#desk-books [data-slug=your-name-is-freedom]")
+    page.wait_for_function('document.querySelector("#desk-source").href.includes("your-name-is-freedom")')
+    assert "The Invitation" not in page.locator("#desk-chapter").inner_text()
+    page.select_option("#desk-chapter", label="Part One: Struggle")
+    assert page.locator("#desk-source").get_attribute("href").endswith("/#part1")
+    assert "Make a fist" in page.inner_text("#desk-text")
+    page.select_option("#desk-chapter", index=0)
+    assert page.locator("#desk-prev").is_disabled()
+    page.click("#desk-next")
+    href = page.locator("#desk-source").get_attribute("href")
+    page.click("#desk-hear")
+    page.get_by_role("dialog", name="With your eyes closed").wait_for()
+    assert page.locator("#mteyes .words").inner_text()
+    page.keyboard.press("Escape")
+    page.reload()
+    page.locator("#desk").scroll_into_view_if_needed()
+    page.wait_for_function('h => document.querySelector("#desk-source").getAttribute("href") === h', arg=href)
+    assert page.locator(".desk-leaf").get_attribute("data-size") == "largest"
+    assert page.locator("#desk-braille").get_attribute("href").endswith("your-name-is-freedom.brf")
+    page.click("#stops button:nth-child(2)")
+    page.click("#desk-stop")
+    page.wait_for_function('document.querySelector("#desk-source").href.endsWith("the-book-of-being/#ch6-p3")')
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chromium", help="Optional path to a Chromium executable")
@@ -105,6 +142,7 @@ def run():
             page.route("https://**/*", lambda route: route.abort())
             page.goto(url)
             exercise(page)
+            reading_desk(page)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             print(f"Passed {width}px, {scheme}.")
             page.close()
@@ -132,6 +170,23 @@ def run():
         assert page.inner_text("#panel h2") == "The Book of Being"
         page.close()
 
+        # Exercise the loaded and failed jacket states without depending on the Press network.
+        page = browser.new_page()
+        def cover(route):
+            if route.request.url.endswith("book-norms-of-judging.webp"):
+                route.fulfill(path=ROOT / "assets/first-shelf.webp", content_type="image/webp")
+            else:
+                route.abort()
+        page.route("https://**/*", cover)
+        page.goto(url)
+        page.click("[data-filter=press]")
+        page.wait_for_selector("#volumes .jacket:visible", timeout=6000)
+        assert page.locator("#volumes .jacket:visible").count() == 1
+        page.click("[data-book=norms-of-judging-in-the-agentic-age] h3 a")
+        page.wait_for_selector("#jacket .jacket:visible")
+        page.close()
+        print("Passed jacket loading and fallback.")
+
         page = browser.new_page()
         page.route("**/library3d.js*", lambda route: route.abort())
         page.route("https://**/*", lambda route: route.abort())
@@ -142,6 +197,17 @@ def run():
         page = browser.new_page(java_script_enabled=False)
         page.goto(url)
         assert page.locator("#volumes .go a:visible").count() == 12
+        assert page.locator("#desk-books a:visible").count() == 3
+        assert page.locator("#desk-source:visible").get_attribute("href").endswith("#ch2-p10")
+        page.close()
+        page = browser.new_page()
+        page.route("**/assets/search/the-living-canon.json", lambda route: route.abort())
+        page.goto(url + "#desk")
+        page.wait_for_selector("#desk-retry")
+        assert page.locator("#desk-message a").is_visible()
+        page.unroute("**/assets/search/the-living-canon.json")
+        page.click("#desk-retry")
+        page.wait_for_selector("#desk-next")
         browser.close()
     assert not errors, errors
     print("Passed reading links, 3D navigation and fallbacks.")

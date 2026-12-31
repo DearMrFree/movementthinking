@@ -370,7 +370,7 @@ def main():
     (ROOT / "assets" / "free.json").write_text((ROOT / "tools" / "free.json").read_text(encoding="utf8"), encoding="utf8")
     (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
     for m, b in zip(meta, lib["books"]):
-        m.update(edition=b["edition"], pdf=b["pdf"], epub=b["epub"], start=b["start"], note=b["edition_note"])
+        m.update(edition=b["edition"], pdf=b["pdf"], epub=b["epub"], start=b["start"], note=b["edition_note"], withheld=list(b.get("withhold", {})))
     path = reading_path(lib)
     for name, title, desc in (
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
@@ -386,7 +386,19 @@ def main():
                      "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
         if name == "library":
-            t = t.replace("{{PATH}}", js(path)).replace("{{META}}", js(meta))
+            first = path[0]
+            book = next(b for b in lib["books"] if b["slug"] == first["slug"])
+            base = f'../books/{book["slug"]}/'
+            choices_html = "".join(
+                f'<li><a href="../books/{e(b["slug"])}/#{e(b["start"])}" data-slug="{e(b["slug"])}">'
+                f'{e(b["title"])}<svg aria-hidden="true"><use href="#turn"/></svg></a></li>' for b in lib["books"])
+            fields = {"PATH": js(path), "META": js(meta), "DESKBOOKS": choices_html,
+                      "DESKTITLE": e(book["title"]), "DESKSECTION": e(first["label"]),
+                      "DESKPOSITION": f'Paragraph {e(first["n"])}', "DESKTEXT": e(first["text"]),
+                      "DESKSOURCE": f'{base}#{e(first["id"])}-p{e(first["n"])}',
+                      "DESKBRF": f'{base}{book["slug"]}.brf'}
+            for key, value in fields.items():
+                t = t.replace("{{" + key + "}}", value)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
     # every page and its parts, so that Agent Free knows a new page the day it is built

@@ -26,7 +26,8 @@
   const clips = new Map(get("mtlib:clips", []));
   const notes = get("mtlib:notes", {});
   const drafts = {...notes};
-  const pageUrl = p => "../books/" + p.slug + "/#" + p.id + "-p" + p.n;
+  const pageUrl = window.libraryPassageUrl;
+  const deskUrl = p => "?" + new URLSearchParams({read:p.slug, section:p.id, p:String(p.n)}) + "#desk";
   const ref = p => p.slug + "/" + p.id + "-p" + p.n;
   const source = p => local.get(p.slug).title + " · " + p.label + " · Paragraph " + p.n;
   const clean = s => s.replace(/ +([.,!?])/g, "$1");
@@ -67,9 +68,9 @@
   // Keep the shared listening, contrast and voice tools, with a local table of contents.
   $(".site .name").insertAdjacentHTML("afterbegin", '<svg aria-hidden="true"><use href="#folio"/></svg>');
   $(".site .links").replaceChildren(...[
-    ["The shelf","#list"], ["Journey","#journey"], ["Ask the Library","#ask"], ["Your book","#thirteenth"]
+    ["The shelf","#list"], ["Reading desk","#desk"], ["Journey","#journey"], ["Ask the Library","#ask"]
   ].map(([t,h]) => link(t,h,"")));
-  window.eyesIntro = "There are twelve books here. The thirteenth place is yours. You can explore the shelf, follow five passages, or ask a question across three books.";
+  window.eyesIntro = "There are twelve books here. The thirteenth place is yours. You can explore the shelf, read one paragraph at a time at the reading desk, follow five passages, or ask a question across three books.";
   const inRoom = new URLSearchParams(location.search).has("room") ||
     books.some(b => "#" + b.slug === location.hash) || location.hash === "#yours";
   if (inRoom) {
@@ -143,11 +144,26 @@
     limits();
     if (!open) jump("#list","#words");
   };
-  for (const img of all(".jacket")) {
+  // A hidden lazy image has no layout box. Observe its visible binding instead.
+  function jacket(img) {
+    img.loading = "eager";
     img.onload = () => { img.hidden = false; };
     img.onerror = () => { img.hidden = true; };
     img.src = img.dataset.src;
   }
+  const covers = window.IntersectionObserver && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      covers.unobserve(entry.target);
+      jacket($(".jacket",entry.target));
+    }
+  }, {rootMargin:"180px"});
+  for (const img of all(".jacket")) {
+    if (covers) covers.observe(img.closest(".binding"));
+    else jacket(img);
+  }
+  // The full catalogue copy already speaks the author and edition together.
+  for (const credit of all(".credit-line")) credit.setAttribute("aria-hidden","true");
   cards.forEach((card,i) => {
     all(".inspect",card).forEach(a => {
       a.setAttribute("aria-haspopup","dialog");
@@ -172,6 +188,8 @@
     $("#jacket").dataset.kind = b.kind;
     $("#jacket").replaceChildren($(".binding",cards[i]).cloneNode(true));
     $("#jacket").setAttribute("aria-hidden","true");
+    const cover = $("#jacket .jacket");
+    if (cover) jacket(cover);
     $("#edition").textContent = b.vol ? "Volume " + b.vol + " · " + b.status : b.status || "The first book";
     $("#book-title").textContent = b.title;
     $("#subtitle").textContent = b.subtitle || "";
@@ -190,6 +208,7 @@
         cancelSearch();
         jump("#ask","#q");
       }));
+      actions.append(link("Take to the reading desk","?read=" + encodeURIComponent(b.slug) + "#desk"));
       const feature = inside.get(b.slug);
       if (feature) actions.append(link(feature[0],b.read + "#" + feature[1]));
       formats.append(make("p",meta.note));
@@ -263,7 +282,7 @@
       }
     });
     save.dataset.clip = ref(p);
-    tools.append(button("Listen",() => hear(spokenPassage(p))));
+    tools.append(link("Read at the desk",deskUrl(p)),button("Listen",() => hear(spokenPassage(p))));
     if (!archive || clips.has(ref(p))) tools.append(save);
     if (archive && notes[ref(p)]) {
       row.append(make("p","My note — " + notes[ref(p)]));
@@ -323,6 +342,7 @@
     $("#passage").textContent = p.text;
     $("#citation").textContent = source(p) + " · " + local.get(p.slug).edition;
     $("#citation").href = pageUrl(p);
+    $("#desk-stop").href = deskUrl(p);
     $("#prompt").textContent = p.question;
     $("#save-stop").dataset.clip = ref(p);
     $("#save-stop").textContent = clipLabel(p);

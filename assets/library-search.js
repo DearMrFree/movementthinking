@@ -33,13 +33,29 @@
 
   const movements = tokens("soul brain heart muscles nerves");
 
-  function index(slug) {
-    if (!cache.has(slug)) {
+  // The five illustrated part-openers in Your Name Is Freedom each present one
+  // passage on the section page itself. Its reader exposes a section anchor there.
+  window.libraryPassageUrl = ({slug, id, n}) => {
+    const sectionPage = slug === "your-name-is-freedom" && /^part[1-5]$/.test(id);
+    return "../books/" + slug + "/#" + id + (sectionPage ? "" : "-p" + n);
+  };
+  const texts = new Map();
+  window.librarySections = function (slug) {
+    if (!local.has(slug)) return Promise.reject(new Error("Unknown edition"));
+    if (!texts.has(slug)) {
       const pending = fetch("../assets/search/" + slug + ".json", {cache: "no-cache"})
         .then(r => {
           if (!r.ok) throw new Error("Book index unavailable");
           return r.json();
-        }).then(sections => {
+        }).catch(error => { texts.delete(slug); throw error; });
+      texts.set(slug, pending);
+    }
+    return texts.get(slug);
+  };
+
+  function index(slug) {
+    if (!cache.has(slug)) {
+      const pending = window.librarySections(slug).then(sections => {
           const docs = [], counts = new Map();
           for (const [id, label, paras] of sections) {
             if (slug === "your-name-is-freedom" && id === "invitation") continue;

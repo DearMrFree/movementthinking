@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../assets/library.css">
 <script defer src="../assets/library-search.js"></script>
 <script defer src="../assets/shelf.js"></script>
+<script defer src="../assets/reading-desk.js"></script>
 </head>
 <body class="lib">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -18,13 +19,13 @@
 <header id="library-nav">{{NAV}}</header>
 <main>
 <section id="welcome" aria-labelledby="lib-title">
-  <img class="painting" src="../assets/first-shelf.webp" width="2098" height="749" fetchpriority="high" alt="An illustration of a small boy in a yellow shirt reaching for a red book. Sunlight falls across the curved shelves and chevron stonework.">
+  <img class="painting" src="../assets/reading-court.webp" width="1920" height="640" fetchpriority="high" alt="An imagined reading court. A ramp follows curved stone walls to a round table where readers gather under a great brass ring and open sky.">
   <div class="w">
     <div class="eyebrow">Dr. Freedom Cheteni</div>
     <h1 id="lib-title">My Father’s <em>Library</em></h1>
     <p>Paulo Freire was the first. I was six.</p>
     <div class="actions">
-      <a href="#journey" class="primary">Begin the journey <svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a href="#desk" class="primary">Take a seat <svg aria-hidden="true"><use href="#turn"/></svg></a>
       <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
     </div>
   </div>
@@ -69,9 +70,41 @@
     <button class="under" aria-expanded="false" aria-controls="volumes" id="expand">Show all books</button>
   </div>
 </section>
+<section id="desk" class="w" aria-labelledby="desk-title">
+  <div class="desk-heading"><div><p class="eyebrow">The reading court</p><h2 id="desk-title" tabindex="-1">The reading desk</h2></div>
+    <p>Choose a book. Read a paragraph, hear it aloud, or pick up where you left off.</p></div>
+  <div class="desk-layout">
+    <div class="desk-side">
+      <h3>On the desk</h3>
+      <ul id="desk-books">{{DESKBOOKS}}</ul>
+      <details id="desk-settings" hidden><summary>Reading preferences</summary>
+        <label for="desk-face">Typeface</label><select id="desk-face"><option value="serif">Book serif</option><option value="sans">Sans serif</option></select>
+        <label for="desk-size">Text size</label><select id="desk-size"><option value="standard">Standard</option><option value="large">Large</option><option value="largest">Extra large</option></select>
+        <label for="desk-spacing">Line spacing</label><select id="desk-spacing"><option value="regular">Regular</option><option value="wide">Spacious</option></select>
+        <p>With a paragraph focused, use the left and right arrow keys to turn. This browser remembers your place in each book.</p>
+      </details>
+    </div>
+    <article class="desk-leaf" aria-labelledby="desk-book-title">
+      <div class="desk-leaf-head"><svg aria-hidden="true"><use href="#folio"/></svg><h3 id="desk-book-title">{{DESKTITLE}}</h3></div>
+      <div id="desk-chapters" hidden><label for="desk-chapter">Section</label><select id="desk-chapter"></select></div>
+      <p id="desk-section">{{DESKSECTION}}</p>
+      <p id="desk-position">{{DESKPOSITION}}</p>
+      <p id="desk-text" tabindex="-1" aria-describedby="desk-book-title desk-section desk-position">{{DESKTEXT}}</p>
+      <p class="sr" id="desk-spoken" role="status"></p>
+      <div class="desk-controls" hidden>
+        <button type="button" id="desk-prev">Previous<span class="sr"> paragraph</span></button>
+        <button type="button" id="desk-hear"><svg aria-hidden="true"><use href="#phones"/></svg>Listen<span class="sr"> to paragraph</span></button>
+        <button type="button" id="desk-next">Next<span class="sr"> paragraph</span><svg aria-hidden="true"><use href="#turn"/></svg></button>
+      </div>
+      <div class="desk-sources"><a id="desk-source" href="{{DESKSOURCE}}">Open in the book</a><a id="desk-braille" href="{{DESKBRF}}" download>Braille (BRF)</a></div>
+      <p id="desk-message" role="status"></p><button type="button" id="desk-retry" hidden>Try loading again</button>
+    </article>
+  </div>
+</section>
 <section id="journey" aria-labelledby="path-title">
   <div class="w path-grid">
     <div class="path-side">
+      <img class="first-shelf" loading="lazy" src="../assets/first-shelf.webp" width="2098" height="749" alt="An illustration of a boy in a yellow shirt reaching for a red book on his father’s shelf.">
       <div class="eyebrow">Five movements</div>
       <h2 id="path-title" tabindex="-1">Within reach</h2>
       <p>Follow a child’s hand from his father’s shelf to the book you would pass on.</p>
@@ -84,6 +117,7 @@
       <blockquote id="passage"></blockquote>
       <p class="source"><a id="citation" href="../books/the-living-canon/#ch2-p10">Read “Freire at Six”</a></p>
       <div class="actions enhanced">
+        <a id="desk-stop" class="under" href="#desk">Read at the desk</a>
         <button id="hear-stop" class="under"><svg aria-hidden="true"><use href="#phones"/></svg>Listen</button>
         <button id="save-stop" class="under">Save passage</button>
         <button id="copy-stop" class="under">Copy link</button>
