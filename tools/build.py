@@ -85,13 +85,49 @@ def shelf(lib, up):
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 def listing(S):
-    li = ""
+    """Keep the catalogue, cover descriptions and primary reading links usable without JS."""
+    items = []
     for i, b in enumerate(S):
-        links = (f'<a href="{e(b["read"])}">{e(b["readText"])}</a>' if b.get("read") else "") + (f'<a href="{e(b["press"])}">See it at stanfordpress.org</a>' if b.get("press") else "")
+        title, slug, kind = e(b["title"]), e(b["slug"]), b["kind"]
+        url, action = (b["press"], "Visit the Press") if kind == "press" else (b["read"], b["readText"])
+        if kind == "home":
+            face = f'<img src="../books/{slug}/cover-shelf.jpg" width="720" height="1080" alt="">'
+        else:
+            volume = f'Volume {e(b["vol"])}' if b.get("vol") else "The first book"
+            face = (f'<span class="cloth"><small>{volume}</small><span>{title}</span>'
+                    f'<i></i><span>{e(b["by"])}</span></span>')
+            if kind == "press":
+                face += f'<img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="{e(b["cover"])}" alt="">'
         by = ". ".join(x.rstrip(".") for x in (b["by"], b.get("status")) if x)
-        li += (f'<li><h3>{e(b["title"])}</h3>' + (f'<p class="sub">{e(b["subtitle"])}</p>' if b.get("subtitle") else "") + (f'<p class="sr">{e(b["look"])}</p>' if b.get("look") else "") + f'<p class="by">{e(by)}</p><p>{e(b["about"])}</p>'
-               f'<p class="go"><a href="#{b["slug"]}" class="lift" data-take="{b["slug"]}">Take it down</a>{links}</p></li>')
-    return li
+        items.append(f'''<li data-book="{slug}" data-kind="{kind}">
+          <a class="inspect" href="{e(url)}" tabindex="-1" aria-hidden="true"><span class="binding">{face}</span></a>
+          <h3><a class="inspect" href="{e(url)}">{title}</a></h3>
+          <p class="credit-line">{e(b.get("status") or b["by"])}</p>
+          <div class="catalogue-copy">
+            <p>{e(by)}</p><p>{e(b.get("look",""))}</p><p>{e(b["about"])}</p>
+            <p class="go"><a href="{e(url)}">{e(action)}</a></p>
+          </div>
+        </li>''')
+    return "\n".join(items)
+
+def reading_path(lib):
+    """Resolve editorial choices against the same editions as the book readers."""
+    path = json.loads((ROOT / "tools/within-reach.json").read_text(encoding="utf8"))
+    books = {b["slug"]: b for b in lib["books"]}
+    if len(path) != len(MOVES):
+        sys.exit("Within reach needs one passage per movement.")
+    for i, stop in enumerate(path):
+        b = books[stop["slug"]]
+        data = load(b)
+        section = next((s for s in data["sections"] if s["id"] == stop["id"]), None)
+        if not section or stop["id"] in b.get("withhold", {}) or movement(section, data) != i:
+            sys.exit(f'Check the {MOVES[i][0]} passage in within-reach.json.')
+        para = next((p for p in section["paras"] if p["n"] == stop["n"]), None)
+        if not para or not para["text"].strip():
+            sys.exit(f'Missing passage at {stop["id"]}, paragraph {stop["n"]}.')
+        stop.update(label=section["title"], movement=MOVES[i][0],
+                    text=re.sub(r" +([.,!?])", r"\1", para["text"]))
+    return path
 
 def head(site, path, title, desc):
     return f'''<meta charset="utf-8">
@@ -333,6 +369,9 @@ def main():
     PUBLIC = "".join(f'<h3>{e(i["title"])}</h3><p>{e(i["a"])}</p>' + "".join(f"<p>{e(m.split(' Say open it')[0])}</p>" for m in i.get("more", [])) + '<p class="srcs">Source: ' + "; ".join(f'<a href="{e(u)}">{e(n)}</a>' if u else e(n) for n, u in i["src"]) + "</p>" for i in pub["items"] if not i.get("quiet"))
     (ROOT / "assets" / "free.json").write_text((ROOT / "tools" / "free.json").read_text(encoding="utf8"), encoding="utf8")
     (ROOT / "assets" / "moves.json").write_text(js([{k: m[k] for k in ("id", "name", "chapter", "changed") if m.get(k)} for m in M if m.get("changed")]), encoding="utf8")
+    for m, b in zip(meta, lib["books"]):
+        m.update(edition=b["edition"], pdf=b["pdf"], epub=b["epub"], start=b["start"], note=b["edition_note"])
+    path = reading_path(lib)
     for name, title, desc in (
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
@@ -346,6 +385,8 @@ def main():
         for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "PUBLIC": PUBLIC, "COURTS": COURTS, "CHECKED": pub["checked"], "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
                      "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
+        if name == "library":
+            t = t.replace("{{PATH}}", js(path)).replace("{{META}}", js(meta))
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
     # every page and its parts, so that Agent Free knows a new page the day it is built

@@ -14,13 +14,36 @@
 <link rel="icon" href="../assets/icon.svg?v=16a34d83" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=69ef68a0">
 <script src="../assets/site.js?v=6f75584f"></script>
-<link rel="stylesheet" href="../assets/library.css?v=a3137238">
+<link rel="stylesheet" href="../assets/library.css?v=7726cae3">
+<script defer src="../assets/library-search.js?v=1268d077"></script>
+<script defer src="../assets/shelf.js?v=87c0607f"></script>
 </head>
 <body class="lib">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="phones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H5q-2 0-2-2zm18 0h-4v8h2q2 0 2-2z"/></symbol>
+  <symbol id="folio" viewBox="0 0 36 30"><path d="M18 26C14 22 6 22 2 22V5l4 .5M18 26c4-4 12-4 16-4V5l-4 .5M18 26V7Q13 2 6 2v17q8 0 12 7Zm0 0V7q5-5 12-5v17q-8 0-12 7Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header id="library-nav"><nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a><button type="button" class="skip" id="free1">Speak with Agent Free</button></nav><nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../move/">Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="free" aria-label="Talk with Agent Free">Talk</button><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav></header>
 <main>
-<section id="room" aria-label="The library">
+<section id="welcome" aria-labelledby="lib-title">
+  <img class="painting" src="../assets/first-shelf.webp?v=b1c95bca" width="2098" height="749" fetchpriority="high" alt="An illustration of a small boy in a yellow shirt reaching for a red book. Sunlight falls across the curved shelves and chevron stonework.">
+  <div class="w">
+    <div class="eyebrow">Dr. Freedom Cheteni</div>
+    <h1 id="lib-title">My Father’s <em>Library</em></h1>
+    <p>Paulo Freire was the first. I was six.</p>
+    <div class="actions">
+      <a href="#journey" class="primary">Begin the journey <svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
+    </div>
+  </div>
+</section>
+<section id="room" hidden aria-label="The library">
   <canvas id="hall" aria-hidden="true"></canvas>
-  <div class="top libtop"><nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a><button type="button" class="skip" id="free1">Speak with Agent Free</button></nav><nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../move/">Make a move</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="free" aria-label="Talk with Agent Free">Talk</button><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav></div>
+  <a class="exit-room" href="./#list">Return to the shelf</a>
   <div id="open1"><h1>My Father’s Library</h1><p>Paulo Freire was the first. I was six.</p></div>
   <div id="cap"><button type="button" id="prev" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
     <p aria-live="polite"><b></b><span></span></p><button type="button" id="next" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
@@ -33,15 +56,230 @@
     <ol id="trail"><li><i></i>Soul<em class="sr"></em></li><li><i></i>Brain<em class="sr"></em></li><li><i></i>Heart<em class="sr"></em></li><li><i></i>Muscles<em class="sr"></em></li><li><i></i>Nerves<em class="sr"></em></li></ol></div>
   <p class="sr" id="saylive" aria-live="polite"></p>
 </section>
-<section class="w" id="list"><h2 id="words" tabindex="-1">The shelf</h2><ol><li><h3>Pedagogy of the Oppressed</h3><p class="sr">A plain cloth copy, made for this shelf.</p><p class="by">Paulo Freire</p><p>At six, Freedom Cheteni picked this up from his father’s library in Southern Rhodesia. It was the first. A six-year-old can take from such a book its title, its weight, and the knowledge that the adults around him keep such books.</p><p class="go"><a href="#pedagogy-of-the-oppressed" class="lift" data-take="pedagogy-of-the-oppressed">Take it down</a><a href="../books/the-living-canon/#ch2">Read “Freire at Six”</a></p></li><li><h3>Movement Thinking</h3><p class="sub">The Living Canon, from Peace Innovation to the Agentic Age</p><p class="sr">On the cover, one endless cord of golden strands turns through five loops and returns to where it began, against an indigo night.</p><p class="by">Dr. Freedom Cheteni. First Edition</p><p>The root volume. It follows the philosophy from the margins of a 2016 draft, where comments between colleagues became a theory, to the age of AI agents.</p><p class="go"><a href="#the-living-canon" class="lift" data-take="the-living-canon">Take it down</a><a href="../books/the-living-canon/">Read it here</a></p></li><li><h3>The Book of Being</h3><p class="sub">Integrity, Authenticity and Freedom in the Age of AI</p><p class="sr">On the cover, an adult and a child walk hand in hand toward a round gateway of golden light, set in dark stone.</p><p class="by">Dr. Freedom Cheteni, Ph.D. Digital edition r1</p><p>What a person is worth when knowledge is abundant and skill can be automated. It draws on the work of Werner Erhard, with his critics heard in full. It is not endorsed by him or by Landmark.</p><p class="go"><a href="#the-book-of-being" class="lift" data-take="the-book-of-being">Take it down</a><a href="../books/the-book-of-being/">Read it here</a></p></li><li><h3>Your Name Is Freedom</h3><p class="sub">Movement Thinking and the One Idea for the Second Wave</p><p class="sr">On the cover, Nelson Mandela’s drawing of two hands breaking free, beside a portrait of Freedom Cheteni smiling.</p><p class="by">Freedom Cheteni and Makaziwe Mandela. Living draft</p><p>Twelve chapters set as conversations, in five parts named for Nelson Mandela’s drawings of hands. The thirteenth chapter is left for you to write.</p><p class="go"><a href="#your-name-is-freedom" class="lift" data-take="your-name-is-freedom">Take it down</a><a href="../books/your-name-is-freedom/">Read it here</a></p></li><li><h3>Norms of Judging in the Agentic Age</h3><p class="sub">A Naturalistic Jurisprudence</p><p class="by">Freedom Cheteni, PhD, and Ahmed Allem. Published November 29, 2026</p><p>Can machines judge? This book argues that AI agents can run the operations of judging (drafting, ranking, summarizing) but cannot supply its authority. Building on the unfinished work of Stanford philosopher Kenneth A. Taylor, it treats legal norms as natural facts about communities of reason-giving people, and proposes a practical test for every court, firm and agency deploying AI: who signed this, and can they answer for it?</p><p class="go"><a href="#norms-of-judging-in-the-agentic-age" class="lift" data-take="norms-of-judging-in-the-agentic-age">Take it down</a><a href="https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age">See it at stanfordpress.org</a></p></li><li><h3>Are AI Agents “Legal Agents”?</h3><p class="sub">AI Personhood, Legal Engineering and the Agentic Bench</p><p class="by">Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2027</p><p>Are AI agents “legal agents”? This volume introduces legal engineering as a discipline and proposes the Agentic Bench: a court that uses agents for the performance of adjudication while reserving its competence, its reasons and its signature to judges.</p><p class="go"><a href="#are-ai-agents-legal-agents" class="lift" data-take="are-ai-agents-legal-agents">Take it down</a><a href="https://stanfordpress.org/books/are-ai-agents-legal-agents">See it at stanfordpress.org</a></p></li><li><h3>Who Governs the Agents?</h3><p class="sub">Institutions, Authority and Legal AI</p><p class="by">Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2027</p><p>Who decides how AI systems are deployed in courts, agencies and public institutions, and who holds them accountable? Volume III anchors the governance question in concrete systems: court technology procurement, automated public decisions, audit access and deployment controls.</p><p class="go"><a href="#who-governs-the-agents" class="lift" data-take="who-governs-the-agents">Take it down</a><a href="https://stanfordpress.org/books/who-governs-the-agents">See it at stanfordpress.org</a></p></li><li><h3>Proving the Machine’s Act</h3><p class="sub">Digital Evidence, Causation and Redress in the Agentic Age</p><p class="by">Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2027</p><p>When an AI agent causes harm, how do you prove it? Volume IV provides the litigation toolkit for the agentic age: reconstructing agent actions from logs and telemetry, establishing causation through digital forensics, examining the evidentiary weight of model outputs, and building or defending a case in court.</p><p class="go"><a href="#proving-the-machines-act" class="lift" data-take="proving-the-machines-act">Take it down</a><a href="https://stanfordpress.org/books/proving-the-machines-act">See it at stanfordpress.org</a></p></li><li><h3>How Context Uses You</h3><p class="sub">Judging, Agents and the Context Window</p><p class="by">Freedom Cheteni, PhD. Forthcoming</p><p>Written from inside a pending federal lawsuit, this book dissects a deposition line by line and asks what a careful judge should make of inconsistencies in the record. It applies each chapter’s distinction to the same case, showing how context shapes every act of reading, judging and deciding.</p><p class="go"><a href="#how-context-uses-you" class="lift" data-take="how-context-uses-you">Take it down</a><a href="https://stanfordpress.org/books/how-context-uses-you">See it at stanfordpress.org</a></p></li><li><h3>The Record</h3><p class="sub">My Case Against the California Department of Education</p><p class="by">Freedom Cheteni, PhD. Forthcoming</p><p>Cheteni’s own case, told through the record. A self-represented litigant’s account of a federal lawsuit against the California Department of Education, structured through the five dimensions of Movement Thinking. The book asks officials, judges and AI systems the same question: who answers for what was done?</p><p class="go"><a href="#the-record" class="lift" data-take="the-record">Take it down</a><a href="https://stanfordpress.org/books/the-record">See it at stanfordpress.org</a></p></li><li><h3>The Judge Who Moved</h3><p class="sub">Richard Posner and the Anatomy of Judging</p><p class="by">Freedom Cheteni, PhD. Forthcoming</p><p>A reading of Richard Posner’s career through Movement Thinking. Thirty-five chapters across five parts (Brain, Heart, Muscles, Nerves, Soul) examine how the most influential federal judge of his generation actually judged.</p><p class="go"><a href="#the-judge-who-moved" class="lift" data-take="the-judge-who-moved">Take it down</a><a href="https://stanfordpress.org/books/the-judge-who-moved">See it at stanfordpress.org</a></p></li><li><h3>The Agentic Bench</h3><p class="sub">A Court That Knows What It Signed</p><p class="by">Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2028</p><p>The final volume. The builder who engineered the systems and the scholar who walked the courtroom return to the bench where it began. Everything built and everything lived becomes a single architecture for courts that use agents while keeping judgment human.</p><p class="go"><a href="#the-agentic-bench" class="lift" data-take="the-agentic-bench">Take it down</a><a href="https://stanfordpress.org/books/the-agentic-bench">See it at stanfordpress.org</a></p></li><li class="mine"><h3>The thirteenth place</h3><p>Think of the first book, teacher or sentence that moved you. Say its name, and what it set in motion.</p><p class="go"><a href="#yours" class="lift" onclick="document.getElementById('yours').showModal();return false">Place your book</a></p></li></ol></section>
+<section class="w" id="list" aria-labelledby="words">
+  <div class="shelf-head">
+    <h2 id="words" tabindex="-1">The shelf</h2>
+    <div class="filters enhanced" role="group" aria-label="Show books">
+      <button data-filter="all" aria-pressed="true">All books</button>
+      <button data-filter="home" aria-pressed="false">Read here</button>
+      <button data-filter="press" aria-pressed="false">At the Press</button>
+      <button data-filter="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#mark"/></svg>Saved</button>
+    </div>
+    <div class="shelf-arrows enhanced">
+      <button class="circle" id="earlier" aria-label="Earlier books"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+      <button class="circle" id="later" aria-label="More books"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+    </div>
+  </div>
+  <p class="sr" id="shelf-state" role="status"></p>
+  <ol id="volumes" aria-label="Books"><li data-book="pedagogy-of-the-oppressed" data-kind="seed">
+          <a class="inspect" href="../books/the-living-canon/#ch2" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>The first book</small><span>Pedagogy of the Oppressed</span><i></i><span>Paulo Freire</span></span></span></a>
+          <h3><a class="inspect" href="../books/the-living-canon/#ch2">Pedagogy of the Oppressed</a></h3>
+          <p class="credit-line">Paulo Freire</p>
+          <div class="catalogue-copy">
+            <p>Paulo Freire</p><p>A plain cloth copy, made for this shelf.</p><p>At six, Freedom Cheteni picked this up from his father’s library in Southern Rhodesia. It was the first. A six-year-old can take from such a book its title, its weight, and the knowledge that the adults around him keep such books.</p>
+            <p class="go"><a href="../books/the-living-canon/#ch2">Read “Freire at Six”</a></p>
+          </div>
+        </li>
+<li data-book="the-living-canon" data-kind="home">
+          <a class="inspect" href="../books/the-living-canon/" tabindex="-1" aria-hidden="true"><span class="binding"><img src="../books/the-living-canon/cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
+          <h3><a class="inspect" href="../books/the-living-canon/">Movement Thinking</a></h3>
+          <p class="credit-line">First Edition</p>
+          <div class="catalogue-copy">
+            <p>Dr. Freedom Cheteni. First Edition</p><p>On the cover, one endless cord of golden strands turns through five loops and returns to where it began, against an indigo night.</p><p>The root volume. It follows the philosophy from the margins of a 2016 draft, where comments between colleagues became a theory, to the age of AI agents.</p>
+            <p class="go"><a href="../books/the-living-canon/">Read it here</a></p>
+          </div>
+        </li>
+<li data-book="the-book-of-being" data-kind="home">
+          <a class="inspect" href="../books/the-book-of-being/" tabindex="-1" aria-hidden="true"><span class="binding"><img src="../books/the-book-of-being/cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
+          <h3><a class="inspect" href="../books/the-book-of-being/">The Book of Being</a></h3>
+          <p class="credit-line">Digital edition r1</p>
+          <div class="catalogue-copy">
+            <p>Dr. Freedom Cheteni, Ph.D. Digital edition r1</p><p>On the cover, an adult and a child walk hand in hand toward a round gateway of golden light, set in dark stone.</p><p>What a person is worth when knowledge is abundant and skill can be automated. It draws on the work of Werner Erhard, with his critics heard in full. It is not endorsed by him or by Landmark.</p>
+            <p class="go"><a href="../books/the-book-of-being/">Read it here</a></p>
+          </div>
+        </li>
+<li data-book="your-name-is-freedom" data-kind="home">
+          <a class="inspect" href="../books/your-name-is-freedom/" tabindex="-1" aria-hidden="true"><span class="binding"><img src="../books/your-name-is-freedom/cover-shelf.jpg" width="720" height="1080" alt=""></span></a>
+          <h3><a class="inspect" href="../books/your-name-is-freedom/">Your Name Is Freedom</a></h3>
+          <p class="credit-line">Living draft</p>
+          <div class="catalogue-copy">
+            <p>Freedom Cheteni and Makaziwe Mandela. Living draft</p><p>On the cover, Nelson Mandela’s drawing of two hands breaking free, beside a portrait of Freedom Cheteni smiling.</p><p>Twelve chapters set as conversations, in five parts named for Nelson Mandela’s drawings of hands. The thirteenth chapter is left for you to write.</p>
+            <p class="go"><a href="../books/your-name-is-freedom/">Read it here</a></p>
+          </div>
+        </li>
+<li data-book="norms-of-judging-in-the-agentic-age" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume I</small><span>Norms of Judging in the Agentic Age</span><i></i><span>Freedom Cheteni, PhD, and Ahmed Allem</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-norms-of-judging.webp" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age">Norms of Judging in the Agentic Age</a></h3>
+          <p class="credit-line">Published November 29, 2026</p>
+          <div class="catalogue-copy">
+            <p>Freedom Cheteni, PhD, and Ahmed Allem. Published November 29, 2026</p><p></p><p>Can machines judge? This book argues that AI agents can run the operations of judging (drafting, ranking, summarizing) but cannot supply its authority. Building on the unfinished work of Stanford philosopher Kenneth A. Taylor, it treats legal norms as natural facts about communities of reason-giving people, and proposes a practical test for every court, firm and agency deploying AI: who signed this, and can they answer for it?</p>
+            <p class="go"><a href="https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="are-ai-agents-legal-agents" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/are-ai-agents-legal-agents" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume II</small><span>Are AI Agents “Legal Agents”?</span><i></i><span>Ahmed Allem and Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-are-ai-agents-legal-agents.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/are-ai-agents-legal-agents">Are AI Agents “Legal Agents”?</a></h3>
+          <p class="credit-line">Forthcoming 2027</p>
+          <div class="catalogue-copy">
+            <p>Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2027</p><p></p><p>Are AI agents “legal agents”? This volume introduces legal engineering as a discipline and proposes the Agentic Bench: a court that uses agents for the performance of adjudication while reserving its competence, its reasons and its signature to judges.</p>
+            <p class="go"><a href="https://stanfordpress.org/books/are-ai-agents-legal-agents">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="who-governs-the-agents" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/who-governs-the-agents" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume III</small><span>Who Governs the Agents?</span><i></i><span>Ahmed Allem and Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-who-governs-the-agents.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/who-governs-the-agents">Who Governs the Agents?</a></h3>
+          <p class="credit-line">Forthcoming 2027</p>
+          <div class="catalogue-copy">
+            <p>Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2027</p><p></p><p>Who decides how AI systems are deployed in courts, agencies and public institutions, and who holds them accountable? Volume III anchors the governance question in concrete systems: court technology procurement, automated public decisions, audit access and deployment controls.</p>
+            <p class="go"><a href="https://stanfordpress.org/books/who-governs-the-agents">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="proving-the-machines-act" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/proving-the-machines-act" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume IV</small><span>Proving the Machine’s Act</span><i></i><span>Ahmed Allem and Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-proving-the-machines-act.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/proving-the-machines-act">Proving the Machine’s Act</a></h3>
+          <p class="credit-line">Forthcoming 2027</p>
+          <div class="catalogue-copy">
+            <p>Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2027</p><p></p><p>When an AI agent causes harm, how do you prove it? Volume IV provides the litigation toolkit for the agentic age: reconstructing agent actions from logs and telemetry, establishing causation through digital forensics, examining the evidentiary weight of model outputs, and building or defending a case in court.</p>
+            <p class="go"><a href="https://stanfordpress.org/books/proving-the-machines-act">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="how-context-uses-you" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/how-context-uses-you" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume V</small><span>How Context Uses You</span><i></i><span>Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-how-context-uses-you.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/how-context-uses-you">How Context Uses You</a></h3>
+          <p class="credit-line">Forthcoming</p>
+          <div class="catalogue-copy">
+            <p>Freedom Cheteni, PhD. Forthcoming</p><p></p><p>Written from inside a pending federal lawsuit, this book dissects a deposition line by line and asks what a careful judge should make of inconsistencies in the record. It applies each chapter’s distinction to the same case, showing how context shapes every act of reading, judging and deciding.</p>
+            <p class="go"><a href="https://stanfordpress.org/books/how-context-uses-you">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="the-record" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/the-record" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume VI</small><span>The Record</span><i></i><span>Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-the-record.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/the-record">The Record</a></h3>
+          <p class="credit-line">Forthcoming</p>
+          <div class="catalogue-copy">
+            <p>Freedom Cheteni, PhD. Forthcoming</p><p></p><p>Cheteni’s own case, told through the record. A self-represented litigant’s account of a federal lawsuit against the California Department of Education, structured through the five dimensions of Movement Thinking. The book asks officials, judges and AI systems the same question: who answers for what was done?</p>
+            <p class="go"><a href="https://stanfordpress.org/books/the-record">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="the-judge-who-moved" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/the-judge-who-moved" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume VII</small><span>The Judge Who Moved</span><i></i><span>Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-the-judge-who-moved.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/the-judge-who-moved">The Judge Who Moved</a></h3>
+          <p class="credit-line">Forthcoming</p>
+          <div class="catalogue-copy">
+            <p>Freedom Cheteni, PhD. Forthcoming</p><p></p><p>A reading of Richard Posner’s career through Movement Thinking. Thirty-five chapters across five parts (Brain, Heart, Muscles, Nerves, Soul) examine how the most influential federal judge of his generation actually judged.</p>
+            <p class="go"><a href="https://stanfordpress.org/books/the-judge-who-moved">Visit the Press</a></p>
+          </div>
+        </li>
+<li data-book="the-agentic-bench" data-kind="press">
+          <a class="inspect" href="https://stanfordpress.org/books/the-agentic-bench" tabindex="-1" aria-hidden="true"><span class="binding"><span class="cloth"><small>Volume VIII</small><span>The Agentic Bench</span><i></i><span>Ahmed Allem and Freedom Cheteni, PhD</span></span><img class="jacket" loading="lazy" referrerpolicy="no-referrer" hidden data-src="https://stanfordpress.org/images/book-the-agentic-bench.png" alt=""></span></a>
+          <h3><a class="inspect" href="https://stanfordpress.org/books/the-agentic-bench">The Agentic Bench</a></h3>
+          <p class="credit-line">Forthcoming 2028</p>
+          <div class="catalogue-copy">
+            <p>Ahmed Allem and Freedom Cheteni, PhD. Forthcoming 2028</p><p></p><p>The final volume. The builder who engineered the systems and the scholar who walked the courtroom return to the bench where it began. Everything built and everything lived becomes a single architecture for courts that use agents while keeping judgment human.</p>
+            <p class="go"><a href="https://stanfordpress.org/books/the-agentic-bench">Visit the Press</a></p>
+          </div>
+        </li></ol>
+  <div id="kept" hidden>
+    <p id="save-help"></p>
+    <div id="saved-lines"></div>
+    <button class="under" id="export" hidden>Download my reading notes</button>
+  </div>
+  <div class="shelf-foot enhanced"><a href="#thirteenth" id="my-book-link">The thirteenth place</a>
+    <button class="under" aria-expanded="false" aria-controls="volumes" id="expand">Show all books</button>
+  </div>
+</section>
+<section id="journey" aria-labelledby="path-title">
+  <div class="w path-grid">
+    <div class="path-side">
+      <div class="eyebrow">Five movements</div>
+      <h2 id="path-title" tabindex="-1">Within reach</h2>
+      <p>Follow a child’s hand from his father’s shelf to the book you would pass on.</p>
+      <div class="enhanced" id="stops" role="group" aria-label="Choose a movement"></div>
+      <button id="hear-all" class="under enhanced"><svg aria-hidden="true"><use href="#phones"/></svg>Listen to all five</button>
+    </div>
+    <article id="reading">
+      <div id="movement" class="eyebrow"></div>
+      <h3 id="passage-name" tabindex="-1">The first shelf</h3>
+      <blockquote id="passage"></blockquote>
+      <p class="source"><a id="citation" href="../books/the-living-canon/#ch2-p10">Read “Freire at Six”</a></p>
+      <div class="actions enhanced">
+        <button id="hear-stop" class="under"><svg aria-hidden="true"><use href="#phones"/></svg>Listen</button>
+        <button id="save-stop" class="under">Save passage</button>
+        <button id="copy-stop" class="under">Copy link</button>
+      </div>
+      <p id="prompt"></p>
+      <div class="actions enhanced">
+        <button class="under" id="write" aria-expanded="false" aria-controls="journal">Write a note</button>
+        <button id="forward" class="primary">Next passage</button>
+      </div>
+      <div id="journal" hidden>
+        <label for="note">My note <span>· Kept in this browser</span></label>
+        <textarea id="note" rows="3" maxlength="3000"></textarea>
+        <div class="actions"><button class="under" id="keep-note">Save note</button><button class="under" id="remove-note">Delete note</button></div>
+      </div>
+      <p class="feedback" id="path-message" role="status"></p>
+    </article>
+  </div>
+</section>
+<section id="ask" aria-labelledby="ask-title" class="w">
+  <div class="eyebrow">Across the books</div>
+  <h2 id="ask-title" tabindex="-1">Ask the Library</h2>
+  <p>Ask a question to find the authors’ own words. Each passage takes you to its place in the book.</p>
+  <form id="question" class="enhanced" role="search">
+    <label for="q" class="sr">Ask the Library a question</label>
+    <input id="q" type="search" maxlength="220" required placeholder="What does it mean to be free?" autocomplete="off">
+    <select aria-label="Books to search" id="scope"><option value="">All three books</option></select>
+    <button class="primary" type="submit">Ask <svg aria-hidden="true"><use href="#turn"/></svg></button>
+  </form>
+  <div id="ideas" class="enhanced">
+    <button class="under">Why Freire at six?</button>
+    <button class="under">What is integrity?</button>
+    <button class="under">Who signs for an AI agent?</button>
+  </div>
+  <noscript><p>Enable JavaScript to search, explore the 3D room or keep a book.</p></noscript>
+  <p id="looking" hidden>Searching the books…</p>
+  <p id="found" role="status"></p>
+  <div id="out"></div>
+</section>
+<section id="thirteenth" aria-labelledby="place-title">
+  <div class="w">
+    <div class="eyebrow">A place of your own</div>
+    <h2 id="place-title" tabindex="-1">The thirteenth place</h2>
+    <p>Which book first moved you? Give it a place beside Freire, here in this browser.</p>
+    <div id="mine" hidden><strong></strong><div></div></div>
+    <div class="actions enhanced">
+      <button class="primary" id="place">Place your book</button>
+      <a href="?room" class="secondary" id="return-room">Enter the 3D room</a>
+    </div>
+    <p role="status" id="personal-state"></p>
+  </div>
+</section>
 </main>
-<dialog id="yours" aria-labelledby="yh"><form id="yform"><h2 id="yh">The thirteenth place</h2><p>Name the book that first moved you. It will stand here beside Freire, in this browser, for you alone.</p>
+<dialog id="volume" aria-labelledby="book-title">
+  <button class="circle" id="shut" type="button" aria-label="Close book details" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <div id="detail">
+    <div id="jacket"></div>
+    <div>
+      <div class="eyebrow" id="edition"></div>
+      <h2 id="book-title"></h2>
+      <p id="subtitle"></p>
+      <p id="author"></p>
+      <p id="about"></p>
+      <div class="actions" id="read-book"></div>
+      <div class="actions" id="tools-book"></div>
+      <div class="actions" id="editions"></div>
+      <p id="book-message" class="feedback" role="status"></p>
+    </div>
+  </div>
+</dialog>
+<dialog id="yours" aria-labelledby="yh"><form id="yform" method="dialog"><h2 id="yh">The thirteenth place</h2><p>Name the book that first moved you. It will stand here beside Freire, in this browser, for you alone.</p>
   <label>The book<input name="title" required maxlength="90" autocomplete="off"></label><label>Who wrote it<input name="by" maxlength="60" autocomplete="off"></label>
   <label>What it set in motion<textarea name="moved" required maxlength="320" rows="3"></textarea></label><label>Your name<input name="who" maxlength="60" autocomplete="name"></label>
   <p class="ways"><button class="btn">Put it on the shelf</button><button type="button" id="yshut">Not yet</button><button type="button" id="yout" hidden>Take my book away</button></p></form></dialog>
 <div class="frieze" aria-hidden="true"></div><footer><div class="w"><nav class="ways" aria-label="Footer"><a href="../#books">Books</a><a href="../library/">My Father’s Library</a><a href="../#movements">Five movements</a><a href="../move/">Make a move</a><a href="../wall/">The wall</a><a href="../story/">Story</a><a href="../listen/">Eyes closed</a><a href="../free/">Agent Free</a><a href="../courts/">Courts by ear</a><a href="../#find">Search</a><a href="../blind-first/">Blind First</a></nav><p>Dr. Freedom Cheteni. Published through <a href="https://stanfordpress.org">stanfordpress.org</a>.</p></div></footer>
-<script>window.eyesIntro="You are standing in a round stone room. Books stand on a ledge all the way around you. As each one is named, it sounds from where it stands."</script>
 <script type="application/json" id="shelfdata">[{"slug": "pedagogy-of-the-oppressed", "title": "Pedagogy of the Oppressed", "by": "Paulo Freire", "short": "Freire", "cloth": "#6b2a17", "pages": 330, "kicker": "The first book", "about": "At six, Freedom Cheteni picked this up from his father’s library in Southern Rhodesia. It was the first. A six-year-old can take from such a book its title, its weight, and the knowledge that the adults around him keep such books.", "backTitle": "The first book, at six", "look": "A plain cloth copy, made for this shelf.", "read": "../books/the-living-canon/#ch2", "readText": "Read “Freire at Six”", "kind": "seed"}, {"slug": "the-living-canon", "kind": "home", "title": "Movement Thinking", "subtitle": "The Living Canon, from Peace Innovation to the Agentic Age", "by": "Dr. Freedom Cheteni", "short": "Cheteni", "cloth": "#07071a", "pages": 479, "status": "First Edition", "about": "The root volume. It follows the philosophy from the margins of a 2016 draft, where comments between colleagues became a theory, to the age of AI agents.", "look": "On the cover, one endless cord of golden strands turns through five loops and returns to where it began, against an indigo night.", "read": "../books/the-living-canon/", "readText": "Read it here", "leaf": "../books/the-living-canon/3d/p", "faces": "../books/the-living-canon/3d/"}, {"slug": "the-book-of-being", "kind": "home", "title": "The Book of Being", "subtitle": "Integrity, Authenticity and Freedom in the Age of AI", "by": "Dr. Freedom Cheteni, Ph.D.", "short": "Cheteni", "cloth": "#081216", "pages": 401, "status": "Digital edition r1", "about": "What a person is worth when knowledge is abundant and skill can be automated. It draws on the work of Werner Erhard, with his critics heard in full. It is not endorsed by him or by Landmark.", "look": "On the cover, an adult and a child walk hand in hand toward a round gateway of golden light, set in dark stone.", "read": "../books/the-book-of-being/", "readText": "Read it here", "leaf": "../books/the-book-of-being/3d/p", "faces": "../books/the-book-of-being/3d/"}, {"slug": "your-name-is-freedom", "kind": "home", "title": "Your Name Is Freedom", "subtitle": "Movement Thinking and the One Idea for the Second Wave", "by": "Freedom Cheteni and Makaziwe Mandela", "short": "Cheteni & Mandela", "cloth": "#10191d", "pages": 388, "status": "Living draft", "about": "Twelve chapters set as conversations, in five parts named for Nelson Mandela’s drawings of hands. The thirteenth chapter is left for you to write.", "look": "On the cover, Nelson Mandela’s drawing of two hands breaking free, beside a portrait of Freedom Cheteni smiling.", "read": "../books/your-name-is-freedom/", "readText": "Read it here", "leaf": "../books/your-name-is-freedom/3d/p", "cover": "../books/your-name-is-freedom/3d/front.webp", "bands": [[0, 0.37], [0.88, 1]], "kicker": "Living draft"}, {"slug": "norms-of-judging-in-the-agentic-age", "title": "Norms of Judging in the Agentic Age", "subtitle": "A Naturalistic Jurisprudence", "by": "Freedom Cheteni, PhD, and Ahmed Allem", "vol": "I", "cover": "https://stanfordpress.org/images/book-norms-of-judging.webp", "status": "Published November 29, 2026", "about": "Can machines judge? This book argues that AI agents can run the operations of judging (drafting, ranking, summarizing) but cannot supply its authority. Building on the unfinished work of Stanford philosopher Kenneth A. Taylor, it treats legal norms as natural facts about communities of reason-giving people, and proposes a practical test for every court, firm and agency deploying AI: who signed this, and can they answer for it?", "press": "https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age", "short": "Cheteni & Allem", "cloth": "#0b2415", "pages": 456, "sample": "https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age/sample", "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume I", "foot": "stanfordpress.org"}, {"slug": "are-ai-agents-legal-agents", "title": "Are AI Agents “Legal Agents”?", "subtitle": "AI Personhood, Legal Engineering and the Agentic Bench", "by": "Ahmed Allem and Freedom Cheteni, PhD", "vol": "II", "cover": "https://stanfordpress.org/images/book-are-ai-agents-legal-agents.png", "status": "Forthcoming 2027", "about": "Are AI agents “legal agents”? This volume introduces legal engineering as a discipline and proposes the Agentic Bench: a court that uses agents for the performance of adjudication while reserving its competence, its reasons and its signature to judges.", "press": "https://stanfordpress.org/books/are-ai-agents-legal-agents", "short": "Allem & Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume II", "foot": "stanfordpress.org"}, {"slug": "who-governs-the-agents", "title": "Who Governs the Agents?", "subtitle": "Institutions, Authority and Legal AI", "by": "Ahmed Allem and Freedom Cheteni, PhD", "vol": "III", "cover": "https://stanfordpress.org/images/book-who-governs-the-agents.png", "status": "Forthcoming 2027", "about": "Who decides how AI systems are deployed in courts, agencies and public institutions, and who holds them accountable? Volume III anchors the governance question in concrete systems: court technology procurement, automated public decisions, audit access and deployment controls.", "press": "https://stanfordpress.org/books/who-governs-the-agents", "short": "Allem & Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume III", "foot": "stanfordpress.org"}, {"slug": "proving-the-machines-act", "title": "Proving the Machine’s Act", "subtitle": "Digital Evidence, Causation and Redress in the Agentic Age", "by": "Ahmed Allem and Freedom Cheteni, PhD", "vol": "IV", "cover": "https://stanfordpress.org/images/book-proving-the-machines-act.png", "status": "Forthcoming 2027", "about": "When an AI agent causes harm, how do you prove it? Volume IV provides the litigation toolkit for the agentic age: reconstructing agent actions from logs and telemetry, establishing causation through digital forensics, examining the evidentiary weight of model outputs, and building or defending a case in court.", "press": "https://stanfordpress.org/books/proving-the-machines-act", "short": "Allem & Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume IV", "foot": "stanfordpress.org"}, {"slug": "how-context-uses-you", "title": "How Context Uses You", "subtitle": "Judging, Agents and the Context Window", "by": "Freedom Cheteni, PhD", "vol": "V", "cover": "https://stanfordpress.org/images/book-how-context-uses-you.png", "status": "Forthcoming", "about": "Written from inside a pending federal lawsuit, this book dissects a deposition line by line and asks what a careful judge should make of inconsistencies in the record. It applies each chapter’s distinction to the same case, showing how context shapes every act of reading, judging and deciding.", "press": "https://stanfordpress.org/books/how-context-uses-you", "short": "Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume V", "foot": "stanfordpress.org"}, {"slug": "the-record", "title": "The Record", "subtitle": "My Case Against the California Department of Education", "by": "Freedom Cheteni, PhD", "vol": "VI", "cover": "https://stanfordpress.org/images/book-the-record.png", "status": "Forthcoming", "about": "Cheteni’s own case, told through the record. A self-represented litigant’s account of a federal lawsuit against the California Department of Education, structured through the five dimensions of Movement Thinking. The book asks officials, judges and AI systems the same question: who answers for what was done?", "press": "https://stanfordpress.org/books/the-record", "short": "Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume VI", "foot": "stanfordpress.org"}, {"slug": "the-judge-who-moved", "title": "The Judge Who Moved", "subtitle": "Richard Posner and the Anatomy of Judging", "by": "Freedom Cheteni, PhD", "vol": "VII", "cover": "https://stanfordpress.org/images/book-the-judge-who-moved.png", "status": "Forthcoming", "about": "A reading of Richard Posner’s career through Movement Thinking. Thirty-five chapters across five parts (Brain, Heart, Muscles, Nerves, Soul) examine how the most influential federal judge of his generation actually judged.", "press": "https://stanfordpress.org/books/the-judge-who-moved", "short": "Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume VII", "foot": "stanfordpress.org"}, {"slug": "the-agentic-bench", "title": "The Agentic Bench", "subtitle": "A Court That Knows What It Signed", "by": "Ahmed Allem and Freedom Cheteni, PhD", "vol": "VIII", "cover": "https://stanfordpress.org/images/book-the-agentic-bench.png", "status": "Forthcoming 2028", "about": "The final volume. The builder who engineered the systems and the scholar who walked the courtroom return to the bench where it began. Everything built and everything lived becomes a single architecture for courts that use agents while keeping judgment human.", "press": "https://stanfordpress.org/books/the-agentic-bench", "short": "Allem & Cheteni", "cloth": "#0b2415", "pages": 430, "kind": "press", "kicker": "A Naturalistic Jurisprudence, Volume VIII", "foot": "stanfordpress.org"}]</script>
-<script type="module" src="../assets/library3d.js?v=0195b3ff"></script>
+<script type="application/json" id="local-editions">[{"slug": "the-living-canon", "title": "Movement Thinking", "key": "mt:prog:", "order": [["preface", "Preface"], ["how-to-read", "How to Read This Book"], ["prologue", "Prologue"], ["ch1", "Chapter 1"], ["ch2", "Chapter 2"], ["ch3", "Chapter 3"], ["ch4", "Chapter 4"], ["ch5", "Chapter 5"], ["ch6", "Chapter 6"], ["ch7", "Chapter 7"], ["ch8", "Chapter 8"], ["ch9", "Chapter 9"], ["ch10", "Chapter 10"], ["ch11", "Chapter 11"], ["interlude", "Interlude"], ["ch12", "Chapter 12"], ["ch13", "Chapter 13"], ["ch14", "Chapter 14"], ["ch15", "Chapter 15"], ["epilogue", "Epilogue"], ["app-a", "Appendix A"], ["app-b", "Appendix B"], ["app-c", "Appendix C"], ["app-d", "Appendix D"], ["app-e", "Appendix E"], ["app-f", "Appendix F"], ["app-g", "Appendix G"], ["app-h", "Appendix H"], ["app-i", "Appendix I"], ["app-j", "Appendix J"], ["app-k", "Appendix K"], ["app-l", "Appendix L"]], "edition": "First Edition", "pdf": "book.pdf", "epub": "movement-thinking-first-edition.epub", "start": "preface", "note": "Approved through LegalAgento, December 6, 2026"}, {"slug": "the-book-of-being", "title": "The Book of Being", "key": "bb:prog:", "order": [["preface", "Preface"], ["how", "How to Read This Book"], ["prologue", "Prologue"], ["ch1", "Chapter 1"], ["ch2", "Chapter 2"], ["ch3", "Chapter 3"], ["ch4", "Chapter 4"], ["ch5", "Chapter 5"], ["ch6", "Chapter 6"], ["ch7", "Chapter 7"], ["ch8", "Chapter 8"], ["ch9", "Chapter 9"], ["ch10", "Chapter 10"], ["ch11", "Chapter 11"], ["ch12", "Chapter 12"], ["ch13", "Chapter 13"], ["ch14", "Chapter 14"], ["ch15", "Chapter 15"], ["ch16", "Chapter 16"], ["interlude", "Interlude"], ["ch17", "Chapter 17"], ["ch18", "Chapter 18"], ["ch19", "Chapter 19"], ["ch20", "Chapter 20"], ["ch21", "Chapter 21"], ["ch22", "Chapter 22"], ["ch23", "Chapter 23"], ["ch24", "Chapter 24"], ["epilogue", "Epilogue"], ["app-a", "Appendix A"], ["app-b", "Appendix B"], ["app-c", "Appendix C"], ["app-d", "Appendix D"], ["app-e", "Appendix E"], ["app-f", "Appendix F"], ["app-g", "Appendix G"]], "edition": "Digital edition r1", "pdf": "book.pdf", "epub": "the-book-of-being.epub", "start": "preface", "note": "A longer edition awaits LegalAgento approval"}, {"slug": "your-name-is-freedom", "title": "Your Name Is Freedom", "key": "ynf:prog:", "order": [["voices", "The Voices"], ["message", "His Message"], ["foreword", "Foreword"], ["invitation", "The Invitation"], ["prologue", "Prologue"], ["ch01", "Chapter 1"], ["ch02", "Chapter 2"], ["ch03", "Chapter 3"], ["ch04", "Chapter 4"], ["ch05", "Chapter 5"], ["ch06", "Chapter 6"], ["ch07", "Chapter 7"], ["ch08", "Chapter 8"], ["ch09", "Chapter 9"], ["ch10", "Chapter 10"], ["ch11", "Chapter 11"], ["ch12", "Chapter 12"], ["spotlight", "The Spotlight"], ["questions", "Twenty-Four Questions the Room Will Ask"], ["thirteen-weeks", "Thirteen Weeks"], ["epilogue", "Epilogue"], ["glossary", "Glossary"], ["course", "A Course: Thirteen Weeks"], ["counterpoints", "Counterpoints"], ["sources", "Sources"]], "edition": "Living draft", "pdf": "your-name-is-freedom.pdf", "epub": "your-name-is-freedom.epub", "start": "foreword", "note": "Not yet approved for print or sale"}]</script>
+<script type="application/json" id="readings">[{"slug": "the-living-canon", "id": "ch2", "n": 10, "title": "The first shelf", "question": "What did you pick up before you were old enough to understand why someone had kept it?", "label": "Freire at Six", "movement": "Soul", "text": "The fact about Freire is small and exact, and it rewards being read exactly. It says picked up. It does not say read, and it does not say understood. Pedagogy of the Oppressed is a dense work of philosophy. A six-year-old who lifts it from a shelf can take from it a title, a weight, and the knowledge that the adults around him keep such books. What the record preserves is not a feat of early reading. It is a fact about what was within reach. In that library, the first book he picked up was a book about how people learn their way out of being told who they are."}, {"slug": "the-book-of-being", "id": "ch6", "n": 3, "title": "At a child’s height", "question": "If you knelt in your doorway, what would the room tell a child they were free to touch?", "label": "Raising Humans I: The Child's First Context", "movement": "Brain", "text": "A child learns who she is from the room you build, long before she understands a word you say."}, {"slug": "your-name-is-freedom", "id": "ch04", "n": 35, "title": "Behind the camera", "question": "Think of a photograph you love. What did the person behind the camera do to make you look at them like that?", "label": "One Photograph", "movement": "Heart", "text": "It has been in a drawer, or a wallet, for longer than some of the people in it have been grown up. One corner is soft. Everybody in it is looking at the same place, and there is nobody there. The person they are all looking at is the only one you cannot see."}, {"slug": "the-living-canon", "id": "ch12", "n": 17, "title": "A small repair", "question": "Whose day would be easier tomorrow if you spent ten minutes fixing one thing tonight?", "label": "The Practice of Enactment", "movement": "Muscles", "text": "Choose the smallest thing you could finish that would help them: a page, a checklist, a short lesson, a repaired tool."}, {"slug": "your-name-is-freedom", "id": "ch12", "n": 4, "title": "The open hand", "question": "Which book would you put into a smaller hand, and what would you wait to hear when it came back?", "label": "Your Hands", "movement": "Nerves", "text": "First a fist. Then two wrists, bound. Then the hands come loose, with a broken chain on each wrist. Then hands reach for other hands. Last, a grown hand holds a very small one."}]</script>
+<template id="scene"><script type="module" src="../assets/library3d.js?v=0195b3ff"></script></template>
 </body>
 </html>

@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "the-living-canon", "id": "ch2", "n": 10,
+    "title": "The first shelf",
+    "question": "What did you pick up before you were old enough to understand why someone had kept it?"
+  },
+  {
+    "slug": "the-book-of-being", "id": "ch6", "n": 3,
+    "title": "At a child’s height",
+    "question": "If you knelt in your doorway, what would the room tell a child they were free to touch?"
+  },
+  {
+    "slug": "your-name-is-freedom", "id": "ch04", "n": 35,
+    "title": "Behind the camera",
+    "question": "Think of a photograph you love. What did the person behind the camera do to make you look at them like that?"
+  },
+  {
+    "slug": "the-living-canon", "id": "ch12", "n": 17,
+    "title": "A small repair",
+    "question": "Whose day would be easier tomorrow if you spent ten minutes fixing one thing tonight?"
+  },
+  {
+    "slug": "your-name-is-freedom", "id": "ch12", "n": 4,
+    "title": "The open hand",
+    "question": "Which book would you put into a smaller hand, and what would you wait to hear when it came back?"
+  }
+]

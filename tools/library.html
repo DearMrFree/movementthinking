@@ -3,12 +3,35 @@
 <head>
 {{HEAD}}
 <link rel="stylesheet" href="../assets/library.css">
+<script defer src="../assets/library-search.js"></script>
+<script defer src="../assets/shelf.js"></script>
 </head>
 <body class="lib">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="phones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H5q-2 0-2-2zm18 0h-4v8h2q2 0 2-2z"/></symbol>
+  <symbol id="folio" viewBox="0 0 36 30"><path d="M18 26C14 22 6 22 2 22V5l4 .5M18 26c4-4 12-4 16-4V5l-4 .5M18 26V7Q13 2 6 2v17q8 0 12 7Zm0 0V7q5-5 12-5v17q-8 0-12 7Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header id="library-nav">{{NAV}}</header>
 <main>
-<section id="room" aria-label="The library">
+<section id="welcome" aria-labelledby="lib-title">
+  <img class="painting" src="../assets/first-shelf.webp" width="2098" height="749" fetchpriority="high" alt="An illustration of a small boy in a yellow shirt reaching for a red book. Sunlight falls across the curved shelves and chevron stonework.">
+  <div class="w">
+    <div class="eyebrow">Dr. Freedom Cheteni</div>
+    <h1 id="lib-title">My Father’s <em>Library</em></h1>
+    <p>Paulo Freire was the first. I was six.</p>
+    <div class="actions">
+      <a href="#journey" class="primary">Begin the journey <svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
+    </div>
+  </div>
+</section>
+<section id="room" hidden aria-label="The library">
   <canvas id="hall" aria-hidden="true"></canvas>
-  <div class="top libtop">{{NAV}}</div>
+  <a class="exit-room" href="./#list">Return to the shelf</a>
   <div id="open1"><h1>My Father’s Library</h1><p>Paulo Freire was the first. I was six.</p></div>
   <div id="cap"><button type="button" id="prev" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
     <p aria-live="polite"><b></b><span></span></p><button type="button" id="next" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
@@ -21,15 +44,123 @@
     <ol id="trail"><li><i></i>Soul<em class="sr"></em></li><li><i></i>Brain<em class="sr"></em></li><li><i></i>Heart<em class="sr"></em></li><li><i></i>Muscles<em class="sr"></em></li><li><i></i>Nerves<em class="sr"></em></li></ol></div>
   <p class="sr" id="saylive" aria-live="polite"></p>
 </section>
-<section class="w" id="list"><h2 id="words" tabindex="-1">The shelf</h2><ol>{{LIST}}<li class="mine"><h3>The thirteenth place</h3><p>Think of the first book, teacher or sentence that moved you. Say its name, and what it set in motion.</p><p class="go"><a href="#yours" class="lift" onclick="document.getElementById('yours').showModal();return false">Place your book</a></p></li></ol></section>
+<section class="w" id="list" aria-labelledby="words">
+  <div class="shelf-head">
+    <h2 id="words" tabindex="-1">The shelf</h2>
+    <div class="filters enhanced" role="group" aria-label="Show books">
+      <button data-filter="all" aria-pressed="true">All books</button>
+      <button data-filter="home" aria-pressed="false">Read here</button>
+      <button data-filter="press" aria-pressed="false">At the Press</button>
+      <button data-filter="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#mark"/></svg>Saved</button>
+    </div>
+    <div class="shelf-arrows enhanced">
+      <button class="circle" id="earlier" aria-label="Earlier books"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+      <button class="circle" id="later" aria-label="More books"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+    </div>
+  </div>
+  <p class="sr" id="shelf-state" role="status"></p>
+  <ol id="volumes" aria-label="Books">{{LIST}}</ol>
+  <div id="kept" hidden>
+    <p id="save-help"></p>
+    <div id="saved-lines"></div>
+    <button class="under" id="export" hidden>Download my reading notes</button>
+  </div>
+  <div class="shelf-foot enhanced"><a href="#thirteenth" id="my-book-link">The thirteenth place</a>
+    <button class="under" aria-expanded="false" aria-controls="volumes" id="expand">Show all books</button>
+  </div>
+</section>
+<section id="journey" aria-labelledby="path-title">
+  <div class="w path-grid">
+    <div class="path-side">
+      <div class="eyebrow">Five movements</div>
+      <h2 id="path-title" tabindex="-1">Within reach</h2>
+      <p>Follow a child’s hand from his father’s shelf to the book you would pass on.</p>
+      <div class="enhanced" id="stops" role="group" aria-label="Choose a movement"></div>
+      <button id="hear-all" class="under enhanced"><svg aria-hidden="true"><use href="#phones"/></svg>Listen to all five</button>
+    </div>
+    <article id="reading">
+      <div id="movement" class="eyebrow"></div>
+      <h3 id="passage-name" tabindex="-1">The first shelf</h3>
+      <blockquote id="passage"></blockquote>
+      <p class="source"><a id="citation" href="../books/the-living-canon/#ch2-p10">Read “Freire at Six”</a></p>
+      <div class="actions enhanced">
+        <button id="hear-stop" class="under"><svg aria-hidden="true"><use href="#phones"/></svg>Listen</button>
+        <button id="save-stop" class="under">Save passage</button>
+        <button id="copy-stop" class="under">Copy link</button>
+      </div>
+      <p id="prompt"></p>
+      <div class="actions enhanced">
+        <button class="under" id="write" aria-expanded="false" aria-controls="journal">Write a note</button>
+        <button id="forward" class="primary">Next passage</button>
+      </div>
+      <div id="journal" hidden>
+        <label for="note">My note <span>· Kept in this browser</span></label>
+        <textarea id="note" rows="3" maxlength="3000"></textarea>
+        <div class="actions"><button class="under" id="keep-note">Save note</button><button class="under" id="remove-note">Delete note</button></div>
+      </div>
+      <p class="feedback" id="path-message" role="status"></p>
+    </article>
+  </div>
+</section>
+<section id="ask" aria-labelledby="ask-title" class="w">
+  <div class="eyebrow">Across the books</div>
+  <h2 id="ask-title" tabindex="-1">Ask the Library</h2>
+  <p>Ask a question to find the authors’ own words. Each passage takes you to its place in the book.</p>
+  <form id="question" class="enhanced" role="search">
+    <label for="q" class="sr">Ask the Library a question</label>
+    <input id="q" type="search" maxlength="220" required placeholder="What does it mean to be free?" autocomplete="off">
+    <select aria-label="Books to search" id="scope"><option value="">All three books</option></select>
+    <button class="primary" type="submit">Ask <svg aria-hidden="true"><use href="#turn"/></svg></button>
+  </form>
+  <div id="ideas" class="enhanced">
+    <button class="under">Why Freire at six?</button>
+    <button class="under">What is integrity?</button>
+    <button class="under">Who signs for an AI agent?</button>
+  </div>
+  <noscript><p>Enable JavaScript to search, explore the 3D room or keep a book.</p></noscript>
+  <p id="looking" hidden>Searching the books…</p>
+  <p id="found" role="status"></p>
+  <div id="out"></div>
+</section>
+<section id="thirteenth" aria-labelledby="place-title">
+  <div class="w">
+    <div class="eyebrow">A place of your own</div>
+    <h2 id="place-title" tabindex="-1">The thirteenth place</h2>
+    <p>Which book first moved you? Give it a place beside Freire, here in this browser.</p>
+    <div id="mine" hidden><strong></strong><div></div></div>
+    <div class="actions enhanced">
+      <button class="primary" id="place">Place your book</button>
+      <a href="?room" class="secondary" id="return-room">Enter the 3D room</a>
+    </div>
+    <p role="status" id="personal-state"></p>
+  </div>
+</section>
 </main>
-<dialog id="yours" aria-labelledby="yh"><form id="yform"><h2 id="yh">The thirteenth place</h2><p>Name the book that first moved you. It will stand here beside Freire, in this browser, for you alone.</p>
+<dialog id="volume" aria-labelledby="book-title">
+  <button class="circle" id="shut" type="button" aria-label="Close book details" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <div id="detail">
+    <div id="jacket"></div>
+    <div>
+      <div class="eyebrow" id="edition"></div>
+      <h2 id="book-title"></h2>
+      <p id="subtitle"></p>
+      <p id="author"></p>
+      <p id="about"></p>
+      <div class="actions" id="read-book"></div>
+      <div class="actions" id="tools-book"></div>
+      <div class="actions" id="editions"></div>
+      <p id="book-message" class="feedback" role="status"></p>
+    </div>
+  </div>
+</dialog>
+<dialog id="yours" aria-labelledby="yh"><form id="yform" method="dialog"><h2 id="yh">The thirteenth place</h2><p>Name the book that first moved you. It will stand here beside Freire, in this browser, for you alone.</p>
   <label>The book<input name="title" required maxlength="90" autocomplete="off"></label><label>Who wrote it<input name="by" maxlength="60" autocomplete="off"></label>
   <label>What it set in motion<textarea name="moved" required maxlength="320" rows="3"></textarea></label><label>Your name<input name="who" maxlength="60" autocomplete="name"></label>
   <p class="ways"><button class="btn">Put it on the shelf</button><button type="button" id="yshut">Not yet</button><button type="button" id="yout" hidden>Take my book away</button></p></form></dialog>
 {{FOOT}}
-<script>window.eyesIntro="You are standing in a round stone room. Books stand on a ledge all the way around you. As each one is named, it sounds from where it stands."</script>
 <script type="application/json" id="shelfdata">{{SHELFDATA}}</script>
-<script type="module" src="../assets/library3d.js"></script>
+<script type="application/json" id="local-editions">{{META}}</script>
+<script type="application/json" id="readings">{{PATH}}</script>
+<template id="scene"><script type="module" src="../assets/library3d.js"></script></template>
 </body>
 </html>

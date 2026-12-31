@@ -37,11 +37,16 @@ The home page, the Books menu in every book, search and the five movements pick 
 
 ## My Father's Library
 
-`library/` is a round stone room that turns. It begins with the first book he picked up at six, holds his own books and *A Naturalistic Jurisprudence*, and keeps a thirteenth place for the visitor's book, which stays in their browser. Each of the five movements is made by doing something: take a book down, say what you expect, listen, open or spin it, and answer with your own.
+The entrance at `library/` starts with the first book he picked up at six. The twelve titles open into book details, reading links and tools. `library/?room` loads the original round stone room on demand. Old links to a particular book still work. The thirteenth place accepts the visitor’s own book with or without WebGL.
 
-- `library.json`: `first`, `books` (each with a `hold` block for its cloth, cover description and faces) and `jurisprudence`, whose covers load from stanfordpress.org and whose entries link back there.
-- `books/<slug>/3d/`: the faces and first pages used when a book is held. `*-type.webp` is the lettering alone, which gives it the gilt.
-- `tools/library.html`, `assets/library.css`: the page. `tools/src/`: the 3D code. After editing it, run `tools/bundle.sh`, then `tools/build.py`.
+- `library.json` provides the catalogue, cover descriptions and edition details. The site hosts the three Movement Thinking texts. The first book links to “Freire at Six” in the Living Canon. The eight volumes of *A Naturalistic Jurisprudence* link to the Press. Their cloth bindings stand in if the Press covers cannot load.
+- `tools/library.html`, `assets/library.css` and `assets/shelf.js` control the shelf, listening walk, private notebook and book tools. The entrance illustration in `assets/first-shelf.webp` was created with AI. It imagines the room and child.
+- `tools/within-reach.json` selects one paragraph per movement. The build checks the section, movement and paragraph against the local editions. Recheck the passages and prompts after a book revision.
+- `assets/library-search.js` ranks the local paragraph indexes on the reader’s device. Typed questions stay there. Results link to their source paragraphs. There is no model endpoint or private manuscript in this feature.
+- The notebook uses `mtlib:` browser storage. A download includes saved passages, source links and saved notes. Clearing site data removes the notebook. Existing reading progress and the thirteenth book work across visits in the same browser.
+- `books/<slug>/3d/` holds the faces and first pages used when a book is held. `*-type.webp` supplies the gilt lettering. After editing the 3D code in `tools/src/`, run `tools/bundle.sh` before rebuilding.
+
+After running `python3 tools/build.py`, run `node tools/check_library_search.cjs` and `python3 tools/check_library.py` alongside the Blind First check. The latter uses Playwright with Chrome or an executable supplied through `--chromium`.
 
 The 3D code uses three.js (MIT license).
 
