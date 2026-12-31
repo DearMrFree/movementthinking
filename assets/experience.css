@@ -1,0 +1,52 @@
+/* A quiet room with one responsive light; the five movements are actions, not destinations. */
+.experience {background:light-dark(#faf6ed,#170b1b);color:light-dark(#260b29,#fff4e4);color-scheme:inherit}
+.experience-header {background:#260b29;color:#fff4e4;border-bottom:1px solid #704d64}
+.experience-room {display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,100px);min-height:min(740px,calc(100svh - 120px));padding-block:clamp(30px,5vw,80px)}
+.experience-panel {max-width:690px}
+.experience-orbit {isolation:isolate;position:relative;width:100%;aspect-ratio:1;max-width:550px;margin:auto;display:grid;place-items:center;--glow:#e9b872}
+.experience-orbit::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 19%,transparent),transparent 65%);z-index:-1}
+.orbit-ring{position:absolute;border:1px solid #a77b58;border-radius:50%;inset:9%;transform:rotate(-24deg);transition:transform .55s ease,inset .55s ease}
+.orbit-ring.r2{inset:19%;border-style:dashed;border-color:#a47b85;transform:rotate(23deg)}
+.orbit-ring.r3{inset:29%;border-color:var(--glow)}
+.orbit-light{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 32px 7px var(--glow);left:50%;top:9%;transform-origin:0 calc(clamp(100px,19vw,225px));transition:transform .7s}
+.orbit-centre{position:relative;z-index:1;display:grid;place-items:center;width:32%;aspect-ratio:1;border:1px solid var(--glow);border-radius:50%;color:#fff4e4;font:400 clamp(18px,3vw,39px) var(--cap);background:#24132a;box-shadow:0 0 65px color-mix(in srgb,var(--glow) 23%,transparent)}
+.experience[data-step="1"] .experience-orbit{--glow:#cbb0ec}
+.experience[data-step="2"] .experience-orbit{--glow:#f2a7ad}
+.experience[data-step="3"] .experience-orbit{--glow:#93d2b8}
+.experience[data-step="4"] .experience-orbit{--glow:#a9c9ff}
+.experience[data-step="1"] .orbit-light{transform:rotate(72deg)}
+.experience[data-step="2"] .orbit-light{transform:rotate(144deg)}
+.experience[data-step="3"] .orbit-light{transform:rotate(216deg)}
+.experience[data-step="4"] .orbit-light{transform:rotate(288deg)}
+.experience-steps{display:flex;flex-wrap:wrap;gap:8px 15px;list-style:none;padding:0;margin:0 0 28px;font:400 15px var(--cap);color:light-dark(#5e4559,#d4c0ce)}
+.experience-steps li{border-top:2px solid #6c5369;padding-top:8px}
+.experience-steps [aria-current]{color:light-dark(#754417,#ffd9a0);border-color:light-dark(#754417,#ffd9a0);font-weight:bold}
+.experience-steps .passed{border-color:#e9b872}
+.experience h1{font-size:clamp(38px,5.2vw,74px);line-height:1.04;text-wrap:balance;outline-offset:7px;margin-bottom:14px}
+.experience #experience-stage p{font-size:clamp(21px,2.25vw,28px);line-height:1.35;margin-bottom:22px;color:light-dark(#4e364e,#eee2e8)}
+.experience button,.experience-exits a,.experience #experience-stage a{font:400 19px var(--cap);min-height:48px;cursor:pointer}
+.experience-choice{width:100%;padding:15px 18px;display:flex;align-items:center;gap:17px;text-align:left;border:1px solid light-dark(#927583,#a98d9c);background:light-dark(#fffaf2,#2c1b32);color:light-dark(#260b29,#fff4e4);border-radius:3px;transition:background .2s}
+.experience-choice:not(:last-child){margin-bottom:10px}
+.experience-choice .choice-number{min-width:28px;text-align:center;color:light-dark(#754417,#ffd9a0);font-size:17px}
+.experience-choice:hover,.experience-choice:focus-visible{background:light-dark(#f4e1c9,#4c304d);border-color:light-dark(#754417,#ffd9a0)}
+.experience-choice[aria-current=true]{background:light-dark(#f4e1c9,#4c304d);border-color:light-dark(#754417,#ffd9a0)}
+.experience-voice{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:22px}
+.experience-voice button,#experience-reset{background:none;color:light-dark(#754417,#ffd9a0);border:0;padding:4px 0;text-decoration:underline;text-underline-offset:5px;font-size:17px}
+.experience #experience-status{min-height:1.5em;font-size:17px;color:light-dark(#754417,#ffd9a0)}
+.experience #experience-privacy{margin-top:10px;color:light-dark(#624b61,#d9c9d6);font-size:17px}
+.experience #experience-privacy summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.experience #experience-privacy summary::before{content:"+";margin-right:8px}
+.experience #experience-privacy[open] summary::before{content:"−"}
+.experience #experience-privacy label{display:flex;align-items:center;gap:9px;min-height:44px}
+.experience #experience-privacy input{width:22px;height:22px;accent-color:#ffd9a0}
+.experience #experience-privacy p{max-width:55ch}
+.experience #experience-stage a{color:light-dark(#754417,#ffd9a0);display:inline-flex;align-items:center;margin:4px 20px 8px 0}
+.experience-exits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;padding-block:22px;border-top:1px solid #6c5369}
+.experience-exits a{color:light-dark(#754417,#ffd9a0);display:flex;align-items:center}
+.experience footer{background:#260b29;color:#fff4e4}
+.experience footer a{color:#ffd9a0}
+@media(max-width:760px){.experience-room{grid-template-columns:1fr;gap:20px;min-height:0}.experience-orbit{max-width:145px}.orbit-centre{width:46%;font-size:17px}.orbit-light{transform-origin:0 59px}.experience-steps{margin-bottom:20px}.experience-panel{max-width:none}.experience-steps{gap:6px 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.experience *{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.experience-choice,.orbit-ring,.orbit-centre{border-color:CanvasText}.experience-steps [aria-current]{border-color:Highlight}.orbit-light{background:Highlight}}
+
+.experience :focus-visible{outline-color:light-dark(#754417,#ffd9a0)}.experience-header :focus-visible,.experience footer :focus-visible{outline-color:#ffd9a0}

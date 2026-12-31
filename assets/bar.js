@@ -8,6 +8,9 @@
   var bar = document.createElement("nav"); bar.className = "mtbar"; bar.setAttribute("aria-label", "Movement Thinking library");
   function link(href, text) { var a = document.createElement("a"); a.href = href; a.textContent = text; return a; }
   bar.appendChild(link(base, "Movement Thinking"));
+  var living = "Begin a movement";
+  try { var saved = JSON.parse(sessionStorage.getItem("mtsite:experience:v1") || localStorage.getItem("mtsite:experience:v1") || "null"); if(saved && saved.step>0 && saved.step<=4) living="Continue your movement"; } catch(e) {}
+  bar.appendChild(link(base + "experience/", living));
   var dt = document.createElement("details"), sm = document.createElement("summary"), ls = document.createElement("div");
   sm.textContent = "Books"; ls.className = "mtl"; dt.append(sm, ls); bar.appendChild(dt);
   var same = link(base, ""); same.className = "mts"; same.hidden = true; same.style.display = "none"; bar.appendChild(same);

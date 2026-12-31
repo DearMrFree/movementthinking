@@ -29,7 +29,8 @@ document.documentElement.classList.add("js")</script>
   <div id="bricks" role="group" aria-label="Bricks in the wall. Some of them open. The arrow keys move between them."></div>
   <div class="say1"><h1>Freedom has arrived.</h1>
   <p class="sub1">Dr. Freedom Cheteni, creator of Movement Thinking</p></div>
-  <a class="enter" href="#name">Enter</a>
+  <div class="gate-actions"><a class="enter" href="experience/">Begin a movement</a>
+  <div class="gate-links"><a href="library/">My Father’s Library</a><a href="#name">Explore the grounds</a></div></div>
 </div></header>
 <main id="words" tabindex="-1">
   <section class="named w" id="name">
@@ -114,7 +115,7 @@ function notice(){if(noticed||performance.now()-t0<120)return;noticed=true;var s
 /* the gate: the visitor carries the light, and scrolling opens the passage */
 var gate=$("#gate"),hold=$(".hold"),top1=$("#top"),W=window.wall?wall($("#wall")):null,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,say=$(".say1"),ent=$(".enter");
 function pass(){var r=gate.getBoundingClientRect(),room=r.height-innerHeight,p=calm||room<20?0:Math.min(1,Math.max(0,-r.top/room)),o=Math.min(1,p*1.06);
-  if(W){W.open(o);hold.style.background=p>.8?"var(--bg)":"";$("#wall").style.visibility=p>=.93?"hidden":""}else hold.style.opacity=1-p;var f=Math.max(0,1-p*4.4);say.style.opacity=f;$("#bricks").style.visibility=p>.1?"hidden":"";ent.style.opacity=f;ent.style.visibility=f?"":"hidden";
+  if(W){W.open(o);hold.style.background=p>.8?"var(--bg)":"";$("#wall").style.visibility=p>=.93?"hidden":""}else hold.style.opacity=1-p;var f=Math.max(0,1-p*4.4);say.style.opacity=f;$("#bricks").style.visibility=p>.1?"hidden":"";ent.style.opacity=f;ent.style.visibility=f?"":"hidden";$(".gate-links").style.opacity=f;$(".gate-links").style.visibility=f?"":"hidden";
   if(W)say.style.transform="scale("+(1+p*.35)+")";top1.classList.toggle("lit",calm?r.bottom<60:p>.62||r.bottom<60);top1.style.opacity=!calm&&p>.12&&p<.62?0:1;top1.style.pointerEvents=!calm&&p>.12&&p<.62?"none":""}
 addEventListener("scroll",pass,{passive:true});addEventListener("resize",pass);pass();
 /* the menu shows where the reader is */

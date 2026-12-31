@@ -48,7 +48,7 @@ def movement(s, D):
     v = str(v).lower()
     return NAMES.index(v) if v in NAMES else None
 
-NAVS = [("#books", "Books"), ("#movements", "Five movements"), ("move/", "Make a move"), ("story/", "Story"), ("#find", "Search")]
+NAVS = [("#books", "Books"), ("#movements", "Five movements"), ("experience/", "Begin"), ("story/", "Story"), ("#find", "Search")]
 
 def nav(up, here=""):
     links = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t.replace("Five movements", "<i>Five movements</i><b>Movements</b>")}</a>' for h, t in NAVS)
@@ -58,7 +58,7 @@ def nav(up, here=""):
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-WAYS = [("manifesto/", "The manifesto"), NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First")]
+WAYS = [("manifesto/", "The manifesto"), NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("move/", "Make a move"), ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First")]
 
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
@@ -380,6 +380,7 @@ def main():
         m.update(edition=b["edition"], pdf=b["pdf"], epub=b["epub"], start=b["start"], note=b["edition_note"], withheld=list(b.get("withhold", {})))
     path = reading_path(lib)
     for name, title, desc in (
+        ("experience", "Begin | Movement Thinking", "Experience the five movements through one real act, with voice, choice and reflection."),
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
         ("manifesto", "We Are Moved Before We Act | Movement Thinking", "The Movement Thinking manifesto, by Dr. Freedom Cheteni: nine parts, five questions and ten principles, made to be heard as well as read."),
@@ -421,7 +422,7 @@ def main():
     (ROOT / "assets" / "places.json").write_text(js(places), encoding="utf8")
     (ROOT / "assets" / "manifesto.json").write_text(js(json.loads((ROOT / "tools" / "manifesto.json").read_text(encoding="utf8"))), encoding="utf8")
     (ROOT / "assets" / "new.json").write_text(js(json.loads((ROOT / "tools" / "new.json").read_text(encoding="utf8"))), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/", "manifesto/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/", "manifesto/", "experience/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     made = json.loads((ROOT / "tools" / "braille.json").read_text())

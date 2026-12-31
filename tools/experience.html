@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD}}
+<link rel="stylesheet" href="../assets/experience.css">
+<script defer src="../assets/experience.js"></script>
+</head>
+<body class="experience">
+<header class="experience-header">{{NAV}}</header>
+<main id="words" tabindex="-1">
+  <div class="experience-room w">
+    <div class="experience-orbit" aria-hidden="true">
+      <div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div>
+      <div class="orbit-light"></div>
+      <div class="orbit-centre"><span id="orbit-name">Soul</span></div>
+    </div>
+    <div class="experience-panel">
+      <ol class="experience-steps" aria-label="Five movements">
+        <li aria-current="step">Soul</li><li>Brain</li><li>Heart</li><li>Muscles</li><li>Nerves</li>
+      </ol>
+      <div id="experience-stage">
+        <h1>What moves you today?</h1>
+        <p>Choose where to begin. No reading required.</p>
+        <noscript><p><a href="../move/">Make a move</a>, <a href="../library/">enter the library</a> or <a href="../listen/">explore by ear</a>.</p></noscript>
+      </div>
+      <div id="experience-controls" hidden>
+        <div class="experience-voice">
+          <button type="button" id="experience-hear">Hear this step</button>
+          <button type="button" id="experience-mic" hidden>Speak a choice</button>
+          <button type="button" id="experience-back" hidden>Back</button>
+        </div>
+        <p id="experience-status" role="status"></p>
+        <details id="experience-privacy">
+          <summary>Your journey &amp; privacy</summary>
+          <p>Your choices stay in this tab unless you choose to remember them on this device. No account, scores or public posts. Voice recognition, if enabled, may be processed by your browser’s speech service. Speak only choice numbers or commands.</p>
+          <label><input type="checkbox" id="experience-remember"> Remember my journey on this device</label>
+          <button type="button" id="experience-reset">Clear this journey</button>
+        </details>
+      </div>
+    </div>
+  </div>
+  <nav class="experience-exits w" aria-label="Explore freely">
+    <a href="../library/">My Father’s Library</a>
+    <a href="../move/">Write and sign a move</a>
+    <a href="../listen/">Explore by ear</a>
+    <a href="../manifesto/">The manifesto</a>
+  </nav>
+</main>
+{{FOOT}}
+</body>
+</html>

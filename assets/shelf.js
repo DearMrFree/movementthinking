@@ -68,7 +68,7 @@
   // Keep the shared listening, contrast and voice tools, with a local table of contents.
   $(".site .name").insertAdjacentHTML("afterbegin", '<svg aria-hidden="true"><use href="#folio"/></svg>');
   $(".site .links").replaceChildren(...[
-    ["The shelf","#list"], ["Reading desk","#desk"], ["Journey","#journey"], ["Ask the Library","#ask"]
+    ["Begin","../experience/"], ["The shelf","#list"], ["Reading desk","#desk"], ["Journey","#journey"], ["Ask the Library","#ask"]
   ].map(([t,h]) => link(t,h,"")));
   window.eyesIntro = "There are twelve books here. The thirteenth place is yours. You can explore the shelf, read one paragraph at a time at the reading desk, follow five passages, or ask a question across three books.";
   const inRoom = new URLSearchParams(location.search).has("room") ||
