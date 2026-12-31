@@ -58,7 +58,7 @@ def nav(up, here=""):
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), ("courts/", "Courts by ear"), NAVS[4], ("blind-first/", "Blind First")]
+WAYS = [NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First")]
 
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
@@ -415,10 +415,11 @@ def main():
         body = re.sub(r"<(script|template|style|footer|nav)\b.*?</\1>", "", (ROOT / d / "index.html").read_text(encoding="utf8"), flags=re.S)
         H = [(n, a, text(h)) for n, a, h in re.findall(r"<h([123])([^>]*)>(.*?)</h\1>", body, re.S) if text(h) and "aria-hidden" not in a]
         title = next((h for n, a, h in H if n == "1"), d.strip("/"))
+        if d == "courts/": continue  # quiet legal utility; Agent Free routes explicitly
         places.append({"to": d, "name": title, "heads": [[h, m[0] if (m := re.findall(r'\bid="([^"]+)"', a)) else ""] for n, a, h in H if n != "1"]})
     (ROOT / "assets" / "places.json").write_text(js(places), encoding="utf8")
     (ROOT / "assets" / "new.json").write_text(js(json.loads((ROOT / "tools" / "new.json").read_text(encoding="utf8"))), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "courts/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     made = json.loads((ROOT / "tools" / "braille.json").read_text())
