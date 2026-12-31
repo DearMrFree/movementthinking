@@ -122,7 +122,7 @@ def reading_desk(page):
     assert page.locator("#desk-braille").get_attribute("href").endswith("your-name-is-freedom.brf")
     page.click("#stops button:nth-child(2)")
     page.click("#desk-stop")
-    page.wait_for_function('document.querySelector("#desk-source").href.endsWith("the-book-of-being/#ch6-p3")')
+    page.wait_for_function('document.querySelector("#desk-source")?.href.endsWith("the-book-of-being/#ch6-p3")')
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
 
 

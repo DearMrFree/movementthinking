@@ -534,6 +534,7 @@ details.more .mm{position:absolute;right:0;top:calc(100% + 6px);background:var(-
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .jt{max-width:22em}.lined{background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px;line-height:32px;background-attachment:local;padding-top:0;padding-bottom:0}
 .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:18px}.jgrid button{min-height:44px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;cursor:pointer}.jgrid .ok{background:var(--accent-soft)}.jgrid .on{border:2px solid var(--accent)}
+#planPanel td a{display:inline-block;min-height:32px;padding-block:4px}
 </style>
 </head>
 <body>
@@ -1819,7 +1820,7 @@ function planSessions(){
   }
   const list = teachSecs(), per = Math.max(1, +RPL.per || 1); let i = 0, guard = 0;
   while (i < list.length && guard++ < 800){ if (days.includes(d.getDay())){ out.push({date: hYmd(d), secs: list.slice(i, i + per)}); i += per; } d.setDate(d.getDate() + 1); }
-  if (out.length) out[0].secs = ["foreword", "prologue"].map(id => SEC[id]).filter(Boolean).concat(out[0].secs);
+  if (out.length) out[0].secs = [...new Set(["foreword", "prologue"].map(id => SEC[id]).filter(Boolean).concat(out[0].secs))];
   return out;
 }
 const planMin = x => Math.max(1, Math.round(x.secs.reduce((a, s) => a + (s.words || 0), 0) / 230));
