@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Leave a page open · My Father’s Library</title>
+    <link rel="stylesheet" href="family.css" />
+    <script defer src="editions.js"></script>
+    <script defer src="family.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skip">Skip to the invitation</a>
+      <nav aria-label="Library">
+        <a href="../#mandela">My Father’s Library</a><a href="../#desk">Reading desk</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="mast">
+        <div>
+          <p class="kicker">The family shelf</p>
+          <h1>Leave a page open.</h1>
+          <p>Who would you leave this page open for?</p>
+        </div>
+        <figure>
+          <img
+            src="../../books/your-name-is-freedom/art/future.svg"
+            alt="A large hand cradles a smaller one."
+          />
+          <figcaption>Future · after Nelson Mandela</figcaption>
+        </figure>
+      </div>
+      <noscript
+        ><p>
+          Turn on JavaScript to make a family invitation, or
+          <a href="../../books/your-name-is-freedom/#ch12-p4">read Your Hands</a>.
+        </p></noscript
+      >
+      <div id="app" hidden>
+        <details id="shelf">
+          <summary>Your saved exchanges and family copies</summary>
+          <div id="saved"></div>
+          <label
+            >Open a downloaded family copy<input
+              type="file"
+              id="import"
+              accept=".html,text/html" /></label
+          ><a href="./">Start a new invitation</a>
+        </details>
+        <section id="provenance">
+          <h2>The page</h2>
+          <p id="ref"></p>
+          <blockquote id="quote"></blockquote>
+          <div class="actions">
+            <a id="source">Read in context</a><a id="brf" download>Braille edition</a
+            ><button id="large" aria-pressed="false">Large print</button>
+          </div>
+          <details id="picker">
+            <summary>Choose a passage</summary>
+            <label>Book<select id="book"></select></label
+            ><label>Section<select id="section"></select></label
+            ><label>Paragraph<select id="number"></select></label
+            ><button type="button" id="use">Use this passage</button>
+          </details>
+        </section>
+        <section id="thread" hidden>
+          <h2>The exchange</h2>
+          <div id="entries"></div>
+          <div class="actions">
+            <button id="copy">Make a text link</button
+            ><button id="export">Download family copy</button
+            ><button id="plain">Plain text for Braille displays</button
+            ><button id="print">Print a card</button><button id="keep">Keep on this device</button>
+          </div>
+          <div id="sharing" hidden>
+            <label
+              >Anyone with this link can read the words. Recordings and photos travel in the
+              downloaded family copy.<textarea id="url" rows="3" readonly></textarea></label
+            ><button id="clipboard">Copy link</button>
+          </div>
+        </section>
+        <section>
+          <form id="form">
+            <h2 id="formtitle">Leave an invitation</h2>
+            <div id="kindbox" hidden>
+              <label
+                >What are you adding?<select id="kind">
+                  <option>Answer</option>
+                  <option>What happened afterward</option>
+                  <option>Invitation for the next reader</option>
+                </select></label
+              >
+              <div id="replypicker"></div>
+              <div id="attached"></div>
+            </div>
+            <label
+              >Your name or initials<input
+                id="name"
+                required
+                maxlength="80"
+                autocomplete="off" /></label
+            ><label>For <small>(optional)</small><input id="recipient" maxlength="80" /></label
+            ><label id="words-label" for="words">Your question</label
+            ><textarea id="words" rows="4" required maxlength="5000"></textarea>
+            <details id="media">
+              <summary>Add a voice or a photograph</summary>
+              <p>
+                For a recording, enter its transcript in the words field above. You can correct it
+                before saving.
+              </p>
+              <div class="actions">
+                <button type="button" id="record" hidden>Record voice</button
+                ><button type="button" id="stop" hidden>Stop recording</button>
+              </div>
+              <audio id="preview" controls hidden></audio
+              ><label
+                >Or choose an audio file (up to 4 MB)<input
+                  type="file"
+                  id="audio"
+                  accept="audio/*" /></label
+              ><label
+                >Photograph (JPEG, PNG or WebP, up to 4 MB)<input
+                  type="file"
+                  id="photo"
+                  accept="image/jpeg,image/png,image/webp" /></label
+              ><label>Describe the photograph<input id="alt" maxlength="400" /></label>
+            </details>
+            <button type="submit" id="submit">Save invitation</button>
+            <p class="fine">
+              Saved on this device. You choose when to give someone a copy. A reply becomes a new
+              copy to send back.
+            </p>
+          </form>
+        </section>
+        <p><a href="../../wall/">Visit the public wall</a></p>
+      </div>
+      <p id="status" role="status"></p>
+      <section id="card" aria-label="Printable invitation" hidden></section>
+    </main>
+  </body>
+</html>

@@ -309,6 +309,7 @@ def main():
     bar, rows, sdir = [], [[] for _ in MOVES], ROOT / "assets" / "search"
     sdir.mkdir(parents=True, exist_ok=True)
     for old in sdir.glob("*.json"): old.unlink()
+    family_editions = {}
     cards, meta = "", []
     for b in lib["books"]:
         D = load(b); base = f'books/{b["slug"]}/'
@@ -323,6 +324,11 @@ def main():
         (sdir / f'{b["slug"]}.json').write_text(json.dumps(
             [[s["id"], name(s), [[p["n"], p["text"]] for p in s["paras"]]] for s in S if s.get("paras")],
             ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+        family_editions[b["slug"]] = {
+            "title": b["title"], "edition": b["edition"], "start": b["start"],
+            "withheld": list(b.get("withhold", {})),
+            "version": hashlib.sha256((sdir / (b["slug"] + ".json")).read_bytes()).hexdigest()[:16]
+        }
         words = sum(s.get("words", 0) for s in S)
         meta.append({"slug": b["slug"], "title": b["title"], "key": b["progress_key"],
                      "order": [[s["id"], s.get("label") or s["title"]] for s in S if s.get("kind") != "part"]})
@@ -340,6 +346,7 @@ def main():
           <p class="resume" hidden></p>
         </div>
       </article>'''
+    (ROOT / "library/open/editions.js").write_text("window.familyEditions = " + js(family_editions) + ";\n", encoding="utf8")
     panels = ""
     for i, (n, act, line) in enumerate(MOVES):
         k = n.lower()

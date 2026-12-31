@@ -39,6 +39,7 @@
     $("desk-position").textContent = "Paragraph " + n + (n === paragraph + 1 ? " of " + rows.length : " · passage " + (paragraph + 1) + " of " + rows.length);
     para.textContent = words.replace(/ +([.,!?])/g, "$1");
     $("desk-source").href = window.libraryPassageUrl({slug:book.slug, id, n});
+    $("desk-invite").href = "open/?" + new URLSearchParams({book:book.slug, section:id, p:String(n)});
     $("desk-braille").href = source + book.slug + ".brf";
     $("desk-prev").disabled = section === 0 && paragraph === 0;
     $("desk-next").disabled = section === sections.length - 1 && paragraph === rows.length - 1;

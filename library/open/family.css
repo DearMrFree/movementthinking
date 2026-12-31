@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf5eb, #191d21);
+  --ink: light-dark(#2c231d, #fff3df);
+  --gold: light-dark(#75501d, #eed39e);
+  --line: light-dark(#b7a788, #847867);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    1.14rem/1.55 Georgia,
+    serif;
+}
+header {
+  background: #182a26;
+  color: #fff1d5;
+}
+nav,
+main {
+  max-width: 62rem;
+  margin: auto;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+nav,
+.actions {
+  display: flex;
+  gap: 0.5rem 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav {
+  justify-content: space-between;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2rem;
+}
+nav a,
+.actions a,
+button,
+summary {
+  min-height: 44px;
+  align-content: center;
+}
+main {
+  padding-bottom: 5rem;
+}
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 4px double var(--line);
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0.5rem 0;
+}
+h1 {
+  font-size: clamp(2.7rem, 6vw, 5rem);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-weight: 400;
+  font-size: 2rem;
+}
+.kicker,
+.fine,
+small,
+figcaption,
+#ref {
+  font:
+    0.94rem/1.5 system-ui,
+    sans-serif;
+}
+.kicker {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+figure {
+  background: #f8efdd;
+  border: 5px double #ab874c;
+  padding: 1rem;
+  color: #35281b;
+  text-align: center;
+}
+figure img {
+  width: 100%;
+  max-width: 150px;
+  display: block;
+  margin: auto;
+}
+blockquote {
+  font-size: 1.45em;
+  border-left: 3px solid var(--line);
+  margin: 1rem 0;
+  padding-left: 1rem;
+}
+section,
+details {
+  margin: 1.25rem 0;
+}
+section {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.2rem;
+}
+summary,
+button {
+  cursor: pointer;
+}
+label {
+  display: block;
+  font: 1rem/1.5 system-ui;
+  margin: 1rem 0 0.4rem;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font: inherit;
+}
+button {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  color: inherit;
+  background: transparent;
+  font: 1rem system-ui;
+}
+#submit {
+  background: #203c34;
+  color: #fff3d5;
+  margin-top: 1rem;
+}
+.entry {
+  border-inline-start: 2px solid var(--line);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+}
+.entry p,
+#quote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.entry img,
+audio {
+  max-width: 100%;
+  max-height: 22rem;
+}
+#status {
+  font: 1rem system-ui;
+}
+.large blockquote,
+.large .entry p,
+.large textarea {
+  font-size: 1.75rem;
+}
+.skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(100%);
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+#card img {
+  max-width: 64mm;
+}
+#card p {
+  overflow-wrap: anywhere;
+}
+#saved button {
+  margin: 4px;
+}
+#card .address {
+  font: 9pt monospace;
+}
+.entry button {
+  margin: 0.3rem;
+}
+@media (max-width: 550px) {
+  .mast {
+    gap: 1rem;
+    align-items: start;
+  }
+  .mast figure {
+    max-width: 7.5rem;
+    padding: 0.4rem;
+  }
+  figcaption {
+    font-size: 0.75rem;
+  }
+}
+@media print {
+  header,
+  main > :not(#card) {
+    display: none !important;
+  }
+  main {
+    padding: 0.5cm;
+  }
+  #card[hidden],
+  #card {
+    display: block !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  #card {
+    border: 2pt double #735b35;
+    padding: 1cm;
+  }
+  #card img {
+    break-inside: avoid;
+  }
+}
