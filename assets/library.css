@@ -370,3 +370,9 @@ body:has(dialog[open]){overflow:hidden}
  .lib a.primary,.lib a.secondary{color:LinkText}
  .lib :focus-visible{outline:3px solid Highlight}
 }
+
+#room .vr-room{top:24px;left:var(--pad);z-index:6}
+.vr-room button{background:#191620}
+[data-vr-status]{display:block;font:var(--small);max-width:40ch}
+[data-vr-status]:not(:empty){padding:8px;background:#161720;color:#fff}
+@media(max-width:680px){#welcome .actions:has([data-vr]:not([hidden])){flex-wrap:wrap}}

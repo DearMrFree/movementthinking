@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../assets/library.css">
 <script defer src="../assets/library-search.js"></script>
 <script defer src="../assets/shelf.js"></script>
+<script defer src="../assets/vr-court.js"></script>
 <script defer src="../assets/reading-desk.js"></script>
 </head>
 <body class="lib">
@@ -27,10 +28,12 @@
     <div class="actions">
       <a href="#desk" class="primary">Take a seat <svg aria-hidden="true"><use href="#turn"/></svg></a>
       <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
-    </div>
+      <button class="secondary" type="button" data-vr hidden>Enter VR</button>
+    </div><span data-vr-status role="status"></span>
   </div>
 </section>
 <section id="room" hidden aria-label="The library">
+  <div class="vr-room" hidden><button type="button" class="secondary" data-vr hidden>Enter VR</button><span data-vr-status role="status"></span></div>
   <canvas id="hall" aria-hidden="true"></canvas>
   <a class="exit-room" href="./#list">Return to the shelf</a>
   <div id="open1"><h1>My Father’s Library</h1><p>Paulo Freire was the first. I was six.</p></div>

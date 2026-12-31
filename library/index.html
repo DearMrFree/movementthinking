@@ -14,9 +14,10 @@
 <link rel="icon" href="../assets/icon.svg?v=16a34d83" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=69ef68a0">
 <script src="../assets/site.js?v=6f75584f"></script>
-<link rel="stylesheet" href="../assets/library.css?v=1af36bfb">
+<link rel="stylesheet" href="../assets/library.css?v=dca2b8d8">
 <script defer src="../assets/library-search.js?v=d459e721"></script>
 <script defer src="../assets/shelf.js?v=46fd1f0f"></script>
+<script defer src="../assets/vr-court.js?v=39e758d1"></script>
 <script defer src="../assets/reading-desk.js?v=b5bf6f70"></script>
 </head>
 <body class="lib">
@@ -39,10 +40,12 @@
     <div class="actions">
       <a href="#desk" class="primary">Take a seat <svg aria-hidden="true"><use href="#turn"/></svg></a>
       <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
-    </div>
+      <button class="secondary" type="button" data-vr hidden>Enter VR</button>
+    </div><span data-vr-status role="status"></span>
   </div>
 </section>
 <section id="room" hidden aria-label="The library">
+  <div class="vr-room" hidden><button type="button" class="secondary" data-vr hidden>Enter VR</button><span data-vr-status role="status"></span></div>
   <canvas id="hall" aria-hidden="true"></canvas>
   <a class="exit-room" href="./#list">Return to the shelf</a>
   <div id="open1"><h1>My Father’s Library</h1><p>Paulo Freire was the first. I was six.</p></div>
