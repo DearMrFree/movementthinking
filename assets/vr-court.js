@@ -74,12 +74,14 @@
       ctx.fillStyle="#f0ca86";ctx.font="34px sans-serif";ctx.fillText(stop.movement+"   ·   "+stop.title,64,84);
       ctx.fillStyle="#fff6e4";ctx.font="46px Georgia, serif";lines.forEach((line,i)=>ctx.fillText(line,64,180+i*65));
       ctx.font="29px sans-serif";ctx.fillStyle="#e8d9bd";
-      ctx.fillText((at+1)+" / "+pages.length+"     ·     "+(at===pages.length-1?"Select to return to the library":"Select for next page")+"     ·     Headset menu to exit",64,738);
+      ctx.fillText("Page "+(at+1)+" of "+pages.length+"   ·   "+(at===pages.length-1?"Select to return to the library":"Select for next page"),64,716);
+      ctx.font="25px sans-serif";ctx.fillText("Grip, if supported: previous page   ·   Headset menu: exit",64,754);
     }
     paint();texture(1,"page",sheet);
     const pose=gl.getUniformLocation(program,"pose"), projection=gl.getUniformLocation(program,"projection");
     return {
       next(){if(at===pages.length-1)return false;at++;paint();gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,sheet);return true;},
+      previous(){if(at===0)return;at--;paint();gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,sheet);},
       draw(view,viewport){gl.viewport(viewport.x,viewport.y,viewport.width,viewport.height);
         gl.uniformMatrix4fv(pose,false,view.transform.matrix);gl.uniformMatrix4fv(projection,false,view.projectionMatrix);
         gl.drawArrays(gl.TRIANGLES,0,3);}
@@ -118,6 +120,7 @@
       const layer=new XRWebGLLayer(session,gl,{alpha:false,antialias:false,depth:false});
       session.updateRenderState({baseLayer:layer});status("");
       session.addEventListener("select",()=>{if(!renderer.next())session.end().catch(()=>{});});
+      session.addEventListener("squeeze",()=>renderer.previous());
       function frameLoop(time,frame){
         session.requestAnimationFrame(frameLoop);
         const pose=frame.getViewerPose(space);

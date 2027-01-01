@@ -10,6 +10,8 @@
 <script defer src="../assets/reading-desk.js"></script>
 <link rel="stylesheet" href="../assets/research-table.css">
 <script defer src="../assets/research-walk-data.js"></script>
+<link rel="stylesheet" href="../assets/visual-guide.css">
+<script defer src="../assets/visual-guide.js"></script>
 <script defer src="../assets/research-table.js"></script>
 </head>
 <body class="lib">
@@ -33,7 +35,7 @@
       <a href="#desk" class="primary">Take a seat <svg aria-hidden="true"><use href="#turn"/></svg></a>
       <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
       <button class="secondary" type="button" data-vr hidden>Enter VR</button>
-    </div><a class="rt-entry" href="#research-table">Take a research walk <svg aria-hidden="true"><use href="#turn"/></svg></a><span data-vr-status role="status"></span>
+    </div><div class="hero-paths"><a class="rt-entry visual-entry" href="#visual-library">Explore visually <svg aria-hidden="true"><use href="#turn"/></svg></a><a class="rt-entry" href="#research-table">Take a research walk <svg aria-hidden="true"><use href="#turn"/></svg></a></div><span data-vr-status role="status"></span>
   </div>
 </section>
 <section id="room" hidden aria-label="The library">
@@ -80,6 +82,17 @@
   </div>
 </section>
 <section id="mandela" aria-labelledby="mandela-title"><div class="w"><div class="gallery-head"><div class="eyebrow">The gallery wall</div><h2 id="mandela-title">The Struggle Series</h2><p>Five drawings after Nelson Mandela, redrawn for <cite>Your Name Is Freedom</cite>. Follow the hands from a raised fist to a child’s open palm. Each frame opens its part of the book.</p></div><div class="gallery-works"><figure data-ratio="0.493016"><a href="../books/your-name-is-freedom/#part1" aria-label="Struggle, open part 1 of Your Name Is Freedom"><span class="gallery-mat"><img loading="lazy" width="600" height="1217" src="../books/your-name-is-freedom/art/struggle.svg" alt="One forearm rises into a tightly closed fist."></span></a><figcaption>Struggle</figcaption><p>One forearm rises into a tightly closed fist.</p></figure><figure data-ratio="0.896861"><a href="../books/your-name-is-freedom/#part2" aria-label="Imprisonment, open part 2 of Your Name Is Freedom"><span class="gallery-mat"><img loading="lazy" width="600" height="669" src="../books/your-name-is-freedom/art/imprisonment.svg" alt="Two hands hang down, their wrists joined by a short chain."></span></a><figcaption>Imprisonment</figcaption><p>Two hands hang down, their wrists joined by a short chain.</p></figure><figure data-ratio="1.435407"><a href="../books/your-name-is-freedom/#part3" aria-label="Freedom, open part 3 of Your Name Is Freedom"><span class="gallery-mat"><img loading="lazy" width="600" height="418" src="../books/your-name-is-freedom/art/freedom.svg" alt="Two raised fists pull apart. Broken links hang from their wrist cuffs."></span></a><figcaption>Freedom</figcaption><p>Two raised fists pull apart. Broken links hang from their wrist cuffs.</p></figure><figure data-ratio="1.411765"><a href="../books/your-name-is-freedom/#part4" aria-label="Unity, open part 4 of Your Name Is Freedom"><span class="gallery-mat"><img loading="lazy" width="600" height="425" src="../books/your-name-is-freedom/art/unity.svg" alt="Two hands clasp, the forearms entering from opposite sides."></span></a><figcaption>Unity</figcaption><p>Two hands clasp, the forearms entering from opposite sides.</p></figure><figure data-ratio="1.515152"><a href="../books/your-name-is-freedom/#part5" aria-label="Future, open part 5 of Your Name Is Freedom"><span class="gallery-mat"><img loading="lazy" width="600" height="396" src="../books/your-name-is-freedom/art/future.svg" alt="A large hand cradles a smaller outstretched hand."></span></a><figcaption>Future</figcaption><p>A large hand cradles a smaller outstretched hand.</p><a class="family-link" href="open/">Leave this page open for someone</a></figure></div></div></section>
+<section id="visual-library" aria-labelledby="visual-title"><div class="w">
+  <div class="visual-intro"><div><p class="eyebrow">The visual library</p><h2 id="visual-title" tabindex="-1">A library you can see.</h2></div>
+    <p>Explore art, visual guides and human stories at your pace. Every door below works without sound.</p></div>
+  <div class="visual-doors">
+    <article class="visual-door"><figure class="visual-art"><img loading="lazy" src="../books/your-name-is-freedom/art/freedom.svg" alt="Two hands break free from chains."></figure><div class="visual-copy"><h3>Look closely</h3><p>Enter the five artworks, frame by frame.</p><a id="visual-gallery" href="#mandela">Open the gallery <svg aria-hidden="true"><use href="#turn"/></svg></a></div></article>
+    <article class="visual-door"><figure><img loading="lazy" src="../assets/first-shelf.webp" width="2098" height="749" alt="A child reaches for a book."></figure><div class="visual-copy"><h3>Make a movement</h3><p>Five visual passages, five questions, one next move.</p><a id="visual-journey" href="#journey">Start the visual walk <svg aria-hidden="true"><use href="#turn"/></svg></a></div></article>
+    <article class="visual-door"><figure><img loading="lazy" src="../assets/listening-at-the-table.webp" width="1122" height="1402" alt="Two people sharing ideas across a table."></figure><div class="visual-copy"><h3>Compare perspectives</h3><p>See two sources side by side, then choose a question.</p><a id="visual-research" href="#research-table">Open the visual Research Table <svg aria-hidden="true"><use href="#turn"/></svg></a></div></article>
+    <article class="visual-door"><figure class="visual-art"><img loading="lazy" src="../books/your-name-is-freedom/art/future.svg" alt="A large hand holding a smaller hand."></figure><div class="visual-copy"><h3>Sign or write</h3><p>Leave a question, a photograph or a signed video for someone.</p><a href="open/">Visit the family shelf <svg aria-hidden="true"><use href="#turn"/></svg></a></div></article>
+  </div>
+  <div class="visual-links"><a href="#desk">Large readable passages</a><a href="?room">Explore the desktop 3D room</a><a href="../experience/">Make your own movement</a></div>
+</div></section>
 <section id="walks" aria-labelledby="walks-title"><div class="w">
   <div class="walk-intro"><div><span class="eyebrow">Curator’s walks</span><h2 id="walks-title">Leave a book open.</h2></div>
   <p>If someone you loved walked in tomorrow, which page would you leave for them? Choose a question and follow it from one book into another.</p></div>
@@ -122,6 +135,7 @@
       <p class="sr" id="desk-spoken" role="status"></p>
       <div class="desk-controls" hidden>
         <button type="button" id="desk-prev">Previous<span class="sr"> paragraph</span></button>
+        <button type="button" id="desk-view" hidden>Visual focus</button>
         <button type="button" id="desk-hear"><svg aria-hidden="true"><use href="#phones"/></svg>Listen<span class="sr"> to paragraph</span></button>
         <button type="button" id="desk-next">Next<span class="sr"> paragraph</span><svg aria-hidden="true"><use href="#turn"/></svg></button>
       </div>
@@ -138,6 +152,7 @@
       <h2 id="path-title" tabindex="-1">Within reach</h2>
       <p>Follow a child’s hand from his father’s shelf to the book you would pass on.</p>
       <div class="enhanced" id="stops" role="group" aria-label="Choose a movement"></div>
+      <button id="view-all" type="button" class="under" hidden>View all five</button>
       <button id="hear-all" class="under enhanced"><svg aria-hidden="true"><use href="#phones"/></svg>Listen to all five</button>
     </div>
     <article id="reading">

@@ -142,3 +142,23 @@ and concise evidence-aware summaries, check the family passage anchor against
 the existing editions, and run `python tools/build.py`. Run
 `python tools/check_research_table.py --chromium /path/to/chromium --axe /path/to/axe.min.js`
 alongside the existing library, family, and experience checks.
+
+### Visual library
+
+The library has a silent, image-led entrance and self-paced gallery, movement
+and Research Table guides. Each source is linked, the current passage can be
+enlarged at the reading desk, and the original listening and text routes
+remain available. No audio or camera starts with a visual guide. The seated
+WebXR reading pages include visible navigation and progress.
+
+Family invitations can carry a short signed or visual video, with a written
+description or translation and optional timed WebVTT captions. Recording
+requests the camera only. As with other media, a downloaded family page is
+a private local copy; a text-only link excludes the video and caption file.
+No sign-language translation is generated. Readers provide their own captions.
+
+Run `python tools/check_visual_library.py --chromium /path/to/chromium
+--axe /path/to/axe.min.js --video /path/to/synthetic-silent.webm`. The test
+uses a simulated camera and synthetic caption file, not a real person's
+recording. This supplements rather than replaces usability testing with
+Deaf and hard-of-hearing readers, signers, and physical VR devices.

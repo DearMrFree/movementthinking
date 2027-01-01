@@ -59,8 +59,15 @@
     (validString(value, Math.ceil((maxFile * 4) / 3) + 120) &&
       (type === "audio"
         ? /^data:audio\/(?:mpeg|mp3|mp4|aac|wav|x-wav|ogg|webm)(?:;codecs=[\w.,-]+)?;base64,[a-zA-Z0-9+/=]+$/i
-        : /^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/i
+        : type === "video"
+          ? /^data:video\/(?:mp4|webm)(?:;codecs=[\w.,-]+)?;base64,[a-zA-Z0-9+/=]+$/i
+          : /^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/i
       ).test(value));
+  // An optional timed text track is stored as text, never executable markup or a URL.
+  const validCaptions = value => typeof value === "string" && value.length <= 64000 &&
+    /^\uFEFF?WEBVTT(?:[ \t][^\r\n]*)?\r?\n/.test(value) &&
+    /\d{2}:\d{2}\.\d{3}\s+-->\s+(?:\d{2}:)?\d{2}:\d{2}\.\d{3}/.test(value) &&
+    !/(?:^|\n)\s*(?:STYLE|REGION)\s*(?:\r?\n|$)/.test(value);
   function check(d) {
     if (
       d?.format !== "family-page-1" ||
@@ -88,6 +95,8 @@
         !validString(e.alt, 400) ||
         !validMedia(e.audio, "audio") ||
         !validMedia(e.photo, "photo") ||
+        !validMedia(e.video, "video") ||
+        (e.captions != null && (!e.video || !validCaptions(e.captions))) ||
         (e.photo && !e.alt.trim())
       )
         throw Error("This family copy contains an invalid entry.");
@@ -296,6 +305,30 @@
         el("blockquote", e.page.text),
         link(citation(e.page), new URL(source(e.page), base).href),
       );
+    if (e.video) {
+      const v = el("video");
+      v.controls = true;
+      v.preload = "metadata";
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("aria-label", "Signed or visual message from " + e.name);
+      v.src = e.video;
+      if (e.captions) {
+        const track = el("track");
+        track.kind = "captions";
+        track.label = "Captions";
+        track.default = true;
+        track.src = "data:text/vtt;charset=utf-8," + encodeURIComponent(e.captions);
+        v.append(track);
+      }
+      box.append(el("h4", "Signed or visual message"), v);
+      if (e.captions) {
+        const transcript = el("details");
+        transcript.append(el("summary", "Read timed captions as text"), el("pre", e.captions));
+        box.append(transcript);
+      }
+    }
     if (e.audio) {
       const a = el("audio");
       a.controls = true;
@@ -394,6 +427,8 @@
       e.words,
       e.page ? citation(e.page) + "\n" + e.page.text : "",
       e.alt ? "Photograph: " + e.alt : "",
+      e.video ? "Visual message attached in the family copy." : "",
+      e.captions ? "Timed captions:\n" + e.captions : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -413,7 +448,7 @@
     );
     const json = JSON.stringify(doc).replace(/</g, "\\u003c");
     download(
-      '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A page left open</title><style>body{max-width:48rem;margin:2rem auto;padding:1rem;font:1.25rem/1.55 Georgia,serif;color:#292219;background:#faf5eb}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}img,audio{max-width:100%}article{border-top:1px solid;padding:1rem 0}</style>' +
+      '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A page left open</title><style>body{max-width:48rem;margin:2rem auto;padding:1rem;font:1.25rem/1.55 Georgia,serif;color:#292219;background:#faf5eb}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}img,audio,video{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}article{border-top:1px solid;padding:1rem 0}</style>' +
         main.outerHTML +
         '<script type="application/json" id="family-data">' +
         json +
@@ -460,7 +495,7 @@
         : "Device storage is unavailable. Download your family copy.",
     );
   async function makeLink() {
-    const snapshot = { ...doc, items: doc.items.map(({ audio, photo, ...entry }) => entry) };
+    const snapshot = { ...doc, items: doc.items.map(({ audio, photo, video, captions, ...entry }) => entry) };
     const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
     const compress = typeof CompressionStream !== "undefined";
     const packed = compress
@@ -585,15 +620,106 @@
     extra = null;
     $("attached").replaceChildren();
     recorded = null;
+    clearVideo();
     $("preview").removeAttribute("src");
     $("preview").hidden = true;
     $("media").open = false;
     $("alt").required = false;
     $("kind").onchange();
   }
+  let videoRecord = null, videoStream = null, videoFile = null, videoURL = null;
+  let videoPending = false, videoTimer = null, videoGeneration = 0;
+  const videoStatus = text => $("video-status").textContent = text;
+  const videoPreview = $("video-preview");
+  const videoCapable = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  $("video-record").hidden = !videoCapable;
+  function stopCamera() {
+    videoStream?.getTracks().forEach(t=>t.stop());
+    videoStream = null;
+    clearInterval(videoTimer);
+    videoTimer = null;
+  }
+  function clearVideo() {
+    videoGeneration++;
+    if(videoRecord?.state==="recording")videoRecord.stop();
+    videoRecord=null;videoPending=false;stopCamera();
+    videoPreview.pause();videoPreview.srcObject=null;
+    videoPreview.removeAttribute("src");videoPreview.load();videoPreview.hidden=true;
+    if(videoURL)URL.revokeObjectURL(videoURL);
+    videoURL=null;videoFile=null;
+    $("video-file").value="";$("video-captions").value="";
+    $("video-record").disabled=false;$("video-stop").hidden=true;$("video-clear").hidden=true;
+    videoStatus("");
+  }
+  function setVideo(file) {
+    if (!file || !/^video\/(mp4|webm)(?:;|$)/i.test(file.type) || file.size>maxFile) {
+      clearVideo();videoStatus("Choose a short MP4 or WebM video of at most 4 MB.");return;
+    }
+    if(videoURL)URL.revokeObjectURL(videoURL);
+    videoFile=file;videoURL=URL.createObjectURL(file);
+    videoPreview.srcObject=null;videoPreview.src=videoURL;videoPreview.controls=true;
+    videoPreview.hidden=false;$("video-clear").hidden=false;
+    videoStatus("Video ready. It starts muted. Review your message and add its text description before saving.");
+  }
+  $("video-clear").onclick=clearVideo;
+  $("video-file").onchange=()=>{
+    const file=$("video-file").files[0];if(!file)return;
+    if(videoPending||videoRecord){ $("video-file").value="";videoStatus("Finish or stop recording first.");return; }
+    $("video-captions").value="";
+    setVideo(file);
+  };
+  $("video-record").onclick=async()=>{
+    if(videoPending||videoRecord||$("record").disabled)return;
+    clearVideo();const gen=videoGeneration;
+    videoPending=true;$("video-record").disabled=true;$("video-stop").hidden=false;
+    $("video-stop").textContent="Cancel camera request";
+    videoStatus("Waiting for camera permission. No microphone request.");
+    try {
+      const camera=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480}},audio:false});
+      if(gen!==videoGeneration){camera.getTracks().forEach(t=>t.stop());return;}
+      videoStream=camera;videoPending=false;
+      videoPreview.srcObject=camera;videoPreview.controls=false;videoPreview.hidden=false;
+      videoPreview.play().catch(()=>{});
+      const chunks=[];let bytes=0,over=false;
+      const recorder=new MediaRecorder(camera,{videoBitsPerSecond:700000});
+      videoRecord=recorder;
+      recorder.ondataavailable=e=>{
+        bytes+=e.data.size;
+        if(bytes>maxFile){over=true;if(recorder.state==="recording")recorder.stop();}
+        else chunks.push(e.data);
+      };
+      recorder.onstop=()=>{
+        if(gen!==videoGeneration)return;
+        stopCamera();videoRecord=null;videoPreview.srcObject=null;videoPreview.controls=true;
+        $("video-record").disabled=false;$("video-stop").hidden=true;
+        if(over){clearVideo();videoStatus("Recording exceeded 4 MB. Try a shorter message.");return;}
+        const type=recorder.mimeType.split(";")[0];
+        setVideo(new Blob(chunks,{type}));
+      };
+      recorder.onerror=()=>{if(gen===videoGeneration){clearVideo();videoStatus("Recording unavailable. Choose a video file instead.");}};
+      recorder.start(250);
+      $("video-stop").textContent="Stop video recording";
+      const started=Date.now();
+      videoStatus("Recording · 0 seconds · camera only");
+      videoTimer=setInterval(()=>{
+        const seconds=Math.floor((Date.now()-started)/1000);
+        videoStatus("Recording · "+seconds+" seconds · camera only");
+        if(seconds>=30&&recorder.state==="recording")recorder.stop();
+      },500);
+    }catch {
+      if(gen!==videoGeneration)return;
+      clearVideo();videoStatus("Camera unavailable. You can choose a video file or write instead.");
+    }
+  };
+  $("video-stop").onclick=()=>{
+    if(videoPending){clearVideo();videoStatus("Camera request canceled.");return;}
+    if(videoRecord?.state==="recording"){videoRecord.stop();videoStatus("Finishing your video…");}
+  };
+  addEventListener("pagehide",()=>{clearVideo();});
   const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   $("record").hidden = !canRecord;
   $("record").onclick = async () => {
+    if(videoPending||videoRecord){videoStatus("Finish the video recording first.");return;}
     $("record").disabled = true;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -647,12 +773,13 @@
   $("form").onsubmit = async (ev) => {
     ev.preventDefault();
     if (saving || rec?.state === "recording") return;
+    if(videoPending||videoRecord){videoStatus("Finish the video recording before saving.");return;}
     saving = true;
     $("submit").disabled = true;
     try {
       const audio = recorded || $("audio").files[0],
         photo = $("photo").files[0];
-      if ([audio, photo].some((f) => f && f.size > maxFile))
+      if ([audio, photo, videoFile].some((f) => f && f.size > maxFile))
         throw Error("Each attachment must be at most 4 MB.");
       const e = {
         id: uid(),
@@ -666,6 +793,14 @@
       if (extra) e.page = extra;
       if (audio) e.audio = await fileData(audio);
       if (photo) e.photo = await fileData(photo);
+      if (videoFile) e.video = await fileData(videoFile);
+      const captions=$("video-captions").files[0];
+      if(captions){
+        if(!videoFile)throw Error("Attach a video before adding timed captions.");
+        if(captions.size>64000)throw Error("Timed captions must be at most 64 KB.");
+        e.captions=await captions.text();
+        if(!validCaptions(e.captions))throw Error("Choose a WebVTT caption file with timed cues, without STYLE or REGION blocks.");
+      }
       const next = check({
         format: "family-page-1",
         id: uid(),

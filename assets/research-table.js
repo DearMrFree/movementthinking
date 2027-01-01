@@ -73,6 +73,39 @@
        go:"Carry the selected question to the family shelf",to:inviteURL(w,selection.get(w.id)||0)}
     ]);
   }
+  // A separate silent path with the same source evidence and family handoff.
+  const visualCard = src => ({label:src.kind,title:src.title,credit:src.credit,text:src.focus,limit:src.limit,href:src.url});
+  function viewWalk(w) {
+    show(w.id);
+    const cards=w.sources.map(visualCard);
+    const final=n=>({title:"Your next move",stage:"Muscles · Nerves",text:w.choices[n].action,
+      prompt:w.choices[n].question,
+      actions:[{label:"Carry this question to the family shelf",href:inviteURL(w,n),detail:"Sign, write or attach a picture. Review before sharing."}]});
+    const steps=[
+      {title:w.title,stage:"Soul",text:w.intro,image:{src:"../assets/listening-at-the-table.webp",alt:"Two people meeting over an open book.",caption:"The Research Table"}},
+      {title:"Meet the book",stage:"Brain · Source 1",cards:[cards[0]]},
+      {title:"Meet the research",stage:"Brain · Source 2",cards:[cards[1]]},
+      {title:"Compare the evidence",stage:"Brain",text:w.compare,cards:cards.map(c=>({...c,text:""}))},
+      {title:"Choose a question",stage:"Heart",requireChoice:true,actions:w.choices.map((c,n)=>({
+        label:c.question,detail:c.action,run:()=>{select(w.id,n);steps[5]=final(n);window.MTVisual.go(5);}
+      }))},
+      final(selection.get(w.id)||0)
+    ];
+    window.MTVisual.open({title:"Visual Research Table",steps});
+  }
+  function startVisual() {
+    window.MTVisual.open({title:"Visual Research Table",steps:[{
+      title:"Choose a human question",stage:"Soul",
+      text:"Explore a book and a published article. No sound, no timer. Choose your own pace.",
+      image:{src:"../assets/listening-at-the-table.webp",alt:"A meeting across a table in the reading court.",caption:"The Research Table"},
+      requireChoice:true,actions:[...walks.values()].map(w=>({label:w.title,detail:w.subject,run:()=>viewWalk(w)}))
+    }]});
+  }
+  if(window.MTVisual){
+    const visual=root.querySelector("#research-view");visual.hidden=false;visual.addEventListener("click",startVisual);
+    window.MTResearchVisual={start:startVisual,open:id=>walks.has(id)&&viewWalk(walks.get(id))};
+    for(const [id,p] of panels){const b=p.querySelector("[data-view-walk]");b.hidden=false;b.addEventListener("click",()=>viewWalk(walks.get(id)));}
+  }
   const startListening = root.querySelector("#research-listen");
   startListening.hidden = false;
   startListening.addEventListener("click",()=>listen([{

@@ -17,10 +17,10 @@ def render():
     family = ROOT / "library/open/index.html"
     family_html = family.read_text(encoding="utf8")
     for href, path in [("../../assets/research-walk-data.js", ROOT / "assets/research-walk-data.js"),
-                       ("family.js", ROOT / "library/open/family.js")]:
+                       ("family.js", ROOT / "library/open/family.js"), ("family.css", ROOT / "library/open/family.css")]:
         version = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
-        family_html = re.sub(r'src="' + re.escape(href) + r'(?:\?v=[0-9a-f]+)?"',
-                             'src="' + href + '?v=' + version + '"', family_html)
+        family_html = re.sub(r'(src|href)="' + re.escape(href) + r'(?:\?v=[0-9a-f]+)?"',
+                             lambda m: m[1] + '="' + href + '?v=' + version + '"', family_html)
     family.write_text(family_html, encoding="utf8")
     tabs = []
     panels = []
@@ -43,7 +43,7 @@ def render():
             choices.append(f'<label class="rt-question"><input type="radio" name="research-{e(id)}" value="{i}" disabled {"checked" if i == 0 else ""}><span><strong>{e(c["question"])}</strong><small>{e(c["action"])}</small></span></label>')
         invite = "open/?" + urlencode({**walk["passage"],"walk":id,"choice":0})
         panels.append(f'''<section class="rt-panel" data-research-panel="{e(id)}" id="research-{e(id)}" aria-labelledby="rt-title-{e(id)}">
-          <div class="rt-panel-head"><div><h3 id="rt-title-{e(id)}" tabindex="-1">{e(walk["title"])}</h3><p>{e(walk["intro"])}</p></div><button class="primary" type="button" data-hear-walk hidden>Hear the whole walk <svg aria-hidden="true"><use href="#turn"/></svg></button></div>
+          <div class="rt-panel-head"><div><h3 id="rt-title-{e(id)}" tabindex="-1">{e(walk["title"])}</h3><p>{e(walk["intro"])}</p></div><div class="rt-guide-buttons"><button class="primary rt-visual-action" type="button" data-view-walk hidden>View the walk</button><button class="primary" type="button" data-hear-walk hidden>Hear the whole walk <svg aria-hidden="true"><use href="#turn"/></svg></button></div></div>
           <div class="rt-sources">{''.join(sources)}</div>
           <div class="rt-compare"><h4>Bring the sources together</h4><p>{e(walk["compare"])}</p><button type="button" data-hear-compare hidden>Hear the comparison</button></div>
           <noscript><p>Read the questions below. The family shelf opens the first question; enable JavaScript to choose another and make an invitation.</p></noscript><div class="rt-reflect"><fieldset><legend>Choose the question you will carry</legend>{''.join(choices)}</fieldset>
@@ -57,7 +57,7 @@ def render():
         <div><p class="eyebrow">The Research Table</p><h2 id="research-title" tabindex="-1">Two sources.<br><em>One human question.</em></h2>
         <p>Choose a question, listen to a book and a published article, compare the evidence, and leave a page open for someone you love.</p>
         <p class="rt-fine">The spoken and written guides are editorial summaries, not audiobook excerpts. Every source opens at its public publication.</p>
-        <button class="primary" id="research-listen" type="button" hidden>Begin by listening <svg aria-hidden="true"><use href="#turn"/></svg></button></div></div>
+        <div class="rt-mode-actions"><button class="primary rt-visual-action" id="research-view" type="button" hidden>Begin visually <svg aria-hidden="true"><use href="#turn"/></svg></button><button class="primary" id="research-listen" type="button" hidden>Begin by listening <svg aria-hidden="true"><use href="#turn"/></svg></button></div></div></div>
       <nav class="rt-choices" aria-label="Choose a research walk">{''.join(tabs)}</nav>
       <div class="rt-panels">{''.join(panels)}</div>
       <div class="rt-privacy" hidden><label><input id="research-remember" type="checkbox"> Remember my walk and selected question on this device</label><button id="research-forget" type="button">Clear saved walk</button><p id="research-status" role="status"></p></div>

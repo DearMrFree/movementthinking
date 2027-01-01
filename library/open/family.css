@@ -233,3 +233,11 @@ audio {
     break-inside: avoid;
   }
 }
+
+.family-video{border:1px solid var(--line);padding:16px;margin:16px 0;background:light-dark(#f1eadc,#292b2b)}
+.family-video h3{font-size:1.6rem;font-weight:400}
+.family-video video,.entry video{display:block;width:100%;max-width:100%;max-height:70dvh;aspect-ratio:auto;background:#161b1d;margin:10px 0}
+.family-video video[hidden]{display:none}
+#video-status{font:600 1rem/1.5 system-ui;color:var(--gold);min-height:1.5em}
+.entry pre{white-space:pre-wrap;overflow-wrap:anywhere;font:0.95rem/1.5 system-ui}
+.entry h4{font-size:1.2rem;font-weight:500;margin:1em 0 .25em}

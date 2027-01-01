@@ -26,8 +26,8 @@ with server() as url, sync_playwright() as pw:
         page.on("pageerror",lambda err:errors.append(str(err)))
         page.route("https://**/*",lambda r:r.abort())
         page.goto(url)
-        assert page.locator('#welcome .rt-entry').is_visible()
-        page.locator('#welcome .rt-entry').click()
+        assert page.locator('#welcome a[href="#research-table"]').is_visible()
+        page.locator('#welcome a[href="#research-table"]').click()
         page.wait_for_selector('[data-research-panel=trust]')
         assert page.locator(".rt-panel:visible").count()==1
         assert page.evaluate("(k)=>localStorage.getItem(k)===null",key)

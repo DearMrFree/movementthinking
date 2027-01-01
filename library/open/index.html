@@ -6,10 +6,10 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
     <title>Leave a page open · My Father’s Library</title>
-    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="family.css?v=102ef998" />
     <script defer src="editions.js"></script>
     <script defer src="../../assets/research-walk-data.js?v=54c664de"></script>
-    <script defer src="family.js?v=66b4b328"></script>
+    <script defer src="family.js?v=aee34c6e"></script>
   </head>
   <body>
     <header>
@@ -82,8 +82,7 @@
           </div>
           <div id="sharing" hidden>
             <label
-              >Anyone with this link can read the words. Recordings and photos travel in the
-              downloaded family copy.<textarea id="url" rows="3" readonly></textarea></label
+              >Anyone with this link can read the words. Audio, signed videos, photographs and timed captions travel only in the downloaded family copy.<textarea id="url" rows="3" readonly></textarea></label
             ><button id="clipboard">Copy link</button>
           </div>
         </section>
@@ -111,11 +110,21 @@
             ><label id="words-label" for="words">Your question</label
             ><textarea id="words" rows="4" required maxlength="5000"></textarea>
             <details id="media">
-              <summary>Add a voice or a photograph</summary>
+              <summary>Add signed video, a photograph or a voice recording</summary>
               <p>
-                For a recording, enter its transcript in the words field above. You can correct it
-                before saving.
+                Sign in the language you use, write, or share a visual message. Give your message a short text description or translation in the words field above. For spoken audio, include its transcript or timed captions. Nothing is uploaded by this shelf.
               </p>
+              <div class="family-video">
+                <h3>Signed or visual video</h3>
+                <p class="fine">Use a short video (MP4 or WebM, up to 4 MB). Camera recording uses the camera only, not the microphone. Keep your face and hands visible.</p>
+                <div class="actions"><button type="button" id="video-record" hidden>Record silent video</button><button type="button" id="video-stop" hidden>Stop video recording</button><button type="button" id="video-clear" hidden>Remove video</button></div>
+                <p id="video-status" role="status"></p>
+                <video id="video-preview" controls muted playsinline hidden aria-label="Preview of your visual message"></video>
+                <label>Choose a video<input id="video-file" type="file" accept="video/mp4,video/webm,.mp4,.webm"></label>
+                <label>Timed captions (WebVTT, optional)<input id="video-captions" type="file" accept=".vtt,text/vtt"></label>
+                <p class="fine">Caption spoken sound if present. The video starts muted; a text description stays with the exchange even if a viewer cannot play video.</p>
+              </div>
+              <h3>Voice or photograph</h3>
               <div class="actions">
                 <button type="button" id="record" hidden>Record voice</button
                 ><button type="button" id="stop" hidden>Stop recording</button>
