@@ -8,6 +8,9 @@
 <script defer src="../assets/gallery.js"></script>
 <script defer src="../assets/vr-court.js"></script>
 <script defer src="../assets/reading-desk.js"></script>
+<link rel="stylesheet" href="../assets/research-table.css">
+<script defer src="../assets/research-walk-data.js"></script>
+<script defer src="../assets/research-table.js"></script>
 </head>
 <body class="lib">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -30,13 +33,14 @@
       <a href="#desk" class="primary">Take a seat <svg aria-hidden="true"><use href="#turn"/></svg></a>
       <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
       <button class="secondary" type="button" data-vr hidden>Enter VR</button>
-    </div><span data-vr-status role="status"></span>
+    </div><a class="rt-entry" href="#research-table">Take a research walk <svg aria-hidden="true"><use href="#turn"/></svg></a><span data-vr-status role="status"></span>
   </div>
 </section>
 <section id="room" hidden aria-label="The library">
   <div class="vr-room" hidden><button type="button" class="secondary" data-vr hidden>Enter VR</button><span data-vr-status role="status"></span></div>
   <canvas id="hall" aria-hidden="true"></canvas>
   <a class="exit-room" href="./#list">Return to the shelf</a>
+  <a class="rt-room-door" href="./#research-table">Research Table <svg aria-hidden="true"><use href="#turn"/></svg></a>
   <div id="open1"><h1>My Father’s Library</h1><p>Paulo Freire was the first. I was six.</p></div>
   <div id="cap"><button type="button" id="prev" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
     <p aria-live="polite"><b></b><span></span></p><button type="button" id="next" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
@@ -71,7 +75,7 @@
     <button class="under" id="export" hidden>Download my reading notes</button>
   </div>
   <div class="shelf-foot enhanced"><a href="#thirteenth" id="my-book-link">The thirteenth place</a>
-    <a href="#mandela">The gallery wall</a><a href="#walks">Curator’s walks</a>
+    <a href="#mandela">The gallery wall</a><a href="#walks">Curator’s walks</a><a href="#research-table">Research Table</a>
     <button class="under" aria-expanded="false" aria-controls="volumes" id="expand">Show all books</button>
   </div>
 </section>
@@ -94,6 +98,7 @@
       <p class="walk-prompt">Choose something you signed this week. If the person affected called you tomorrow, which decision could you explain in your own words?</p><a href="#walk-sign">Link to this walk</a></div></details>
   </div>
 </div></section>
+{{RESEARCH_TABLE}}
 <section id="desk" class="w" aria-labelledby="desk-title">
   <div class="desk-heading"><div><p class="eyebrow">The reading court</p><h2 id="desk-title" tabindex="-1">The reading desk</h2></div>
     <p>Choose a book. Read a paragraph, hear it aloud, or pick up where you left off.</p></div>

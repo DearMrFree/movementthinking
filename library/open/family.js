@@ -276,6 +276,21 @@
       el("p", (e.to ? "For " + e.to + " · " : "") + e.date.slice(0, 10)),
       el("p", e.words),
     );
+    // Render only the known public research URLs as usable links. The words
+    // remain editable plain text and older family copies keep the same format.
+    const references = (window.MTResearchWalks || []).flatMap(w => w.sources)
+      .filter(s => e.words.split(/\r?\n/).includes(s.url));
+    if (references.length) {
+      const list = el("ul");
+      for (const s of references) {
+        const item = el("li");
+        item.append(link(s.title, s.url));
+        list.append(item);
+      }
+      const details = el("details");
+      details.append(el("summary", "Public research sources"), list);
+      box.append(details);
+    }
     if (e.page)
       box.append(
         el("blockquote", e.page.text),
@@ -700,6 +715,29 @@
       if (!doc) {
         page = selection();
         display(page);
+        // A known public walk can prefill a draft, but never send or save it.
+        // Only curated IDs and in-range choices are accepted; no query text is trusted.
+        const walk = window.MTResearchWalks?.find(w => w.id === q.get("walk"));
+        const n = q.get("choice");
+        const answer = walk && /^[0-2]$/.test(n || "") && walk.choices[Number(n)];
+        if (answer && page.book === walk.passage.book && page.section === walk.passage.section && page.n === walk.passage.p) {
+          $("research-context").hidden = false;
+          $("research-context-label").textContent = walk.title;
+          $("research-context-sources").replaceChildren(...walk.sources.map(s => {
+            const row = el("li");
+            row.append(link(s.title, s.url), el("p", s.credit));
+            return row;
+          }));
+          $("research-return").href = "../#research-" + walk.id;
+          // Include links in the editable invitation itself so downloaded/offline
+          // family copies retain the public source trail without a format change.
+          if (!$("words").value) $("words").value = [
+            answer.question,
+            "A possible action: " + answer.action,
+            "From the Research Table: " + walk.title,
+            ...walk.sources.map(s => s.title + "\n" + s.url)
+          ].join("\n\n");
+        }
       }
       $("submit").disabled = false;
     } catch {

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "trust",
+    "subject": "Trust",
+    "title": "What does a child need from us?",
+    "intro": "Begin with a child’s agency. Then consider what care means when a family is under extraordinary pressure.",
+    "sources": [
+      {
+        "kind": "Public book · Research University Press",
+        "title": "Raising Children in the Age of AI",
+        "credit": "The Woj Way · living edition 12 (2026)",
+        "url": "https://journal.research.university/journals/parenting/book?edition=12",
+        "focus": "The book’s trust chapter invites adults to make mistakes discussable and to check important claims together. Its educational approach begins with the child rather than the technology.",
+        "limit": "A practical and historical interpretation of TRICK; not a clinical study or a universal prescription."
+      },
+      {
+        "kind": "Published research · Parenting Journal",
+        "title": "Maintaining integrity amidst turmoil",
+        "credit": "Batool Pouraboli and colleagues · PLOS One (2026) · DOI 10.1371/journal.pone.0362656",
+        "url": "https://journal.research.university/journals/parenting/articles/pmc13784716",
+        "focus": "This qualitative study explores parents’ coping experiences during pediatric stem-cell transplantation for cancer. It brings the lived demands of caregiving into a conversation about trust and family participation.",
+        "limit": "A particular clinical population and qualitative method; it does not test or endorse TRICK. This walk offers no medical advice."
+      }
+    ],
+    "compare": "The book offers a way to think about family relationships. The study investigates a specific experience of caregiving. Together they invite a question about listening to families, not a claim that one method works for every family.",
+    "choices": [
+      {"question": "When did you feel trusted enough to admit a mistake?", "action": "Ask someone to tell you about a mistake without immediately correcting them."},
+      {"question": "What does support feel like when you are overwhelmed?", "action": "Ask someone what kind of help they actually want; respect their answer."},
+      {"question": "What decision would you like to make for yourself?", "action": "Offer someone a meaningful choice and let them decide."}
+    ],
+    "passage": {"book": "the-book-of-being", "section": "ch6", "p": 3}
+  },
+  {
+    "id": "reach",
+    "subject": "Access",
+    "title": "Who gets to learn?",
+    "intro": "Meet a student imagining wider educational opportunity, then ask what would actually show that immersive learning works.",
+    "sources": [
+      {
+        "kind": "Public book · Research University Press",
+        "title": "Cardinal Impact Moonshot",
+        "credit": "Original student authors · preserved 2017 journalism · book edition 1",
+        "url": "https://journal.research.university/press/books/cardinal-impact-moonshot/read",
+        "focus": "In the profile of Nico Monsalve, written by Zahra Petiwala, a teenager connects his own education to a mission of widening educational opportunity for others.",
+        "limit": "Historical student journalism and individual aspirations, not evidence that a particular educational technology improves outcomes."
+      },
+      {
+        "kind": "Published research · Aviation Futures",
+        "title": "Subject-Specific AI Instruction Across 2D, Desktop 3D, and Headset-Based Aviation Learning",
+        "credit": "Ahmed Allem (2026) · DOI 10.68956/journalos.jrn-2026-ai-a965b42873984c028ee7e2f727029a92",
+        "url": "https://journal.research.university/journals/aviation-futures/articles/subject-specific-ai-instruction-across-2d-desktop-3d-and-headset-based-aviation-learning",
+        "focus": "Allem proposes evaluating AI instruction across ordinary screens, desktop three-dimensional environments and optional headsets. Accessibility, lasting understanding and workload are among the suggested outcomes.",
+        "limit": "A proposed evaluation framework, not an experiment reporting learner outcomes. Building an immersive system does not establish its educational effectiveness."
+      }
+    ],
+    "compare": "The student story asks who learning should serve. The research framework asks how we would know an interface serves them well. A headset is one possible door; agency and access are the measure.",
+    "choices": [
+      {"question": "What is one thing you learned because someone put it within reach?", "action": "Offer a useful resource to someone in the format they prefer."},
+      {"question": "What would make a room or lesson easier for you to enter?", "action": "Ask a learner about an access barrier, without assuming what they need."},
+      {"question": "When does technology help you learn, and when does it get in the way?", "action": "Try the same learning task with two interfaces; notice what each enables."}
+    ],
+    "passage": {"book": "the-living-canon", "section": "ch2", "p": 10}
+  },
+  {
+    "id": "answer",
+    "subject": "Responsibility",
+    "title": "Who answers for the work?",
+    "intro": "Follow responsibility from the human signature to the evidence and software that future generations can inspect.",
+    "sources": [
+      {
+        "kind": "Public book description · at the Press",
+        "title": "Norms of Judging in the Agentic Age",
+        "credit": "Freedom Cheteni and Ahmed Allem (2026) · Stanford Press",
+        "url": "https://stanfordpress.org/books/norms-of-judging-in-the-agentic-age",
+        "focus": "The published description distinguishes machine-assisted operations of judging from the authority to judge. Its central challenge concerns identifying the human signer who can answer for a decision.",
+        "limit": "A philosophical argument and public description of the paid book; not a judicial ruling, legal advice or access to the full edition."
+      },
+      {
+        "kind": "Published editorial field guide · SOURCE//PUBLIC",
+        "title": "The public code dividend",
+        "credit": "Research University editorial desk (2026)",
+        "url": "https://journal.research.university/journals/source-public/articles/the-public-code-dividend",
+        "focus": "The editorial argues for linking grant records, research projects, software and specific releases so that publicly funded research can be found, scrutinized and potentially reused.",
+        "limit": "An editorial research agenda; independent human peer review is not recorded. Its catalog is a lead, not proof of funding, reproducibility or reuse rights."
+      }
+    ],
+    "compare": "Both works ask for an answerable trail: one from a judgment to its human signer, the other from public research to its preserved software. They are arguments about responsibility, not evidence that every system is already accountable.",
+    "choices": [
+      {"question": "What responsibility would you never delegate to a machine?", "action": "Find one automated decision in your own work and identify who can explain it."},
+      {"question": "What would you need to see before trusting someone’s claim?", "action": "Follow one claim back to its original source before passing it on."},
+      {"question": "What should your work leave for the people who come after you?", "action": "Write a clear explanation of one thing you made so someone else can use it."}
+    ],
+    "passage": {"book": "the-book-of-being", "section": "ch17", "p": 40}
+  }
+]

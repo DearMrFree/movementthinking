@@ -122,3 +122,23 @@ What it says about the public record is in `tools/public.json`: court decisions,
 ## The manifesto
 
 `manifesto/` is Dr. Cheteni's text, published at his word on December 31, 2026. The words are in `tools/manifesto.html`, and again in `tools/manifesto.json` for Agent Free. Change both together, and only as he directs.
+
+### Research Table
+
+A listening-first walk in the library pairs a publicly accessible book (or its
+public description) with a published JournalOS article. Each walk names the
+source type, authorship or editorial context, and evidence boundary; it never
+presents a proposed study as measured results. The guide is an original
+editorial paraphrase rather than a new audio edition of the source.
+The visitor can compare the sources, hear them through the existing accessible
+listening interface, choose a question, and carry it with its public sources
+to the family shelf. Only the explicit opt-in remembers the selected walk
+and question on the device. The family invitation remains an editable draft;
+existing family copy formats, private notes, and reading preferences are unchanged.
+
+Sources were checked against their public publication pages on January 1, 2027.
+To extend the table, edit `tools/research-walks.json` with reviewed public links
+and concise evidence-aware summaries, check the family passage anchor against
+the existing editions, and run `python tools/build.py`. Run
+`python tools/check_research_table.py --chromium /path/to/chromium --axe /path/to/axe.min.js`
+alongside the existing library, family, and experience checks.
