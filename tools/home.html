@@ -73,7 +73,7 @@ document.documentElement.classList.add("js")</script>
   </section>
 </main>
 {{FOOT}}
-<dialog class="door" id="door" aria-labelledby="doorname"><div class="leaf"><h2 id="doorname" tabindex="-1"></h2><p id="doorline"></p><div id="doorin"></div><p class="ways"><a class="btn" id="doorgo"></a><button type="button" id="doorlink">Copy this brick’s link</button><button type="button" id="doorshut">Close</button></p><p class="tally" id="tally" role="status"></p></div></dialog>
+<dialog class="door" id="door" aria-labelledby="doorname"><div class="leaf"><h2 id="doorname" tabindex="-1"></h2><p id="doorline"></p><div id="doorin"></div><p class="ways"><a class="btn" id="doorgo"></a><button type="button" id="doorlink">Copy this brick’s link</button><button type="button" id="doornext" hidden>Next brick</button><button type="button" id="doorshut">Close</button></p><p class="tally" id="tally" role="status"></p></div></dialog>
 <script type="application/json" id="brickdata">{{BRICKS}}</script>
 <script type="application/json" id="meta">{{META}}</script>
 <script>
@@ -113,16 +113,33 @@ var t0=performance.now(),noticed=false,line=$("#first");
 function notice(){if(noticed||performance.now()-t0<120)return;noticed=true;var s=(performance.now()-t0)/1000;line.innerHTML="You moved <b>"+(s<60?s.toFixed(1)+" seconds":"about "+Math.round(s/60)+(s<90?" minute":" minutes"))+"</b> after this page opened. Had you decided to?"}
 ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(function(n){addEventListener(n,notice,{passive:true})});
 /* the gate: the visitor carries the light, and scrolling opens the passage */
-var gate=$("#gate"),hold=$(".hold"),top1=$("#top"),W=window.wall?wall($("#wall")):null,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,say=$(".say1"),ent=$(".enter");
-function pass(){var r=gate.getBoundingClientRect(),room=r.height-innerHeight,p=calm||room<20?0:Math.min(1,Math.max(0,-r.top/room)),o=Math.min(1,p*1.06);
+var gate=$("#gate"),hold=$(".hold"),top1=$("#top"),W=window.wall?wall($("#wall")):null,still=matchMedia("(prefers-reduced-motion:reduce), (max-height:520px)"),calm=still.matches,say=$(".say1"),ent=$(".enter");
+function fitGate(){
+  var h=top1.offsetHeight;
+  document.documentElement.style.setProperty("--gate-nav",h+"px");
+  document.documentElement.style.scrollPaddingTop=(h+8)+"px";
+}
+fitGate();
+if(window.ResizeObserver)new ResizeObserver(fitGate).observe(top1);
+else addEventListener("resize",fitGate);
+function pass(){calm=still.matches;var r=gate.getBoundingClientRect(),room=r.height-innerHeight,p=calm||room<20?0:Math.min(1,Math.max(0,-r.top/room)),o=Math.min(1,p*1.06);
   if(W){W.open(o);hold.style.background=p>.8?"var(--bg)":"";$("#wall").style.visibility=p>=.93?"hidden":""}else hold.style.opacity=1-p;var f=Math.max(0,1-p*4.4);say.style.opacity=f;$("#bricks").style.visibility=p>.1?"hidden":"";ent.style.opacity=f;ent.style.visibility=f?"":"hidden";$(".gate-links").style.opacity=f;$(".gate-links").style.visibility=f?"":"hidden";
-  if(W)say.style.transform="scale("+(1+p*.35)+")";top1.classList.toggle("lit",calm?r.bottom<60:p>.62||r.bottom<60);top1.style.opacity=!calm&&p>.12&&p<.62?0:1;top1.style.pointerEvents=!calm&&p>.12&&p<.62?"none":""}
-addEventListener("scroll",pass,{passive:true});addEventListener("resize",pass);pass();
+  if(W)say.style.transform="scale("+(1+p*.35)+")";top1.classList.toggle("lit",calm?r.bottom<top1.offsetHeight:p>.62||r.bottom<60);top1.style.opacity=!calm&&p>.12&&p<.62?0:1;top1.style.pointerEvents=!calm&&p>.12&&p<.62?"none":""}
+addEventListener("scroll",pass,{passive:true});addEventListener("resize",pass);if(still.addEventListener)still.addEventListener("change",pass);pass();
 /* the menu shows where the reader is */
 var spots=[["#books","books"],["#movements","movements"],["#find","find"]].map(function(s){return[$('.top .links a[href="'+s[0]+'"]'),document.getElementById(s[1])]});
 function here(){var y=innerHeight*.45;spots.forEach(function(s){var r=s[1].getBoundingClientRect();r.top<=y&&r.bottom>y?s[0].setAttribute("aria-current","true"):s[0].removeAttribute("aria-current")})}
 addEventListener("scroll",here,{passive:true});addEventListener("resize",here);here();
-if(window.layBricks)layBricks(W,calm);
+if(window.layBricks){
+  layBricks(W,calm);
+  /* A reader who finds one brick can follow all twelve, even behind the entrance links. */
+  var bricks=all("#bricks .bk"),nextBrick=$("#doornext");
+  nextBrick.hidden=bricks.length<2;
+  nextBrick.onclick=function(){
+    var i=bricks.findIndex(function(b){return $("span",b).textContent===$("#doorname").textContent});
+    bricks[(i+1)%bricks.length].click();
+  };
+}
 if(W){hold.addEventListener("pointermove",function(e){W.light(e.clientX,e.clientY)},{passive:true});hold.addEventListener("pointerleave",function(){W.light(null)})}
 })();
 </script>
