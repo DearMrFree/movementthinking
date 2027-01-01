@@ -58,7 +58,7 @@ def nav(up, here=""):
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors">'
             '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav>')
 
-WAYS = [("manifesto/", "The manifesto"), NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("move/", "Make a move"), ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First")]
+WAYS = [("manifesto/", "The manifesto"), NAVS[0], ("library/", "My Father’s Library"), NAVS[1], NAVS[2], ("move/", "Make a move"), ("wall/", "The wall"), NAVS[3], ("listen/", "Eyes closed"), ("free/", "Agent Free"), NAVS[4], ("blind-first/", "Blind First"), ("access/", "Access for everyone")]
 
 def keep(t):
     """Raising Humans II: stays on one line with its numeral."""
@@ -417,6 +417,8 @@ def main():
                 t = t.replace("{{" + key + "}}", value)
         (ROOT / name).mkdir(exist_ok=True); (ROOT / name / "index.html").write_text(fresh(t), encoding="utf8")
     (ROOT / "assets" / "books.json").write_text(json.dumps(bar, ensure_ascii=False), encoding="utf8")
+    from plain_reading import build as build_access
+    build_access(lib, load)
     # every page and its parts, so that Agent Free knows a new page the day it is built
     text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<span[^>]*aria-hidden[^>]*>.*?</span>", "", h)))).strip()
     places = []
@@ -429,7 +431,7 @@ def main():
     (ROOT / "assets" / "places.json").write_text(js(places), encoding="utf8")
     (ROOT / "assets" / "manifesto.json").write_text(js(json.loads((ROOT / "tools" / "manifesto.json").read_text(encoding="utf8"))), encoding="utf8")
     (ROOT / "assets" / "new.json").write_text(js(json.loads((ROOT / "tools" / "new.json").read_text(encoding="utf8"))), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/", "manifesto/", "experience/", "sign/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/", "manifesto/", "experience/", "sign/", "access/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     made = json.loads((ROOT / "tools" / "braille.json").read_text())

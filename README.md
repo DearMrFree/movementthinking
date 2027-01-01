@@ -186,3 +186,27 @@ and consent are essential.
 Run `python tools/check_sign_room.py --chromium /path/to/chromium --axe
 /path/to/axe.min.js --video /path/to/synthetic-silent.webm`. The video test
 uses only synthetic local fixtures; never add a fixture to the release manifest.
+
+### Access for everyone
+
+/access/ is a quiet, independent HTML entrance using system fonts and no
+JavaScript, images, sound, accounts, or outside requests until a visitor chooses
+a linked service. It includes the three books' chapter-by-chapter editions,
+a text-only Research Table and gallery, a plain-language five-step practice,
+existing downloadable formats, and a direct accessibility feedback route.
+The original interactive book readers link to their corresponding quiet
+section as a progressive fallback; the stable contents link works even if
+scripts fail entirely. Existing book editions, media, and direct legal routes
+are not replaced. Draft editions remain noindex; withheld sections are excluded.
+
+tools/plain_reading.py renders the exact numbered source passages from the
+existing books without rewriting their content. It retains headings, tables,
+references, source anchors and descriptions for existing images, with explicit
+links for optional image loading. Interactive inserts stay in the original
+edition. Run python tools/build.py to regenerate the quiet pages after an
+authorized book update. Build fails on unexpected source markup instead of
+silently omitting it. Run python tools/check_absolute_access.py --chromium
+/path/to/chromium --axe /path/to/axe.min.js to check every numbered source
+passage, route, edition status and withheld boundary, plus no-JS navigation,
+320 CSS px reflow, forced colors, text spacing and unstyled HTML.
+No automated check certifies accessibility for all people; see ACCESSIBILITY.md.
