@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="../assets/research-table.css?v=bf404284">
 <script defer src="../assets/research-walk-data.js?v=54c664de"></script>
 <link rel="stylesheet" href="../assets/visual-guide.css?v=d75a3f8a">
+<link rel="stylesheet" href="../assets/room-finish.css?v=4508ee09">
 <script defer src="../assets/visual-guide.js?v=5bf3f97d"></script>
 <script defer src="../assets/research-table.js?v=da84e20c"></script>
 </head>
@@ -47,7 +48,13 @@
       <a href="#desk" class="primary">Take a seat <svg aria-hidden="true"><use href="#turn"/></svg></a>
       <a href="?room" class="secondary enhanced"><svg aria-hidden="true"><use href="#cube"/></svg>Enter the 3D room</a>
       <button class="secondary" type="button" data-vr hidden>Enter VR</button>
-    </div><div class="hero-paths"><a class="rt-entry sign-entry" href="../atlas/">Universal Reader <svg aria-hidden="true"><use href="#turn"/></svg></a><a class="rt-entry sign-entry" href="../access/">All access modes <svg aria-hidden="true"><use href="#turn"/></svg></a><a class="rt-entry visual-entry" href="#visual-library">Explore visually <svg aria-hidden="true"><use href="#turn"/></svg></a><a class="rt-entry" href="#research-table">Take a research walk <svg aria-hidden="true"><use href="#turn"/></svg></a><a class="rt-entry sign-entry" href="../sign/">ASL reading room <svg aria-hidden="true"><use href="#turn"/></svg></a></div><span data-vr-status role="status"></span>
+    </div><nav class="hero-paths room-keys" aria-label="Choose a library room">
+      <a class="rt-entry sign-entry" href="../atlas/"><span><strong>Universal Reader</strong><small>One passage, many worlds</small></span><svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a class="rt-entry sign-entry" href="../access/"><span><strong>All access modes</strong><small>Read in your own way</small></span><svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a class="rt-entry visual-entry" href="#visual-library"><span><strong>Visual library</strong><small>Art and silent discovery</small></span><svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a class="rt-entry" href="#research-table"><span><strong>Research Table</strong><small>Two sources, one question</small></span><svg aria-hidden="true"><use href="#turn"/></svg></a>
+      <a class="rt-entry sign-entry" href="../sign/"><span><strong>ASL reading room</strong><small>Signed literature</small></span><svg aria-hidden="true"><use href="#turn"/></svg></a>
+    </nav><span data-vr-status role="status"></span>
   </div>
 </section>
 <section id="room" hidden aria-label="The library">

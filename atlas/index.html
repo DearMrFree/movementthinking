@@ -15,7 +15,8 @@
 <script src="../assets/site.js?v=f675f2c6"></script>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/atlas.css?v=17967b17">
-<script defer src="../assets/atlas.js?v=bdf54825"></script>
+<link rel="stylesheet" href="../assets/room-finish.css?v=4508ee09">
+<script defer src="../assets/atlas.js?v=6cab54fc"></script>
 </head>
 <body class="atlas">
 <header class="atlas-header"><nav class="shorts" aria-label="Shortcuts"><button type="button" class="skip" id="eyes1">Hear this page with your eyes closed</button><a class="skip" href="#words">Skip to the words</a><button type="button" class="skip" id="free1">Speak with Agent Free</button></nav><nav class="w site" aria-label="Main"><a class="name" href="../">Movement Thinking</a><span class="links"><a href="../#books">Books</a><a href="../#movements"><i>Five movements</i><b>Movements</b></a><a href="../experience/">Begin</a><a href="../story/">Story</a><a href="../#find">Search</a></span><span class="tools"><button type="button" id="free" aria-label="Talk with Agent Free">Talk</button><button type="button" id="listen">Listen</button><button type="button" id="eyes" aria-label="With your eyes closed" title="With your eyes closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c2.6 3.7 5.600 5.5 9 5.500s6.400-1.800 9-5.500M5.200 12.300 3.300 15M9.300 14.700l-.8 3.200M14.700 14.700l.8 3.200M18.800 12.300l1.900 2.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></button><button type="button" id="theme" aria-label="Change colors"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></span></nav></header>
@@ -27,7 +28,7 @@
       <p class="atlas-lead">Hold a thought. Change how you experience it. Carry it to another person.</p>
       <p><a class="atlas-primary" href="#reader">Open the Universal Reader</a> <a class="atlas-plain" href="#knowledge">Explore the Knowledge Atlas</a></p>
     </div>
-    <figure><img src="../assets/listening-at-the-table.webp?v=871164cc" width="1122" height="1402" alt="An older man and a younger woman sit across a table of open books in a circular stone library, talking in golden light."><figcaption>A place for every kind of reader.</figcaption></figure>
+    <figure><img src="../assets/listening-at-the-table.webp?v=871164cc" width="1122" height="1402" alt="An older man and a younger woman sit across a table of open books in a circular stone library, talking in golden light."></figure>
   </div>
 </section>
 <section class="w atlas-section" aria-labelledby="doors-title">
@@ -39,20 +40,30 @@
   <p id="atlas-load" role="status">Choose a passage in the reader. <a href="../access/read/the-living-canon/ch2.html#ch2-p10">Read the first passage in the quiet edition.</a></p>
   <noscript><p>The interactive reader needs JavaScript. Every book remains available below, without scripts or sound.</p><ul><li><a href="../access/read/the-living-canon/">Movement Thinking</a> <span>First Edition · 2,807 passages</span></li><li><a href="../access/read/the-book-of-being/">The Book of Being</a> <span>Digital edition r1 · 2,435 passages</span></li><li><a href="../access/read/your-name-is-freedom/">Your Name Is Freedom</a> <span>Living draft · 771 passages</span></li></ul></noscript>
   <div id="atlas-app" hidden>
-    <div class="atlas-selectors"><div><label for="atlas-book">Book</label><select id="atlas-book"></select></div><div><label for="atlas-section">Section</label><select id="atlas-section"></select></div><div><label for="atlas-number">Passage</label><select id="atlas-number"></select></div></div>
+    <details class="atlas-passage-picker" id="atlas-picker" open><summary>Choose a passage</summary><div class="atlas-selectors"><div><label for="atlas-book">Book</label><select id="atlas-book"></select></div><div><label for="atlas-section">Section</label><select id="atlas-section"></select></div><div><label for="atlas-number">Passage</label><select id="atlas-number"></select></div></div></details>
     <div class="atlas-reader-grid">
       <article class="atlas-leaf" id="atlas-leaf" aria-labelledby="atlas-heading">
-        <p class="atlas-kicker" id="atlas-edition"></p>
-        <h3 id="atlas-heading" tabindex="-1"></h3>
-        <p id="atlas-position"></p>
+        <div class="atlas-bookplate">
+          <img id="atlas-cover" width="80" height="120" alt="" decoding="async">
+          <div><p class="atlas-kicker" id="atlas-edition"></p>
+            <h3 id="atlas-heading" tabindex="-1"></h3>
+            <p id="atlas-position"></p>
+          </div>
+        </div>
+        <meter id="atlas-meter" min="0" value="0" max="1" aria-label="Position within this section"></meter>
+        <div class="atlas-reading-tools" aria-label="Reading controls" role="group">
+          <button type="button" id="atlas-hear">Hear passage</button><button type="button" id="atlas-stop" disabled>Stop</button>
+          <button type="button" id="atlas-focus" aria-pressed="false">Large text</button><button type="button" id="atlas-type" aria-pressed="false">Sans-serif text</button>
+        </div>
+        <p id="atlas-speech" role="status"></p>
         <div id="atlas-passage" tabindex="-1" aria-label="Selected passage"></div>
         <div class="atlas-controls"><button type="button" id="atlas-prev">Previous passage</button><button type="button" id="atlas-next">Next passage</button></div>
-        <div class="atlas-links"><a id="atlas-quiet">Quiet source, exact passage</a><a id="atlas-original">Original interactive edition</a><a id="atlas-share">Link to this passage</a></div>
+        <div class="atlas-links"><a id="atlas-quiet">Quiet source, exact passage</a><a id="atlas-original">Original interactive edition</a><a id="atlas-share">Link to this passage</a><button type="button" id="atlas-copy">Copy link</button></div>
+        <p id="atlas-copy-status" role="status"></p>
       </article>
       <aside class="atlas-sidebar" aria-label="Ways to experience this passage">
         <h3>Experience it your way</h3>
-        <div class="atlas-mode"><div><h4>Read or listen</h4><p>Use your screen reader or the device’s speech voice.</p></div><div class="atlas-controls"><button type="button" id="atlas-hear">Hear passage</button><button type="button" id="atlas-stop" disabled>Stop</button></div><p id="atlas-speech" role="status"></p></div>
-        <div class="atlas-mode"><h4>Visual focus</h4><p>Give the same words more space, without sound.</p><button type="button" id="atlas-focus" aria-pressed="false">Large text</button></div>
+
         <div class="atlas-mode"><h4>American Sign Language</h4><p id="atlas-sign-status"></p><a id="atlas-sign" href="../sign/">Signed reading room</a></div>
         <div class="atlas-mode"><h4>Braille and offline reading</h4><p>Whole-book files. BRF is computer-translated and awaits human proofreading.</p><div class="atlas-links"><a id="atlas-brf" download>BRF</a><a id="atlas-epub" download>EPUB</a><button type="button" id="atlas-download">Pocket passage (HTML)</button></div></div>
         <div class="atlas-mode"><h4>Space and art</h4><p>Explore the separate visual and optional VR room. It does not yet synchronize to individual passages.</p><a href="../library/#visual-library">Enter the visual library</a> · <a href="../library/?room">3D / VR</a></div>

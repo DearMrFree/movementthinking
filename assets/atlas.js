@@ -12,7 +12,7 @@
   const quiet = (b,s,p) => "../access/read/" + b.slug + "/" + s.id + ".html#" + s.id + "-p" + p;
   const original = (b,s,p) => "../books/" + b.slug + "/#" + s.id + (b.slug === "your-name-is-freedom" && /^part[1-5]$/.test(s.id) ? "" : "-p" + p);
   const absolute = path => new URL(path,location.href).href;
-  const message = t => { loadStatus.textContent = t; };
+  const message = (t,quietly=false) => { loadStatus.classList.toggle("sr",quietly); loadStatus.textContent = t; };
   const storage = t => { $("storage").textContent = t; };
   const opts = (el, rows) => el.replaceChildren(...rows.map(([title,id]) => new Option(title,id)));
   const esc = s => String(s).replace(/[&<>"']/g, k => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[k]));
@@ -69,9 +69,14 @@
     $("edition").textContent=book.title+" · "+book.edition+(book.approved?"":" · Approval pending");
     $("heading").textContent=section.title;
     $("position").textContent="Passage "+n+" of "+section.count;
+    $("meter").max=section.count;
+    $("meter").value=n;
+    $("meter").setAttribute("aria-valuetext","Passage "+n+" of "+section.count);
+    $("cover").src=base+"cover-shelf.jpg";
+    $("copy-status").textContent="";
   }
   function ready(enabled) {
-    for (const id of ["prev","next","download","export","focus","hear"]) $(id).disabled=!enabled;
+    for (const id of ["prev","next","download","export","focus","type","copy","hear"]) $(id).disabled=!enabled;
     if(enabled) {
       $("prev").disabled=n===1&&book.sections[0]===section;
       $("next").disabled=n===section.count&&book.sections.at(-1)===section;
@@ -102,7 +107,7 @@
       current=node.textContent.trim();
       if(!current) throw Error("Empty passage");
       $("passage").textContent=current;ready(true);
-      message((notice ? notice+" " : "")+book.title+" · "+section.title+" · passage "+n+" is ready.");
+      message((notice ? notice+" " : "")+book.title+" · "+section.title+" · passage "+n+" is ready.",!notice);
       if(!speech || !window.SpeechSynthesisUtterance) $("speech").textContent="Device speech is unavailable here. Use your screen reader or the quiet source.";
       storePlace();
       if(focus) $("passage").focus();
@@ -131,6 +136,21 @@
   $("number").onchange=()=>open(book,section,Number($("number").value));
   $("prev").onclick=()=>step(-1); $("next").onclick=()=>step(1);
   $("focus").onclick=()=>{const active=$("leaf").classList.toggle("large");$("focus").setAttribute("aria-pressed",String(active));$("focus").textContent=active?"Standard text":"Large text";};
+  $("type").onclick=()=>{
+    const active=$("leaf").classList.toggle("sans");
+    $("type").setAttribute("aria-pressed",String(active));
+    $("type").textContent=active?"Serif text":"Sans-serif text";
+  };
+  $("copy").onclick=async()=>{
+    const rec=locationRecord();if(!rec)return;
+    try {
+      if (!navigator.clipboard?.writeText) throw Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(rec.reader);
+      $("copy-status").textContent="Passage link copied.";
+    } catch {
+      $("copy-status").textContent="Clipboard unavailable. Copy the address from your browser, or use the passage link.";
+    }
+  };
   $("hear").onclick=()=>{
     if(!current||!speech||!window.SpeechSynthesisUtterance)return;
     stop();
@@ -169,6 +189,7 @@
       remembering=!!resume;$("remember").checked=remembering;
       const m=index.movements[0],first=resolve({book:m.slug,section:m.id,p:m.n});
       const target=chosen||(!has&&resume)||first;
+      if (matchMedia("(max-width: 540px)").matches) $("picker").open=false;
       app.hidden=false;
       // With script unavailable these links still reach exact quiet source passages.
       for(const a of document.querySelectorAll("[data-atlas]"))a.href=a.dataset.atlas;

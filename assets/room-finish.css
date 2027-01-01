@@ -1,0 +1,76 @@
+/* Shared finishing layer: the same quiet brass, stone and bookcloth across the library. */
+/* The five room keys are generous targets, with a legible dark ground over the painting. */
+.lib #welcome .room-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:1px;width:100%;margin-top:25px;border:1px solid #d3b17b77;border-radius:5px;background:#c9ab7966;overflow:visible}
+.lib #welcome .room-keys a{display:flex;gap:11px;align-items:center;justify-content:space-between;min-height:80px;padding:14px 16px;background:#17151aef;color:#fff3df!important;text-decoration:none;font:400 16px/1.2 var(--cap);margin:0;transition:background .2s,box-shadow .2s}
+.lib #welcome .room-keys a:first-child{border-radius:4px 0 0 4px;background:#3b2535}
+.lib #welcome .room-keys a:last-child{border-radius:0 4px 4px 0}
+.lib #welcome .room-keys a strong{font-weight:400;display:block;line-height:1.25}
+.lib #welcome .room-keys a small{font:500 11px/1.35 Inter,system-ui,sans-serif;display:block;margin-top:5px;color:#e9d7b9}
+.lib #welcome .room-keys a svg{width:19px;height:19px;color:#edc787}
+.lib #welcome .room-keys a:hover,.lib #welcome .room-keys a:focus-visible{background:#4b2d40;box-shadow:inset 0 -3px #edc787}
+.lib #welcome .room-keys a:focus-visible{outline-offset:3px;z-index:2}
+@media(max-width:1000px){.lib #welcome .room-keys{grid-template-columns:repeat(3,minmax(0,1fr));max-width:800px}.lib #welcome .room-keys a:first-child,.lib #welcome .room-keys a:last-child{border-radius:0}}
+@media(max-width:550px){.lib #welcome .room-keys{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.lib #welcome .room-keys a{padding:9px 11px;min-height:65px;font-size:16px;gap:6px}.lib #welcome .room-keys a small{font-size:11px}.lib #welcome .room-keys a svg{width:16px;height:16px}.lib #welcome .room-keys a:last-child{grid-column:1/-1}.lib #welcome .w{padding-bottom:28px}}
+/* A warmer gallery with an intimate, framed portrait. */
+.atlas{--atlas-paper:light-dark(#fffdf6,#2b1b2c);--atlas-edge:light-dark(#b9a68a,#896c58);--atlas-soft:light-dark(#f2e6d3,#402a40);--atlas-ink:light-dark(#2a2021,#f9ecda);--bg:light-dark(#f7f2e8,#1b101c);--ink:light-dark(#2a2021,#f4ebf3);--muted:light-dark(#6d5947,#c2adbb);--line:light-dark(#d7c9b5,#543e50)}
+.atlas .atlas-hero{background:radial-gradient(ellipse at 78% 44%,#5b343b 0%,#30142e 41%,#260b29 74%);border-bottom:3px double #d6a972}
+.atlas .atlas-hero-grid{padding-block:clamp(32px,5.5vw,86px);gap:clamp(27px,5vw,82px)}
+.atlas .atlas-hero h1{font-family:var(--text);font-size:clamp(55px,7.5vw,108px);letter-spacing:-.045em;line-height:.9;margin-block:24px 28px}
+.atlas .atlas-hero h1 em{font-style:italic;font-weight:400;letter-spacing:-.038em}
+.atlas .atlas-hero figure{padding:8px;border:1px solid #d8ac727d;border-radius:48% 48% 5px 5px/45% 45% 5px 5px;background:#160d1a55;box-shadow:0 20px 56px #13071655}
+.atlas .atlas-hero img{border:1px solid #e6bd8194;aspect-ratio:1.22;object-fit:cover;object-position:50% 45%;border-radius:inherit}
+.atlas .atlas-primary{border-radius:4px;min-height:50px;box-shadow:0 2px 0 #200e1d33}
+.atlas .atlas-door{position:relative;border:1px solid var(--atlas-edge);border-top:3px solid light-dark(#8c6a3c,#d4a668);border-radius:34px 34px 5px 5px;padding:22px 19px 17px;box-shadow:0 3px 10px #2110210b;transition:background .2s,transform .2s,box-shadow .2s}
+.atlas .atlas-door span{font-size:16px;letter-spacing:.02em}.atlas .atlas-door strong{font-family:var(--text);font-weight:500;font-size:27px;line-height:1.04}
+.atlas .atlas-door:hover{transform:translateY(-3px);box-shadow:0 9px 16px #21102118}
+.atlas .atlas-section{padding-block:clamp(28px,4vw,59px)}
+.atlas .atlas-section h2{font-family:var(--text);font-size:clamp(36px,4.6vw,61px);letter-spacing:-.025em;line-height:1.1}
+.atlas .atlas-selectors{padding:15px;background:light-dark(#ebe0cf,#39273b);border:1px solid var(--atlas-edge);border-radius:8px}
+.atlas .atlas-selectors select{border-radius:4px}
+.atlas .atlas-leaf{border:1px solid var(--atlas-edge);border-top:4px double light-dark(#9b7545,#d4a668);border-radius:6px;background:var(--atlas-paper);box-shadow:0 7px 25px #38271516;padding:clamp(20px,3vw,43px)}
+.atlas .atlas-bookplate{display:grid;grid-template-columns:64px 1fr;gap:17px;align-items:center;padding-bottom:16px}
+.atlas .atlas-bookplate img{width:64px;height:96px;object-fit:cover;display:block;border-radius:2px;box-shadow:3px 3px 7px #140b1766}
+.atlas .atlas-bookplate h3{font-family:var(--text);font-size:clamp(29px,3vw,43px);line-height:1.05}
+.atlas .atlas-bookplate .atlas-kicker{font-size:14px;color:var(--muted);margin:0 0 5px}
+.atlas .atlas-bookplate #atlas-position{margin:8px 0 0;font-size:15px}
+.atlas #atlas-meter{appearance:none;display:block;width:100%;height:7px;margin:0 0 17px;border:0;background:var(--atlas-soft);border-radius:10px;overflow:hidden}
+.atlas #atlas-meter::-webkit-meter-bar{background:var(--atlas-soft);border:0;border-radius:10px}
+.atlas #atlas-meter::-webkit-meter-optimum-value,.atlas #atlas-meter::-webkit-meter-suboptimum-value,.atlas #atlas-meter::-webkit-meter-even-less-good-value{background:light-dark(#80531c,#e9b872);border-radius:10px}
+.atlas #atlas-meter::-moz-meter-bar{background:light-dark(#80531c,#e9b872)}
+.atlas .atlas-reading-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.atlas .atlas-reading-tools button,.atlas .atlas-controls button,.atlas #atlas-copy{border-radius:4px;padding:10px 13px;font-size:16px}
+.atlas .atlas-reading-tools #atlas-hear{background:#e9b872;color:#260b29;border-color:#b68b4e}
+.atlas .atlas-reading-tools #atlas-hear:hover{background:#ffd9a0}
+.atlas #atlas-passage{font-size:clamp(25px,2.55vw,34px);margin:26px 0 31px;max-width:65ch;line-height:1.58}
+.atlas .atlas-leaf.sans #atlas-passage{font-family:system-ui,sans-serif;font-size:clamp(21px,2vw,27px);line-height:1.65}
+.atlas .atlas-leaf.large #atlas-passage{font-size:clamp(34px,4vw,52px)}
+.atlas #atlas-copy-status:empty,.atlas #atlas-speech:empty{display:none}
+.atlas #atlas-copy-status,.atlas #atlas-speech{font:400 15px/1.5 system-ui,sans-serif;color:var(--muted)}
+.atlas .atlas-leaf>.atlas-controls{padding-top:19px;border-top:1px solid var(--line);justify-content:space-between}
+.atlas .atlas-leaf>.atlas-controls #atlas-next{background:var(--atlas-ink);color:var(--atlas-paper);border-color:var(--atlas-ink)}
+.atlas .atlas-leaf>.atlas-controls #atlas-next:hover:enabled{background:#e9b872;color:#260b29;border-color:#b68b4e}
+.atlas .atlas-sidebar,.atlas .atlas-connection,.atlas .atlas-provenance,.atlas .atlas-walk{border-radius:6px;box-shadow:0 4px 15px #3827150a}
+.atlas .atlas-sidebar h3,.atlas .atlas-walk h3,.atlas .atlas-connection h3{font-family:var(--text);font-size:clamp(27px,2.6vw,36px)}
+.atlas .atlas-sidebar h4{font-family:var(--cap);font-size:19px}
+.atlas .atlas-walk{border-top:4px double light-dark(#9b7545,#d4a668)}
+.atlas .atlas-connection{background:light-dark(#f0e6d4,#332135)}
+@media(max-width:850px){.atlas .atlas-hero h1{font-size:clamp(57px,10vw,84px);margin-block:18px}.atlas .atlas-hero figure{max-width:min(100%,530px);border-radius:39% 39% 5px 5px/45% 45% 5px 5px}.atlas .atlas-hero img{aspect-ratio:1.7;object-position:50% 47%}.atlas .atlas-hero-grid{padding-block:32px 40px}}
+@media(max-width:540px){.atlas .atlas-door{padding:17px 12px 14px;border-radius:24px 24px 4px 4px;min-height:132px}.atlas .atlas-door strong{font-size:24px}.atlas .atlas-bookplate{grid-template-columns:49px 1fr;gap:12px}.atlas .atlas-bookplate img{width:49px;height:73px}.atlas .atlas-leaf{padding:19px 16px}.atlas .atlas-reading-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.atlas .atlas-reading-tools button{padding-inline:8px}.atlas .atlas-leaf>.atlas-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.atlas .atlas-leaf>.atlas-controls button{padding-inline:7px}.atlas .atlas-hero h1{font-size:clamp(54px,13vw,73px)}.atlas .atlas-hero figure{padding:5px}.atlas .atlas-hero img{aspect-ratio:1.65}.atlas .atlas-selectors{padding:10px}.atlas .atlas-hero-grid{gap:23px}.atlas .atlas-lead{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.atlas .atlas-door,.lib #welcome .room-keys a{transition:none}.atlas .atlas-door:hover{transform:none}}
+@media(forced-colors:active){
+ .atlas .atlas-hero,.atlas .atlas-header,.atlas footer,.atlas .atlas-leaf,.atlas .atlas-selectors,.atlas .atlas-connection{background:Canvas;color:CanvasText;box-shadow:none}
+ .atlas .atlas-hero figure,.atlas .atlas-door,.atlas .atlas-leaf,.atlas .atlas-selectors,.atlas .atlas-sidebar,.atlas .atlas-walk{border-color:CanvasText;box-shadow:none}
+ .atlas .atlas-hero h1 em{color:CanvasText}
+ .atlas .atlas-reading-tools #atlas-hear,.atlas .atlas-leaf>.atlas-controls #atlas-next,.atlas .atlas-primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+ .atlas #atlas-meter{appearance:auto}
+ .lib #welcome .room-keys{border:1px solid CanvasText;background:Canvas}
+ .lib #welcome .room-keys a,.lib #welcome .room-keys a:first-child{background:Canvas;color:LinkText!important;border:1px solid CanvasText}
+ .lib #welcome .room-keys a small,.lib #welcome .room-keys a svg{color:LinkText}
+}
+
+/* On small screens the book opens before the catalogue controls. The picker
+   remains a native, keyboard-operable disclosure on every device. */
+.atlas .atlas-passage-picker{margin:18px 0 16px;background:light-dark(#ebe0cf,#39273b);border:1px solid var(--atlas-edge);border-radius:7px}
+.atlas .atlas-passage-picker summary{min-height:48px;padding:12px 15px;cursor:pointer;font:400 18px/1.3 var(--cap)}
+.atlas .atlas-passage-picker .atlas-selectors{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 7px 7px;background:transparent}
+@media(forced-colors:active){.atlas .atlas-passage-picker{background:Canvas;color:CanvasText;border-color:CanvasText}}

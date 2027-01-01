@@ -11,6 +11,20 @@ def exercise(page, base, axe):
     page.wait_for_function('document.querySelector("#atlas-load").textContent.includes("is ready")')
     assert page.locator("#atlas-quiet").get_attribute("href").endswith("ch2.html#ch2-p10")
     assert page.locator("#atlas-passage").inner_text()
+    assert page.locator("#atlas-meter").get_attribute("aria-valuetext")=="Passage 10 of 99"
+    assert page.locator("#atlas-cover").get_attribute("src").endswith("/the-living-canon/cover-shelf.jpg")
+    assert page.locator("#atlas-picker").evaluate("el=>el.open") == (page.viewport_size["width"]>540)
+    page.locator("#atlas-type").click()
+    assert page.locator("#atlas-type").get_attribute("aria-pressed")=="true"
+    assert page.locator("#atlas-leaf").evaluate('el=>el.classList.contains("sans")')
+    page.locator("#atlas-type").click()
+    page.evaluate("""Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window._copiedAtlas=text}}})""")
+    page.locator("#atlas-copy").click()
+    page.wait_for_function('document.querySelector("#atlas-copy-status").textContent==="Passage link copied."')
+    assert page.evaluate("window._copiedAtlas").endswith("book=the-living-canon&section=ch2&p=10#reader")
+    page.evaluate("""Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('Denied')}}})""")
+    page.locator("#atlas-copy").click()
+    page.wait_for_function('document.querySelector("#atlas-copy-status").textContent.includes("Clipboard unavailable")')
     exact=page.locator("#atlas-passage").text_content()
     source=page.request.get(base+"access/read/the-living-canon/ch2.html").text()
     assert page.evaluate('''html=>new DOMParser().parseFromString(html,"text/html").getElementById("ch2-p10").textContent.trim()''',source)==exact
@@ -38,6 +52,7 @@ def exercise(page, base, axe):
     assert page.locator("#atlas-passage").text_content()==exact
     page.locator("#atlas-forget").click()
     assert page.evaluate('localStorage.getItem("mtlib:atlas:place:v1")') is None
+    if not page.locator("#atlas-picker").evaluate("el=>el.open"): page.locator("#atlas-picker summary").click()
     page.select_option("#atlas-book","your-name-is-freedom")
     page.wait_for_function('document.querySelector("#atlas-load").textContent.includes("is ready")')
     assert not page.locator("#atlas-section").locator('option[value="invitation"]').count()
