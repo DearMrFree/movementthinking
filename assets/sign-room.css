@@ -1,0 +1,66 @@
+/* Warm stone, paper and brass: a quiet sibling of the reading court. */
+.sign-room{--paper:light-dark(#f8f3e8,#171619);--leaf:light-dark(#fffaf0,#262329);--ink:light-dark(#31271e,#f4eee1);--muted:light-dark(#5e5143,#cfbfa9);--link:light-dark(#80521e,#f5ce8e);--rule:light-dark(#c7b69c,#695d4c);--tint:light-dark(#eae0cf,#342d26);background:var(--paper);color:var(--ink)}
+.sign-header{border-bottom:1px solid var(--rule);background:var(--paper)}
+.sign-room .sign-hero{border-bottom:1px solid var(--rule);background:var(--tint)}
+.sign-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,90px);align-items:center;padding-block:clamp(32px,6vw,90px)}
+.sign-intro{max-width:670px}
+.sign-back,.sign-links a{display:inline-flex;align-items:center;min-height:44px}
+.sign-kicker{font:400 15px/1.4 var(--cap);letter-spacing:.09em;text-transform:uppercase;color:var(--link);margin:0 0 12px}
+.sign-back{font:400 15px var(--cap);margin-bottom:25px}
+.sign-room h1{font:400 clamp(42px,6.9vw,98px)/.98 var(--cap);letter-spacing:-.035em;margin:12px 0 20px}
+.sign-lead{font-size:clamp(23px,2.5vw,34px);line-height:1.2;margin-bottom:12px}
+.sign-intro>p:not(.sign-kicker,.sign-lead){font-size:20px;line-height:1.43}
+.sign-notice{padding:12px 16px;border:1px solid var(--rule);border-left:4px solid var(--link);background:var(--leaf);margin-top:18px}
+.sign-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.sign-primary,.sign-outline{font:400 16px/1.35 var(--cap);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;text-decoration:none;border:1px solid var(--rule);text-align:center;overflow-wrap:anywhere}
+.sign-primary{background:#e9bb73;color:#251909;border-color:#e9bb73}
+.sign-primary:hover{background:#f8d9a3;text-decoration:underline}
+.sign-outline{background:var(--leaf);color:var(--ink)}
+.sign-outline:hover{border-color:var(--link);text-decoration:underline}
+.sign-hero-art{margin:0;border:5px double var(--link);padding:8px;background:var(--leaf)}
+.sign-hero-art img{display:block;width:100%;height:auto;max-height:570px;object-fit:cover;object-position:center}
+.sign-hero-art figcaption{text-align:center;font:400 14px/1.4 var(--cap);margin:10px 0 2px;color:var(--muted)}
+.sign-rooms{display:flex;gap:5px 24px;flex-wrap:wrap;align-items:center;justify-content:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.sign-rooms a{font:400 16px/1.3 var(--cap);display:inline-flex;align-items:center;min-height:44px}
+.sign-section{padding-block:clamp(35px,6vw,74px);scroll-margin-top:15px}
+.sign-section-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 55px;align-items:end;margin-bottom:25px}
+.sign-room h2{font:400 clamp(32px,4.4vw,57px)/1.08 var(--cap);letter-spacing:-.025em;margin:0 0 10px}
+.sign-room h3{font:400 clamp(21px,2.2vw,29px)/1.18 var(--cap);margin:0 0 10px}
+.sign-section-head>p,.sign-book-intro p,.sign-family>div>p{font-size:21px;line-height:1.45;color:var(--muted);margin-block:7px}
+.sign-external,.sign-workflow,.sign-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sign-external article,.sign-card,.sign-workflow article{padding:clamp(15px,2.3vw,28px);background:var(--leaf);border:1px solid var(--rule);border-top:3px solid var(--link);min-width:0}
+.sign-external article{display:flex;flex-direction:column}
+.sign-external a{display:flex;align-items:center;min-height:44px;margin-top:auto;padding-top:8px;font:400 16px/1.4 var(--cap)}
+.sign-band{border-block:1px solid var(--rule);background:var(--tint)}
+.sign-card p,.sign-workflow p,.sign-external p{line-height:1.45}
+.sign-welcome{margin-bottom:16px}
+.sign-state{font:400 14px/1.5 var(--cap);color:var(--muted);border:1px solid var(--rule);background:var(--paper);padding:8px 10px;margin:8px 0 12px;display:inline-flex;gap:7px;align-items:center;max-width:100%}
+.sign-state span{font-size:18px}
+.sign-ready{background:light-dark(#e5eedc,#233323);color:light-dark(#28451d,#d2e9c4)}
+.sign-question{font-size:22px}
+.sign-links{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:8px 0;overflow-wrap:anywhere}
+.sign-links a{font:400 16px/1.4 var(--cap)}
+.sign-card details{border-top:1px solid var(--rule);margin-top:8px}
+.sign-card details summary,.sign-chapters summary{cursor:pointer;min-height:44px;font:400 16px/1.4 var(--cap);padding:12px 0;color:var(--link)}
+.sign-card details p{margin:8px 0;font-size:19px}
+.sign-card details .sign-kind{font:400 15px/1.4 var(--cap);color:var(--muted)}
+.sign-film{margin:12px 0;max-width:100%;background:var(--paper);border:1px solid var(--rule);padding:10px}
+.sign-film figcaption,.sign-credit,.sign-film p{font:400 15px/1.5 var(--cap);margin:8px 0}
+.sign-film video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;object-fit:contain;background:#111}
+.sign-book-intro{display:grid;grid-template-columns:minmax(110px,.35fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.sign-book-intro img{display:block;width:100%;height:auto;max-width:270px;border:1px solid var(--rule);box-shadow:0 5px 15px #0002}
+.sign-chapters{margin-top:24px;border-block:1px solid var(--rule)}
+.sign-chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.sign-chapter{padding:14px;background:var(--leaf);overflow-wrap:anywhere}
+.sign-chapter h3{font-size:22px}
+.sign-chapter p:not(.sign-state){font-size:16px;color:var(--muted)}
+.sign-small{font:400 16px/1.5 var(--cap);color:var(--muted);margin-top:18px}
+.sign-family{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,50px);align-items:start}
+.sign-family figure{margin:0}
+.sign-family img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:95% center;border:3px double var(--link)}
+.sign-family .sign-card{margin-top:20px}
+.sign-room :focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media(max-width:760px){.sign-hero-grid,.sign-section-head,.sign-family{grid-template-columns:1fr;gap:20px}.sign-hero-art img{max-height:290px;object-fit:cover;object-position:center 49%}.sign-family img{aspect-ratio:2/1}.sign-rooms{justify-content:flex-start}.sign-book-intro{grid-template-columns:minmax(85px,.3fr) 1fr;gap:18px}.sign-book-intro .sign-hero-actions{gap:8px}.sign-external,.sign-cards,.sign-chapter-list,.sign-workflow{grid-template-columns:1fr}}
+@media(max-width:430px){.sign-book-intro{grid-template-columns:1fr}.sign-book-intro img{max-width:135px}.sign-room .sign-hero-actions>a{width:100%}.sign-hero-grid{padding-block:24px}.sign-hero-art img{max-height:240px}.sign-room h1{font-size:42px}.sign-rooms{gap:0 18px}}
+@media(prefers-reduced-motion:reduce){.sign-room *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sign-room .sign-primary,.sign-room .sign-outline,.sign-room .sign-state,.sign-card{border:1px solid CanvasText}}

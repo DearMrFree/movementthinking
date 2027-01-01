@@ -18,7 +18,7 @@
 .visual-links a{display:inline-flex;align-items:center;min-height:44px;font:var(--small);color:var(--brass);text-underline-offset:4px}
 .hero-paths{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
 .hero-paths .rt-entry{margin-top:0}
-.hero-paths .visual-entry{color:#ffdf9b!important;font-weight:600}
+.hero-paths :is(.visual-entry,.sign-entry){color:#ffdf9b!important;font-weight:600}
 .vg-art-open{min-height:44px;background:transparent;border:1px solid currentColor;padding:6px 12px;cursor:pointer;font:var(--small);color:inherit;border-radius:3px;margin-top:8px}
 #desk .desk-controls #desk-view{border:1px solid var(--rule)}
 #research-table .rt-panel-head .rt-guide-buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;min-width:0}

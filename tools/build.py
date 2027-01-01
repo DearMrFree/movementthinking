@@ -382,6 +382,7 @@ def main():
     for name, title, desc in (
         ("experience", "Begin | Movement Thinking", "Experience the five movements through one real act, with voice, choice and reflection."),
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
+        ("sign", "Signed Reading Room | My Father’s Library", "The American Sign Language reading room: signed literature, the first approved edition recording plan, and private signed family exchanges."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
         ("manifesto", "We Are Moved Before We Act | Movement Thinking", "The Movement Thinking manifesto, by Dr. Freedom Cheteni: nine parts, five questions and ten principles, made to be heard as well as read."),
         ("courts", "Courts by ear | Movement Thinking", "How to follow any federal circuit in the United States by ear, for free: recordings of the arguments, the written decisions, and which court covers your state."),
@@ -394,6 +395,10 @@ def main():
         for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "PUBLIC": PUBLIC, "COURTS": COURTS, "CHECKED": pub["checked"], "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
                      "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
+        if name == "sign":
+            from sign_room import render as sign_render
+            for key, value in sign_render(lib, canon).items():
+                t = t.replace("{{" + key + "}}", value)
         if name == "library":
             from research_walks import render
             t = t.replace("{{RESEARCH_TABLE}}", render())
@@ -424,7 +429,7 @@ def main():
     (ROOT / "assets" / "places.json").write_text(js(places), encoding="utf8")
     (ROOT / "assets" / "manifesto.json").write_text(js(json.loads((ROOT / "tools" / "manifesto.json").read_text(encoding="utf8"))), encoding="utf8")
     (ROOT / "assets" / "new.json").write_text(js(json.loads((ROOT / "tools" / "new.json").read_text(encoding="utf8"))), encoding="utf8")
-    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/", "manifesto/", "experience/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
+    urls = [f'{lib["site"]}/{p}' for p in ("", "blind-first/", "free/", "library/", "wall/", "listen/", "move/", "story/", "manifesto/", "experience/", "sign/")] + [f'{lib["site"]}/books/{b["slug"]}/' for b in lib["books"] if b["approved"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
     made = json.loads((ROOT / "tools" / "braille.json").read_text())

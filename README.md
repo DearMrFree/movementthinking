@@ -162,3 +162,27 @@ Run `python tools/check_visual_library.py --chromium /path/to/chromium
 uses a simulated camera and synthetic caption file, not a real person's
 recording. This supplements rather than replaces usability testing with
 Deaf and hard-of-hearing readers, signers, and physical VR devices.
+
+### ASL reading room
+
+`/sign/` is a human-interpreted American Sign Language reading room in preparation.
+Its genuine external ASL collections are linked to their originating organizations,
+not represented as our translations. The first recording session includes the
+welcome, five movements, three public-source research walks and family shelf;
+the chapter queue covers every numbered section of the approved Living Canon.
+The English recording guide is printable and downloadable. It is not an ASL
+translation. Unapproved books and withheld materials stay outside the release plan.
+
+Edit `tools/sign-plan.json` for new editorial orientation briefs, and retain
+source boundaries. The build creates the printable guide, Markdown packet
+and public catalogue. Once a fluent signer and independent Deaf ASL reviewer
+have completed their work and publication consent is documented, add the silent
+video clips to `sign/media/` and the reviewed record to `tools/sign-videos.json`.
+Follow the template in the guide. The build rejects stale source fingerprints,
+missing media, mismatched hashes, incomplete chapter coverage and unapproved
+records. These checks cannot assess sign-language accuracy; real Deaf review
+and consent are essential.
+
+Run `python tools/check_sign_room.py --chromium /path/to/chromium --axe
+/path/to/axe.min.js --video /path/to/synthetic-silent.webm`. The video test
+uses only synthetic local fixtures; never add a fixture to the release manifest.

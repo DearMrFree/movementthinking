@@ -56,7 +56,7 @@ def render():
       <div class="rt-mast"><figure><img src="../assets/listening-at-the-table.webp" width="1122" height="1402" loading="lazy" alt="In a sunlit stone reading court, an older man listens as a young woman speaks. An open book awaits the visitor at the table."></figure>
         <div><p class="eyebrow">The Research Table</p><h2 id="research-title" tabindex="-1">Two sources.<br><em>One human question.</em></h2>
         <p>Choose a question, listen to a book and a published article, compare the evidence, and leave a page open for someone you love.</p>
-        <p class="rt-fine">The spoken and written guides are editorial summaries, not audiobook excerpts. Every source opens at its public publication.</p>
+        <p class="rt-fine">The spoken and written guides are editorial summaries, not audiobook excerpts. Every source opens at its public publication. <a href="../sign/#sign-research">ASL edition plan</a>.</p>
         <div class="rt-mode-actions"><button class="primary rt-visual-action" id="research-view" type="button" hidden>Begin visually <svg aria-hidden="true"><use href="#turn"/></svg></button><button class="primary" id="research-listen" type="button" hidden>Begin by listening <svg aria-hidden="true"><use href="#turn"/></svg></button></div></div></div>
       <nav class="rt-choices" aria-label="Choose a research walk">{''.join(tabs)}</nav>
       <div class="rt-panels">{''.join(panels)}</div>

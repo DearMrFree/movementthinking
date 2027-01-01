@@ -1,0 +1,19 @@
+{
+  "welcome": {
+    "title": "Welcome to My Father’s Library",
+    "text": "You are welcome here. Choose how to enter: through a book, a visual walk, the research table, or an invitation to someone you love. No sound is required. Movement Thinking begins with what moves you, looks ahead, meets another person, acts, and learns from what happens. Choose one thing you want to make easier for someone else.",
+    "source": "https://movementthinking.org/library/"
+  },
+  "movements": [
+    {"id":"soul","title":"Soul · Animation","section":"ch3","paragraph":7,"prompt":"What matters to you enough to make the first move?","action":"Choose a person or a place you want to help."},
+    {"id":"brain","title":"Brain · Anticipation","section":"ch6","paragraph":7,"prompt":"What could happen next, and to whom?","action":"Look ahead. Make one obstacle easier to cross."},
+    {"id":"heart","title":"Heart · Attunement","section":"ch9","paragraph":10,"prompt":"How could someone else's perspective change your first idea?","action":"Ask what another person needs. Let their answer shape your move."},
+    {"id":"muscles","title":"Muscles · Enactment","section":"ch12","paragraph":8,"prompt":"What is one thing you can actually do today?","action":"Act on your choice, then take responsibility for it."},
+    {"id":"nerves","title":"Nerves · Response","section":"ch15","paragraph":9,"prompt":"What happened? What would you repair or change?","action":"Ask for feedback and use it to begin again."}
+  ],
+  "family": {
+    "title": "Sign a message to someone",
+    "text": "Leave a page open for someone at the family shelf. Choose a passage and write its question or a short description of your message. Open the media options. Choose a short MP4 or WebM video, or record with the camera if your device supports it. Keep your face and hands visible. Camera recording does not request your microphone. Preview before saving. Download the family copy to carry the video and optional timed captions. A text-only link excludes the media. You decide whether, when and with whom to share. Nothing is sent automatically.",
+    "source": "https://movementthinking.org/library/open/"
+  }
+}
