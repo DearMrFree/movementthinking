@@ -71,3 +71,22 @@ report a barrier. Automated results are bounded observations, not claims
 of universal access or formal WCAG certification.
 
 Reference: [W3C Web Accessibility Initiative — evaluating web accessibility](https://www.w3.org/WAI/test-evaluate/).
+
+### Universal Reader and Living Knowledge Atlas
+The Universal Reader (`atlas/`) is a progressive enhancement of the quiet
+reading editions. The generated allowlist (`assets/atlas-index.json`) connects
+6,013 numbered public passages to their source section, edition, and SHA-256
+fingerprint; withheld sections are excluded and the reader is noindex because
+some existing editions await approval. Navigation with JavaScript disabled
+links the five entrance passages and research trails to their exact quiet source.
+The new reader only saves the current place locally after opt-in. The exported
+place and standalone HTML passage are explicit downloads. Device speech begins
+only on request; speech availability depends on the operating system/browser.
+ASL links accurately describe reviewed recordings or recording-plan status.
+BRAILLE/EPUB links are whole-book files; the visual/VR room is a separate
+experience. Human ASL translation, Braille proofreading, multilingual review,
+and usability testing with disabled readers remain necessary.
+
+Test: `python tools/check_atlas.py --chromium PATH --axe PATH`. Includes
+desktop, narrow mobile, forced colors, keyboard, touch, simulated speech API,
+exact source and family handoff, downloads, storage and no-script navigation.

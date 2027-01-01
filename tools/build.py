@@ -382,6 +382,7 @@ def main():
     for name, title, desc in (
         ("experience", "Begin | Movement Thinking", "Experience the five movements through one real act, with voice, choice and reflection."),
         ("library", "My Father’s Library | Movement Thinking", "A round stone room that turns. It begins with the first book Freedom Cheteni picked up at six, Paulo Freire’s Pedagogy of the Oppressed, and keeps a thirteenth place for the book that moved you."),
+        ("atlas", "Universal Reader & Knowledge Atlas | My Father’s Library", "One passage, many worlds: choose how to read, hear, explore, preserve and share a passage."),
         ("sign", "Signed Reading Room | My Father’s Library", "The American Sign Language reading room: signed literature, the first approved edition recording plan, and private signed family exchanges."),
         ("wall", "The wall | Movement Thinking", "A wall built by what readers did after they closed the book. Read what happened, then lay a stone of your own."),
         ("manifesto", "We Are Moved Before We Act | Movement Thinking", "The Movement Thinking manifesto, by Dr. Freedom Cheteni: nine parts, five questions and ten principles, made to be heard as well as read."),
@@ -395,6 +396,10 @@ def main():
         for k, v in {"HEAD": head(lib["site"], name + "/", title, desc), "PUBLIC": PUBLIC, "COURTS": COURTS, "CHECKED": pub["checked"], "NAV": nav("../", name + "/"), "FOOT": foot("../"), "ERAS": story(canon, edition) if name == "story" else "", "INDEX": index(), "SHELFDATA": js(S13), "LIST": listing(S13),
                      "READERS": T, "FIRST": F, "WALLDATA": WD, "SAY": e(SAY), "CHAPTERS": choices(lib) if name == "wall" else "", "LETTERS": js(lib["letters"].split("@")), "MAIL": e(lib["letters"]), "BRF": "".join(f'<li><a href="../books/{b["slug"]}/{b["slug"]}.brf" download>{e(b["title"])}, braille</a> <span>{B6[b["slug"]]["pages"]} braille pages. {e(b["edition"])}, {e(b["edition_note"][0].lower() + b["edition_note"][1:])}.</span></li>' for b in lib["books"]), "JOURNEY": journey(lib) if name == "listen" else ""}.items():
             t = t.replace("{{" + k + "}}", v)
+        if name == "atlas":
+            from atlas import render as atlas_render
+            for key, value in atlas_render(lib, load, path).items():
+                t = t.replace("{{" + key + "}}", value)
         if name == "sign":
             from sign_room import render as sign_render
             for key, value in sign_render(lib, canon).items():

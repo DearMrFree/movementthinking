@@ -186,6 +186,7 @@ def build(lib, load_book):
 <p class="small">The BRF files are computer-translated, not yet proofread by Braille readers. The PDFs are print-layout files, not tagged screen-reader editions.</p></section>
 <section id="choices" aria-labelledby="choices-title"><h2 id="choices-title">Choose your own way in</h2>
 <div class="rooms">
+<article class="room"><h3>One passage, many worlds</h3><p>Switch the same numbered passage between text, device speech, large print, a downloadable page and a private family invitation.</p><a href="../atlas/">Universal Reader (uses JavaScript)</a></article>
 <article class="room"><h3>Read with assistive technology</h3><p>Use the lightweight chapters above, without images or scripts. The original numbered passages and tables are preserved.</p><a href="#books">Choose a book</a></article>
 <article class="room"><h3>Hear the library</h3><p>Use the existing listening experience when your browser supports speech. You can also use your own screen reader.</p><a href="../blind-first/">Blind First guide</a><br><a href="../listen/">Listening walk (uses JavaScript)</a></article>
 <article class="room"><h3>See and sign</h3><p>Explore a silent visual walk and genuine ASL resources. Interpretations of our own books are awaiting human recording and Deaf review.</p><a href="gallery.html">Read the gallery descriptions</a><br><a href="../library/#visual-library">Visual library</a><br><a href="../sign/">ASL reading room</a></article>

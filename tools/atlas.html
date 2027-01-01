@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+{{HEAD}}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/atlas.css">
+<script defer src="../assets/atlas.js"></script>
+</head>
+<body class="atlas">
+<header class="atlas-header">{{NAV}}</header>
+<main id="words" tabindex="-1">
+<section class="atlas-hero">
+  <div class="w atlas-hero-grid">
+    <div><p class="atlas-kicker"><a href="../library/">My Father’s Library</a> · <a href="../access/">All access modes</a></p>
+      <h1>One passage.<br><em>Many worlds.</em></h1>
+      <p class="atlas-lead">Hold a thought. Change how you experience it. Carry it to another person.</p>
+      <p><a class="atlas-primary" href="#reader">Open the Universal Reader</a> <a class="atlas-plain" href="#knowledge">Explore the Knowledge Atlas</a></p>
+    </div>
+    <figure><img src="../assets/listening-at-the-table.webp" width="1122" height="1402" alt="An older man and a younger woman sit across a table of open books in a circular stone library, talking in golden light."><figcaption>A place for every kind of reader.</figcaption></figure>
+  </div>
+</section>
+<section class="w atlas-section" aria-labelledby="doors-title">
+  <h2 id="doors-title">Five ways to begin</h2>
+  <nav class="atlas-doors" aria-label="Choose a movement">{{ATLASDOORS}}</nav>
+</section>
+<section class="w atlas-section" id="reader" aria-labelledby="reader-title">
+  <div class="atlas-section-head"><div><h2 id="reader-title">The Universal Reader</h2><p>{{ATLASCOUNT}} numbered passages across three existing editions.</p></div><a href="../access/#books">Lightweight reading without JavaScript</a></div>
+  <p id="atlas-load" role="status">Choose a passage in the reader. <a href="{{ATLASFIRST}}">Read the first passage in the quiet edition.</a></p>
+  <noscript><p>The interactive reader needs JavaScript. Every book remains available below, without scripts or sound.</p><ul>{{ATLASSHELF}}</ul></noscript>
+  <div id="atlas-app" hidden>
+    <div class="atlas-selectors"><div><label for="atlas-book">Book</label><select id="atlas-book"></select></div><div><label for="atlas-section">Section</label><select id="atlas-section"></select></div><div><label for="atlas-number">Passage</label><select id="atlas-number"></select></div></div>
+    <div class="atlas-reader-grid">
+      <article class="atlas-leaf" id="atlas-leaf" aria-labelledby="atlas-heading">
+        <p class="atlas-kicker" id="atlas-edition"></p>
+        <h3 id="atlas-heading" tabindex="-1"></h3>
+        <p id="atlas-position"></p>
+        <div id="atlas-passage" tabindex="-1" aria-label="Selected passage"></div>
+        <div class="atlas-controls"><button type="button" id="atlas-prev">Previous passage</button><button type="button" id="atlas-next">Next passage</button></div>
+        <div class="atlas-links"><a id="atlas-quiet">Quiet source, exact passage</a><a id="atlas-original">Original interactive edition</a><a id="atlas-share">Link to this passage</a></div>
+      </article>
+      <aside class="atlas-sidebar" aria-label="Ways to experience this passage">
+        <h3>Experience it your way</h3>
+        <div class="atlas-mode"><div><h4>Read or listen</h4><p>Use your screen reader or the device’s speech voice.</p></div><div class="atlas-controls"><button type="button" id="atlas-hear">Hear passage</button><button type="button" id="atlas-stop" disabled>Stop</button></div><p id="atlas-speech" role="status"></p></div>
+        <div class="atlas-mode"><h4>Visual focus</h4><p>Give the same words more space, without sound.</p><button type="button" id="atlas-focus" aria-pressed="false">Large text</button></div>
+        <div class="atlas-mode"><h4>American Sign Language</h4><p id="atlas-sign-status"></p><a id="atlas-sign" href="../sign/">Signed reading room</a></div>
+        <div class="atlas-mode"><h4>Braille and offline reading</h4><p>Whole-book files. BRF is computer-translated and awaits human proofreading.</p><div class="atlas-links"><a id="atlas-brf" download>BRF</a><a id="atlas-epub" download>EPUB</a><button type="button" id="atlas-download">Pocket passage (HTML)</button></div></div>
+        <div class="atlas-mode"><h4>Space and art</h4><p>Explore the separate visual and optional VR room. It does not yet synchronize to individual passages.</p><a href="../library/#visual-library">Enter the visual library</a> · <a href="../library/?room">3D / VR</a></div>
+      </aside>
+    </div>
+    <div class="atlas-connection">
+      <div><h3>From a page to a person</h3><p id="atlas-question"></p><a class="atlas-primary" id="atlas-family">Take this passage to the family shelf</a><p>Write, sign, speak or share a question privately. Nothing is sent automatically.</p></div>
+      <div><h3>Your place, your choice</h3><label class="atlas-check"><input type="checkbox" id="atlas-remember"> Remember my place on this device</label><div class="atlas-controls"><button type="button" id="atlas-forget">Forget my place</button><button type="button" id="atlas-export">Export place</button></div><p id="atlas-storage" role="status">The new reader remembers nothing by default.</p></div>
+    </div>
+    <details class="atlas-provenance"><summary>Edition, source and preservation record</summary><p id="atlas-provenance"></p><p>SHA-256 of the original section HTML (UTF-8): <code id="atlas-hash"></code></p><a href="../assets/atlas-index.json" download>Download edition and source registry (JSON)</a></details>
+  </div>
+</section>
+<section class="w atlas-section" id="knowledge" aria-labelledby="knowledge-title">
+  <h2 id="knowledge-title">The Living Knowledge Atlas</h2>
+  <p>Follow an editorial trail between books and published research. The links are connections to explore, not proof that one publication endorses another.</p>
+  <div class="atlas-walks">{{ATLASWALKS}}</div>
+  <p><a href="../library/#research-table">Enter the full Research Table</a> · <a href="../free/">Ask Agent Free about the books</a></p>
+</section>
+<section class="w atlas-section atlas-bottom" aria-labelledby="archive-title"><h2 id="archive-title">Knowledge that can travel</h2><ul>{{ATLASSHELF}}</ul><p>The lightweight sections retain numbered passages and source notes. The Pocket Passage carries the selected text, its source address and its edition fingerprint as a standalone HTML file. <a href="../assets/atlas-index.json" download>Download the source registry</a>.</p><p><a href="../access/#access-report">Access commitments and feedback</a> · <a href="../experience/">Make a movement</a></p></section>
+</main>
+{{FOOT}}
+</body></html>
